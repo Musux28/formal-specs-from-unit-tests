@@ -1,0 +1,789 @@
+method_name,file_path,operation_type,function_tested,method_body,assertions,string_literals,integer_literals,is_edge_case,is_complete
+testCapacityAndLength,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,length,"final StrBuilder sb = new StrBuilder();
+        assertEquals(32, sb.capacity());
+        assertEquals(0, sb.length());
+        assertEquals(0, sb.size());
+        assertTrue(sb.isEmpty());
+
+        sb.minimizeCapacity();
+        assertEquals(0, sb.capacity());
+        assertEquals(0, sb.length());
+        assertEquals(0, sb.size());
+        assertTrue(sb.isEmpty());
+
+        sb.ensureCapacity(32);
+        assertTrue(sb.capacity() >= 32);
+        assertEquals(0, sb.length());
+        assertEquals(0, sb.size());
+        assertTrue(sb.isEmpty());
+
+        sb.append(""foo"");
+        assertTrue(sb.capacity() >= 32);
+        assertEquals(3, sb.length());
+        assertEquals(3, sb.size());
+        assertFalse(sb.isEmpty());
+
+        sb.clear();
+        assertTrue(sb.capacity() >= 32);
+        assertEquals(0, sb.length());
+        assertEquals(0, sb.size());
+        assertTrue(sb.isEmpty());
+
+        sb.append(""123456789012345678901234567890123"");
+        assertTrue(sb.capacity() > 32);
+        assertEquals(33, sb.length());
+        assertEquals(33, sb.size());
+        assertFalse(sb.isEmpty());
+
+        sb.ensureCapacity(16);
+        assertTrue(sb.capacity() > 16);
+        assertEquals(33, sb.length());
+        assertEquals(33, sb.size());
+        assertFalse(sb.isEmpty());
+
+        sb.minimizeCapacity();
+        assertEquals(33, sb.capacity());
+        assertEquals(33, sb.length());
+        assertEquals(33, sb.size());
+        assertFalse(sb.isEmpty());
+
+        assertIndexOutOfBoundsException(() -> sb.setLength(-1), ""setLength(-1) expected StringIndexOutOfBoundsException"");
+
+        sb.setLength(33);
+        assertEquals(33, sb.capacity());
+        assertEquals(33, sb.length());
+        assertEquals(33, sb.size());
+        assertFalse(sb.isEmpty());
+
+        sb.setLength(16);
+        assertTrue(sb.capacity() >= 16);
+        assertEquals(16, sb.length());
+        assertEquals(16, sb.size());
+        assertEquals(""1234567890123456"", sb.toString());
+        assertFalse(sb.isEmpty());
+
+        sb.setLength(32);
+        assertTrue(sb.capacity() >= 32);
+        assertEquals(32, sb.length());
+        assertEquals(32, sb.size());
+        assertEquals(""1234567890123456\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"", sb.toString());
+        assertFalse(sb.isEmpty());
+
+        sb.setLength(0);
+        assertTrue(sb.capacity() >= 32);
+        assertEquals(0, sb.length());
+        assertEquals(0, sb.size());
+        assertTrue(sb.isEmpty());",assertEquals\(; assertTrue\(; assertFalse\(,foo; 123456789012345678901234567890123; setLength(-1) expected StringIndexOutOfBoundsException; 1234567890123456; 1234567890123456\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0,32; 0; 0; 0; 0; 0; 32; 32; 0; 0; 32; 3; 3; 32; 0; 0; 123456789012345678901234567890123; 32; 33; 33; 16; 16; 33; 33; 33; 33; 33; 1; 1; 33; 33; 33; 33; 16; 16; 16; 16; 1234567890123456; 32; 32; 32; 32; 1234567890123456; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 32; 0; 0,True,True
+testClear,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,length,"final StrBuilder sb = new StrBuilder();
+        sb.append(""Hello"");
+        sb.clear();
+        assertEquals(0, sb.length());
+        assertTrue(sb.buffer.length >= 5);",assertEquals\(; assertTrue\(,Hello,0; 5,False,True
+testConstructors,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,length,"final StrBuilder sb0 = new StrBuilder();
+        assertEquals(32, sb0.capacity());
+        assertEquals(0, sb0.length());
+        assertEquals(0, sb0.size());
+
+        final StrBuilder sb1 = new StrBuilder(32);
+        assertEquals(32, sb1.capacity());
+        assertEquals(0, sb1.length());
+        assertEquals(0, sb1.size());
+
+        final StrBuilder sb2 = new StrBuilder(0);
+        assertEquals(32, sb2.capacity());
+        assertEquals(0, sb2.length());
+        assertEquals(0, sb2.size());
+
+        final StrBuilder sb3 = new StrBuilder(-1);
+        assertEquals(32, sb3.capacity());
+        assertEquals(0, sb3.length());
+        assertEquals(0, sb3.size());
+
+        final StrBuilder sb4 = new StrBuilder(1);
+        assertEquals(1, sb4.capacity());
+        assertEquals(0, sb4.length());
+        assertEquals(0, sb4.size());
+
+        final StrBuilder sb5 = new StrBuilder(null);
+        assertEquals(32, sb5.capacity());
+        assertEquals(0, sb5.length());
+        assertEquals(0, sb5.size());
+
+        final StrBuilder sb6 = new StrBuilder("""");
+        assertEquals(32, sb6.capacity());
+        assertEquals(0, sb6.length());
+        assertEquals(0, sb6.size());
+
+        final StrBuilder sb7 = new StrBuilder(""foo"");
+        assertEquals(35, sb7.capacity());
+        assertEquals(3, sb7.length());
+        assertEquals(3, sb7.size());",assertEquals\(,; foo,32; 0; 0; 32; 32; 0; 0; 0; 32; 0; 0; 1; 32; 0; 0; 1; 1; 0; 0; 32; 0; 0; 32; 0; 0; 35; 3; 3,True,True
+testLength,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,length,"final StrBuilder sb = new StrBuilder();
+        assertEquals(0, sb.length());
+
+        sb.append(""Hello"");
+        assertEquals(5, sb.length());",assertEquals\(,Hello,0; 5,False,True
+testReplace_StrMatcher_String_int_int_int_VaryMatcher,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,length,"StrBuilder sb = new StrBuilder(""abcbccba"");
+        sb.replace(null, ""x"", 0, sb.length(), -1);
+        assertEquals(""abcbccba"", sb.toString());
+
+        sb.replace(StrMatcher.charMatcher('a'), ""x"", 0, sb.length(), -1);
+        assertEquals(""xbcbccbx"", sb.toString());
+
+        sb.replace(StrMatcher.stringMatcher(""cb""), ""x"", 0, sb.length(), -1);
+        assertEquals(""xbxcxx"", sb.toString());
+
+        sb = new StrBuilder(""A1-A2A3-A4"");
+        sb.replace(A_NUMBER_MATCHER, ""***"", 0, sb.length(), -1);
+        assertEquals(""***-******-***"", sb.toString());
+
+        sb = new StrBuilder();
+        sb.replace(A_NUMBER_MATCHER, ""***"", 0, sb.length(), -1);
+        assertEquals("""", sb.toString());",assertEquals\(,abcbccba; x; abcbccba; x; xbcbccbx; cb; x; xbxcxx; A1-A2A3-A4; ***; ***-******-***; ***; ,0; 1; 0; 1; 0; 1; 0; 1; 0; 1,True,True
+testReplace_StrMatcher_String_int_int_int_VaryReplace,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,length,"StrBuilder sb = new StrBuilder(""abcbccba"");
+        sb.replace(StrMatcher.stringMatcher(""cb""), ""cb"", 0, sb.length(), -1);
+        assertEquals(""abcbccba"", sb.toString());
+
+        sb = new StrBuilder(""abcbccba"");
+        sb.replace(StrMatcher.stringMatcher(""cb""), ""-"", 0, sb.length(), -1);
+        assertEquals(""ab-c-a"", sb.toString());
+
+        sb = new StrBuilder(""abcbccba"");
+        sb.replace(StrMatcher.stringMatcher(""cb""), ""+++"", 0, sb.length(), -1);
+        assertEquals(""ab+++c+++a"", sb.toString());
+
+        sb = new StrBuilder(""abcbccba"");
+        sb.replace(StrMatcher.stringMatcher(""cb""), """", 0, sb.length(), -1);
+        assertEquals(""abca"", sb.toString());
+
+        sb = new StrBuilder(""abcbccba"");
+        sb.replace(StrMatcher.stringMatcher(""cb""), null, 0, sb.length(), -1);
+        assertEquals(""abca"", sb.toString());",assertEquals\(,abcbccba; cb; cb; abcbccba; abcbccba; cb; -; ab-c-a; abcbccba; cb; +++; ab+++c+++a; abcbccba; cb; ; abca; abcbccba; cb; abca,0; 1; 0; 1; 0; 1; 0; 1; 0; 1,True,True
+testReplace_StrMatcher_String_int_int_int_VaryStartIndex,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,length,"StrBuilder sb = new StrBuilder(""aaxaaaayaa"");
+        sb.replace(StrMatcher.stringMatcher(""aa""), ""-"", 0, sb.length(), -1);
+        assertEquals(""-x--y-"", sb.toString());
+
+        sb = new StrBuilder(""aaxaaaayaa"");
+        sb.replace(StrMatcher.stringMatcher(""aa""), ""-"", 1, sb.length(), -1);
+        assertEquals(""aax--y-"", sb.toString());
+
+        sb = new StrBuilder(""aaxaaaayaa"");
+        sb.replace(StrMatcher.stringMatcher(""aa""), ""-"", 2, sb.length(), -1);
+        assertEquals(""aax--y-"", sb.toString());
+
+        sb = new StrBuilder(""aaxaaaayaa"");
+        sb.replace(StrMatcher.stringMatcher(""aa""), ""-"", 3, sb.length(), -1);
+        assertEquals(""aax--y-"", sb.toString());
+
+        sb = new StrBuilder(""aaxaaaayaa"");
+        sb.replace(StrMatcher.stringMatcher(""aa""), ""-"", 4, sb.length(), -1);
+        assertEquals(""aaxa-ay-"", sb.toString());
+
+        sb = new StrBuilder(""aaxaaaayaa"");
+        sb.replace(StrMatcher.stringMatcher(""aa""), ""-"", 5, sb.length(), -1);
+        assertEquals(""aaxaa-y-"", sb.toString());
+
+        sb = new StrBuilder(""aaxaaaayaa"");
+        sb.replace(StrMatcher.stringMatcher(""aa""), ""-"", 6, sb.length(), -1);
+        assertEquals(""aaxaaaay-"", sb.toString());
+
+        sb = new StrBuilder(""aaxaaaayaa"");
+        sb.replace(StrMatcher.stringMatcher(""aa""), ""-"", 7, sb.length(), -1);
+        assertEquals(""aaxaaaay-"", sb.toString());
+
+        sb = new StrBuilder(""aaxaaaayaa"");
+        sb.replace(StrMatcher.stringMatcher(""aa""), ""-"", 8, sb.length(), -1);
+        assertEquals(""aaxaaaay-"", sb.toString());
+
+        sb = new StrBuilder(""aaxaaaayaa"");
+        sb.replace(StrMatcher.stringMatcher(""aa""), ""-"", 9, sb.length(), -1);
+        assertEquals(""aaxaaaayaa"", sb.toString());
+
+        sb = new StrBuilder(""aaxaaaayaa"");
+        sb.replace(StrMatcher.stringMatcher(""aa""), ""-"", 10, sb.length(), -1);
+        assertEquals(""aaxaaaayaa"", sb.toString());
+
+        final StrBuilder sb1 = new StrBuilder(""aaxaaaayaa"");
+        assertIndexOutOfBoundsException(() -> sb1.replace(StrMatcher.stringMatcher(""aa""), ""-"", 11, sb1.length(), -1));
+        assertEquals(""aaxaaaayaa"", sb1.toString());
+        final StrBuilder sb2 = new StrBuilder(""aaxaaaayaa"");
+        assertIndexOutOfBoundsException(() -> sb2.replace(StrMatcher.stringMatcher(""aa""), ""-"", -1, sb2.length(), -1));
+        assertEquals(""aaxaaaayaa"", sb2.toString());",assertEquals\(,aaxaaaayaa; aa; -; -x--y-; aaxaaaayaa; aa; -; aax--y-; aaxaaaayaa; aa; -; aax--y-; aaxaaaayaa; aa; -; aax--y-; aaxaaaayaa; aa; -; aaxa-ay-; aaxaaaayaa; aa; -; aaxaa-y-; aaxaaaayaa; aa; -; aaxaaaay-; aaxaaaayaa; aa; -; aaxaaaay-; aaxaaaayaa; aa; -; aaxaaaay-; aaxaaaayaa; aa; -; aaxaaaayaa; aaxaaaayaa; aa; -; aaxaaaayaa; aaxaaaayaa; aa; -; aaxaaaayaa; aaxaaaayaa; aa; -; aaxaaaayaa,0; 1; 1; 1; 2; 1; 3; 1; 4; 1; 5; 1; 6; 1; 7; 1; 8; 1; 9; 1; 10; 1; 11; 1; 1; 1,True,True
+testSubSequenceIntInt,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,length,"final StrBuilder sb = new StrBuilder (""hello goodbye"");
+       // Start index is negative
+        assertIndexOutOfBoundsException(() -> sb.subSequence(-1, 5));
+
+        // End index is negative
+        assertIndexOutOfBoundsException(() -> sb.subSequence(2, -1));
+
+        // End index greater than length()
+        assertIndexOutOfBoundsException(() -> sb.subSequence(2, sb.length() + 1));
+
+        // Start index greater then end index
+        assertIndexOutOfBoundsException(() -> sb.subSequence(3, 2));
+
+        // Normal cases
+        assertEquals (""hello"", sb.subSequence(0, 5));
+        assertEquals (""hello goodbye"".subSequence(0, 6), sb.subSequence(0, 6));
+        assertEquals (""goodbye"", sb.subSequence(6, 13));
+        assertEquals (""hello goodbye"".subSequence(6, 13), sb.subSequence(6, 13));",,hello goodbye; hello; hello goodbye; goodbye; hello goodbye,1; 5; 2; 1; 2; 1; 3; 2; 0; 5; 0; 6; 0; 6; 6; 13; 6; 13; 6; 13,True,True
+testAppendFixedWidthPadLeft,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderAppendInsertTest.java,string,length,"final StrBuilder sb = new StrBuilder();
+        sb.appendFixedWidthPadLeft(""foo"", -1, '-');
+        assertEquals("""", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadLeft(""foo"", 0, '-');
+        assertEquals("""", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadLeft(""foo"", 1, '-');
+        assertEquals(""o"", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadLeft(""foo"", 2, '-');
+        assertEquals(""oo"", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadLeft(""foo"", 3, '-');
+        assertEquals(""foo"", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadLeft(""foo"", 4, '-');
+        assertEquals(""-foo"", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadLeft(""foo"", 10, '-');
+        assertEquals(10, sb.length());
+        //            1234567890
+        assertEquals(""-------foo"", sb.toString());
+
+        sb.clear();
+        sb.setNullText(""null"");
+        sb.appendFixedWidthPadLeft(null, 5, '-');
+        assertEquals(""-null"", sb.toString());",assertEquals\(,foo; ; foo; ; foo; o; foo; oo; foo; foo; foo; -foo; foo; -------foo; null; -null,1; 0; 1; 2; 3; 4; 10; 10; 1234567890; 5,True,True
+testAppendFixedWidthPadLeft_int,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderAppendInsertTest.java,string,length,"final StrBuilder sb = new StrBuilder();
+        sb.appendFixedWidthPadLeft(123, -1, '-');
+        assertEquals("""", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadLeft(123, 0, '-');
+        assertEquals("""", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadLeft(123, 1, '-');
+        assertEquals(""3"", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadLeft(123, 2, '-');
+        assertEquals(""23"", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadLeft(123, 3, '-');
+        assertEquals(""123"", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadLeft(123, 4, '-');
+        assertEquals(""-123"", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadLeft(123, 10, '-');
+        assertEquals(10, sb.length());
+        //            1234567890
+        assertEquals(""-------123"", sb.toString());",assertEquals\(,; ; 3; 23; 123; -123; -------123,123; 1; 123; 0; 123; 1; 3; 123; 2; 23; 123; 3; 123; 123; 4; 123; 123; 10; 10; 1234567890; 123,False,True
+testAppendFixedWidthPadRight,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderAppendInsertTest.java,string,length,"final StrBuilder sb = new StrBuilder();
+        sb.appendFixedWidthPadRight(""foo"", -1, '-');
+        assertEquals("""", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadRight(""foo"", 0, '-');
+        assertEquals("""", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadRight(""foo"", 1, '-');
+        assertEquals(""f"", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadRight(""foo"", 2, '-');
+        assertEquals(""fo"", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadRight(""foo"", 3, '-');
+        assertEquals(""foo"", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadRight(""foo"", 4, '-');
+        assertEquals(""foo-"", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadRight(""foo"", 10, '-');
+        assertEquals(10, sb.length());
+        //            1234567890
+        assertEquals(""foo-------"", sb.toString());
+
+        sb.clear();
+        sb.setNullText(""null"");
+        sb.appendFixedWidthPadRight(null, 5, '-');
+        assertEquals(""null-"", sb.toString());",assertEquals\(,foo; ; foo; ; foo; f; foo; fo; foo; foo; foo; foo-; foo; foo-------; null; null-,1; 0; 1; 2; 3; 4; 10; 10; 1234567890; 5,True,True
+testAppendFixedWidthPadRight_int,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderAppendInsertTest.java,string,length,"final StrBuilder sb = new StrBuilder();
+        sb.appendFixedWidthPadRight(123, -1, '-');
+        assertEquals("""", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadRight(123, 0, '-');
+        assertEquals("""", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadRight(123, 1, '-');
+        assertEquals(""1"", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadRight(123, 2, '-');
+        assertEquals(""12"", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadRight(123, 3, '-');
+        assertEquals(""123"", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadRight(123, 4, '-');
+        assertEquals(""123-"", sb.toString());
+
+        sb.clear();
+        sb.appendFixedWidthPadRight(123, 10, '-');
+        assertEquals(10, sb.length());
+        //            1234567890
+        assertEquals(""123-------"", sb.toString());",assertEquals\(,; ; 1; 12; 123; 123-; 123-------,123; 1; 123; 0; 123; 1; 1; 123; 2; 12; 123; 3; 123; 123; 4; 123; 123; 10; 10; 1234567890; 123,False,True
+testAppendPadding,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderAppendInsertTest.java,string,length,"final StrBuilder sb = new StrBuilder();
+        sb.append(""foo"");
+        assertEquals(""foo"", sb.toString());
+
+        sb.appendPadding(-1, '-');
+        assertEquals(""foo"", sb.toString());
+
+        sb.appendPadding(0, '-');
+        assertEquals(""foo"", sb.toString());
+
+        sb.appendPadding(1, '-');
+        assertEquals(""foo-"", sb.toString());
+
+        sb.appendPadding(16, '-');
+        assertEquals(20, sb.length());
+        //            12345678901234567890
+        assertEquals(""foo-----------------"", sb.toString());",assertEquals\(,foo; foo; foo; foo; foo-; foo-----------------,1; 0; 1; 16; 20; 12345678901234567890,False,True
+testPrintRootCauseStackTrace_ThrowableStream,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\ExceptionUtilsTest.java,string,length,"ByteArrayOutputStream out = new ByteArrayOutputStream(1024);
+        ExceptionUtils.printRootCauseStackTrace(null, (PrintStream) null);
+        ExceptionUtils.printRootCauseStackTrace(null, new PrintStream(out));
+        assertEquals(0, out.toString().length());
+        assertNullPointerException(() -> ExceptionUtils.printRootCauseStackTrace(withCause, (PrintStream) null));
+        out = new ByteArrayOutputStream(1024);
+        final Throwable cause = createExceptionWithCause();
+        ExceptionUtils.printRootCauseStackTrace(cause, new PrintStream(out));
+        String stackTrace = out.toString();
+        assertTrue(stackTrace.contains(ExceptionUtils.WRAPPED_MARKER));
+        out = new ByteArrayOutputStream(1024);
+        ExceptionUtils.printRootCauseStackTrace(withoutCause, new PrintStream(out));
+        stackTrace = out.toString();
+        assertFalse(stackTrace.contains(ExceptionUtils.WRAPPED_MARKER));",assertEquals\(; assertTrue\(; assertFalse\(,,1024; 0; 1024; 1024,True,True
+testPrintRootCauseStackTrace_ThrowableWriter,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\ExceptionUtilsTest.java,string,length,"StringWriter writer = new StringWriter(1024);
+        ExceptionUtils.printRootCauseStackTrace(null, (PrintWriter) null);
+        ExceptionUtils.printRootCauseStackTrace(null, new PrintWriter(writer));
+        assertEquals(0, writer.getBuffer().length());
+        assertNullPointerException(() -> ExceptionUtils.printRootCauseStackTrace(withCause, (PrintWriter) null));
+        writer = new StringWriter(1024);
+        final Throwable cause = createExceptionWithCause();
+        ExceptionUtils.printRootCauseStackTrace(cause, new PrintWriter(writer));
+        String stackTrace = writer.toString();
+        assertTrue(stackTrace.contains(ExceptionUtils.WRAPPED_MARKER));
+        writer = new StringWriter(1024);
+        ExceptionUtils.printRootCauseStackTrace(withoutCause, new PrintWriter(writer));
+        stackTrace = writer.toString();
+        assertFalse(stackTrace.contains(ExceptionUtils.WRAPPED_MARKER));",assertEquals\(; assertTrue\(; assertFalse\(,,1024; 0; 1024; 1024,True,True
+testAssertNotTerminated,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\stream\StreamsTest.java,string,length,"final FailableStream<String> stream = Streams.failableStream(""A"", ""B"");
+        assertTrue(stream.allMatch(s -> s.length() == 1));
+        assertThrows(IllegalStateException.class, () -> stream.allMatch(null));",assertTrue\(; assertThrows\(,A; B,1,True,True
+testFailableAllMatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\stream\StreamsTest.java,string,length,"assertTrue(Streams.failableStream(""A"", ""B"").allMatch(s -> s.length() == 1));
+        assertFalse(Streams.failableStream(""A"", ""B"").allMatch(s -> s.length() == 2));",assertTrue\(; assertFalse\(,A; B; A; B,1; 2,False,True
+testFailableAnyMatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\stream\StreamsTest.java,string,length,"assertTrue(Streams.failableStream(""A"", ""B"").anyMatch(s -> s.length() == 1));
+        assertTrue(Streams.failableStream(""A"", ""BC"").anyMatch(s -> s.length() == 1));
+        assertFalse(Streams.failableStream(""A"", ""B"").anyMatch(s -> s.length() == 2));",assertTrue\(; assertFalse\(,A; B; A; BC; A; B,1; 1; 2,False,True
+testHexToByte,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ConversionTest.java,string,length,"final String src = ""CDF1F0C10F12345678"";
+        assertEquals((byte) 0x00, Conversion.hexToByte(src, 0, (byte) 0, 0, 0));
+        assertEquals((byte) 0x0C, Conversion.hexToByte(src, 0, (byte) 0, 0, 1));
+        assertEquals((byte) 0xDC, Conversion.hexToByte(src, 0, (byte) 0, 0, 2));
+        assertEquals((byte) 0xFD, Conversion.hexToByte(src, 1, (byte) 0, 0, 2));
+        assertEquals((byte) 0x34, Conversion.hexToByte(src, 0, (byte) 0x34, 0, 0));
+        assertEquals((byte) 0x84, Conversion.hexToByte(src, 17, (byte) 0x34, 4, 1));
+        assertThrows(StringIndexOutOfBoundsException.class, () -> Conversion.hexToByte(src, src.length(), (byte) 0, 0, 1));
+        assertThrows(StringIndexOutOfBoundsException.class, () -> Conversion.hexToByte(src, Integer.MIN_VALUE, (byte) 0, 0, 1));
+        assertThrows(StringIndexOutOfBoundsException.class, () -> Conversion.hexToByte(src, Integer.MAX_VALUE, (byte) 0, 0, 1));",assertEquals\(; assertThrows\(,CDF1F0C10F12345678,0; 0; 0; 0; 0; 0; 0; 1; 0; 0; 0; 2; 1; 0; 0; 2; 0; 0; 0; 17; 4; 1; 0; 0; 1; 0; 0; 1; 0; 0; 1,True,True
+testHexToInt,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ConversionTest.java,string,length,"final String src = ""CDF1F0C10F12345678"";
+        assertEquals(0x00000000, Conversion.hexToInt(src, 0, 0, 0, 0));
+        assertEquals(0x0000000C, Conversion.hexToInt(src, 0, 0, 0, 1));
+        assertEquals(0x1C0F1FDC, Conversion.hexToInt(src, 0, 0, 0, 8));
+        assertEquals(0x01C0F1FD, Conversion.hexToInt(src, 1, 0, 0, 8));
+        assertEquals(0x12345679, Conversion.hexToInt(src, 0, 0x12345679, 0, 0));
+        assertEquals(0x87645679, Conversion.hexToInt(src, 15, 0x12345679, 20, 3));
+        assertThrows(StringIndexOutOfBoundsException.class, () -> Conversion.hexToInt(src, src.length(), 0, 0, 1));
+        assertThrows(StringIndexOutOfBoundsException.class, () -> Conversion.hexToInt(src, Integer.MIN_VALUE, 0, 0, 1));
+        assertThrows(StringIndexOutOfBoundsException.class, () -> Conversion.hexToInt(src, Integer.MAX_VALUE, 0, 0, 1));",assertEquals\(; assertThrows\(,CDF1F0C10F12345678,0; 0; 0; 0; 0; 0; 0; 1; 0; 0; 0; 8; 1; 0; 0; 8; 0; 0; 0; 15; 20; 3; 0; 0; 1; 0; 0; 1; 0; 0; 1,True,True
+testHexToLong,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ConversionTest.java,string,length,"final String src = ""CDF1F0C10F12345678"";
+        assertEquals(0x0000000000000000L, Conversion.hexToLong(src, 0, 0L, 0, 0));
+        assertEquals(0x000000000000000CL, Conversion.hexToLong(src, 0, 0L, 0, 1));
+        assertEquals(0x000000001C0F1FDCL, Conversion.hexToLong(src, 0, 0L, 0, 8));
+        assertEquals(0x0000000001C0F1FDL, Conversion.hexToLong(src, 1, 0L, 0, 8));
+        assertEquals(0x123456798ABCDEF0L, Conversion.hexToLong(src, 0, 0x123456798ABCDEF0L, 0, 0));
+        assertEquals(0x1234567876BCDEF0L, Conversion.hexToLong(src, 15, 0x123456798ABCDEF0L, 24, 3));
+        assertThrows(StringIndexOutOfBoundsException.class, () -> Conversion.hexToLong(src, src.length(), 0, 0, 1));
+        assertThrows(StringIndexOutOfBoundsException.class, () -> Conversion.hexToLong(src, Integer.MIN_VALUE, 0, 0, 1));
+        assertThrows(StringIndexOutOfBoundsException.class, () -> Conversion.hexToLong(src, Integer.MAX_VALUE, 0, 0, 1));",assertEquals\(; assertThrows\(,CDF1F0C10F12345678,0; 0; 0; 0; 0; 1; 0; 0; 8; 1; 0; 8; 0; 0; 0; 15; 24; 3; 0; 0; 1; 0; 0; 1; 0; 0; 1,True,True
+testHexToShort,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ConversionTest.java,string,length,"final String src = ""CDF1F0C10F12345678"";
+        assertEquals((short) 0x0000, Conversion.hexToShort(src, 0, (short) 0, 0, 0));
+        assertEquals((short) 0x000C, Conversion.hexToShort(src, 0, (short) 0, 0, 1));
+        assertEquals((short) 0x1FDC, Conversion.hexToShort(src, 0, (short) 0, 0, 4));
+        assertEquals((short) 0xF1FD, Conversion.hexToShort(src, 1, (short) 0, 0, 4));
+        assertEquals((short) 0x1234, Conversion.hexToShort(src, 0, (short) 0x1234, 0, 0));
+        assertEquals((short) 0x8764, Conversion.hexToShort(src, 15, (short) 0x1234, 4, 3));
+        assertThrows(StringIndexOutOfBoundsException.class, () -> Conversion.hexToShort(src, src.length(), (short) 0, 0, 1));
+        assertThrows(StringIndexOutOfBoundsException.class, () -> Conversion.hexToShort(src, Integer.MIN_VALUE, (short) 0, 0, 1));
+        assertThrows(StringIndexOutOfBoundsException.class, () -> Conversion.hexToShort(src, Integer.MAX_VALUE, (short) 0, 0, 1));",assertEquals\(; assertThrows\(,CDF1F0C10F12345678,0; 0; 0; 0; 0; 0; 0; 1; 0; 0; 0; 4; 1; 0; 0; 4; 0; 0; 0; 15; 4; 3; 0; 0; 1; 0; 0; 1; 0; 0; 1,True,True
+test_getAbbreviatedName_String,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ClassUtilsTest.java,string,length,"assertEquals("""", ClassUtils.getAbbreviatedName((String) null, 1));
+        assertEquals("""", ClassUtils.getAbbreviatedName("""", 1));
+        assertEquals(""WithoutPackage"", ClassUtils.getAbbreviatedName(""WithoutPackage"", 1));
+        assertEquals(""j.l.String"", ClassUtils.getAbbreviatedName(""java.lang.String"", 1));
+        assertEquals(""o.a.c.l.ClassUtils"", ClassUtils.getAbbreviatedName(""org.apache.commons.lang3.ClassUtils"", 18));
+        assertEquals(""org.apache.commons.lang3.ClassUtils"",
+            ClassUtils.getAbbreviatedName(""org.apache.commons.lang3.ClassUtils"", ""org.apache.commons.lang3.ClassUtils"".length()));
+        assertEquals(""o.a.c.l.ClassUtils"", ClassUtils.getAbbreviatedName(""o.a.c.l.ClassUtils"", 18));
+        assertEquals(""o..c.l.ClassUtils"", ClassUtils.getAbbreviatedName(""o..c.l.ClassUtils"", 18));
+        assertEquals(""."", ClassUtils.getAbbreviatedName(""."", 18));
+        assertEquals(""."", ClassUtils.getAbbreviatedName(""."", 1));
+        assertEquals("".."", ClassUtils.getAbbreviatedName("".."", 1));
+        assertEquals(""..."", ClassUtils.getAbbreviatedName(""..."", 2));
+        assertEquals(""..."", ClassUtils.getAbbreviatedName(""..."", 3));
+        assertEquals(""java.lang.String"", ClassUtils.getAbbreviatedName(""java.lang.String"", Integer.MAX_VALUE));
+        assertEquals(""j.lang.String"", ClassUtils.getAbbreviatedName(""java.lang.String"", ""j.lang.String"".length()));
+        assertEquals(""j.l.String"", ClassUtils.getAbbreviatedName(""java.lang.String"", ""j.lang.String"".length() - 1));
+        assertEquals(""j.l.String"", ClassUtils.getAbbreviatedName(""java.lang.String"", ""j.l.String"".length()));
+        assertEquals(""j.l.String"", ClassUtils.getAbbreviatedName(""java.lang.String"", ""j.l.String"".length() - 1));",assertEquals\(,; ; ; WithoutPackage; WithoutPackage; j.l.String; java.lang.String; o.a.c.l.ClassUtils; org.apache.commons.lang3.ClassUtils; org.apache.commons.lang3.ClassUtils; org.apache.commons.lang3.ClassUtils; org.apache.commons.lang3.ClassUtils; o.a.c.l.ClassUtils; o.a.c.l.ClassUtils; o..c.l.ClassUtils; o..c.l.ClassUtils; .; .; .; .; ..; ..; ...; ...; ...; ...; java.lang.String; java.lang.String; j.lang.String; java.lang.String; j.lang.String; j.l.String; java.lang.String; j.lang.String; j.l.String; java.lang.String; j.l.String; j.l.String; java.lang.String; j.l.String,1; 1; 1; 1; 18; 18; 18; 18; 1; 1; 2; 3; 1; 1,True,True
+test_getAbbreviatedName_TooLongHint,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ClassUtilsTest.java,string,length,"final String className = ""java.lang.String"";
+        Assertions.assertSame(className, ClassUtils.getAbbreviatedName(className, className.length() + 1));
+        Assertions.assertSame(className, ClassUtils.getAbbreviatedName(className, className.length()));",assertSame\(,java.lang.String,1,False,True
+testEMPTY,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsTest.java,string,length,"assertNotNull(StringUtils.EMPTY);
+        assertEquals("""", StringUtils.EMPTY);
+        assertEquals(0, StringUtils.EMPTY.length());",assertEquals\(; assertNotNull\(,,0,True,True
+testLeftPad_StringIntChar,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsTest.java,string,length,"assertNull(StringUtils.leftPad(null, 5, ' '));
+        assertEquals(""     "", StringUtils.leftPad("""", 5, ' '));
+        assertEquals(""  abc"", StringUtils.leftPad(""abc"", 5, ' '));
+        assertEquals(""xxabc"", StringUtils.leftPad(""abc"", 5, 'x'));
+        assertEquals(""\uffff\uffffabc"", StringUtils.leftPad(""abc"", 5, '\uffff'));
+        assertEquals(""abc"", StringUtils.leftPad(""abc"", 2, ' '));
+        final String str = StringUtils.leftPad(""aaa"", 10000, 'a');  // bigger than pad length
+        assertEquals(10000, str.length());
+        assertTrue(StringUtils.containsOnly(str, 'a'));",assertEquals\(; assertTrue\(; assertNull\(,     ; ;   abc; abc; xxabc; abc; \uffff\uffffabc; abc; abc; abc; aaa,5; 5; 5; 5; 5; 2; 10000; 10000,True,True
+testRepeat_StringInt,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsTest.java,string,length,"assertNull(StringUtils.repeat(null, 2));
+        assertEquals("""", StringUtils.repeat(""ab"", 0));
+        assertEquals("""", StringUtils.repeat("""", 3));
+        assertEquals(""aaa"", StringUtils.repeat(""a"", 3));
+        assertEquals("""", StringUtils.repeat(""a"", -2));
+        assertEquals(""ababab"", StringUtils.repeat(""ab"", 3));
+        assertEquals(""abcabcabc"", StringUtils.repeat(""abc"", 3));
+        final String str = StringUtils.repeat(""a"", 10000);  // bigger than pad limit
+        assertEquals(10000, str.length());
+        assertTrue(StringUtils.containsOnly(str, 'a'));",assertEquals\(; assertTrue\(; assertNull\(,; ab; ; ; aaa; a; ; a; ababab; ab; abcabcabc; abc; a,2; 0; 3; 3; 2; 3; 3; 10000; 10000,True,True
+testRightPad_StringIntChar,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsTest.java,string,length,"assertNull(StringUtils.rightPad(null, 5, ' '));
+        assertEquals(""     "", StringUtils.rightPad("""", 5, ' '));
+        assertEquals(""abc  "", StringUtils.rightPad(""abc"", 5, ' '));
+        assertEquals(""abc"", StringUtils.rightPad(""abc"", 2, ' '));
+        assertEquals(""abc"", StringUtils.rightPad(""abc"", -1, ' '));
+        assertEquals(""abcxx"", StringUtils.rightPad(""abc"", 5, 'x'));
+        final String str = StringUtils.rightPad(""aaa"", 10000, 'a');  // bigger than pad length
+        assertEquals(10000, str.length());
+        assertTrue(StringUtils.containsOnly(str, 'a'));",assertEquals\(; assertTrue\(; assertNull\(,     ; ; abc  ; abc; abc; abc; abc; abc; abcxx; abc; aaa,5; 5; 5; 2; 1; 5; 10000; 10000,True,True
+testSplitPreserveAllTokens_String,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsTest.java,string,length,"assertNull(StringUtils.splitPreserveAllTokens(null));
+        assertEquals(0, StringUtils.splitPreserveAllTokens("""").length);
+
+        String str = ""abc def"";
+        String[] res = StringUtils.splitPreserveAllTokens(str);
+        assertEquals(2, res.length);
+        assertEquals(""abc"", res[0]);
+        assertEquals(""def"", res[1]);
+
+        str = ""abc  def"";
+        res = StringUtils.splitPreserveAllTokens(str);
+        assertEquals(3, res.length);
+        assertEquals(""abc"", res[0]);
+        assertEquals("""", res[1]);
+        assertEquals(""def"", res[2]);
+
+        str = "" abc "";
+        res = StringUtils.splitPreserveAllTokens(str);
+        assertEquals(3, res.length);
+        assertEquals("""", res[0]);
+        assertEquals(""abc"", res[1]);
+        assertEquals("""", res[2]);
+
+        str = ""a b .c"";
+        res = StringUtils.splitPreserveAllTokens(str);
+        assertEquals(3, res.length);
+        assertEquals(""a"", res[0]);
+        assertEquals(""b"", res[1]);
+        assertEquals("".c"", res[2]);
+
+        str = "" a b .c"";
+        res = StringUtils.splitPreserveAllTokens(str);
+        assertEquals(4, res.length);
+        assertEquals("""", res[0]);
+        assertEquals(""a"", res[1]);
+        assertEquals(""b"", res[2]);
+        assertEquals("".c"", res[3]);
+
+        str = ""a  b  .c"";
+        res = StringUtils.splitPreserveAllTokens(str);
+        assertEquals(5, res.length);
+        assertEquals(""a"", res[0]);
+        assertEquals("""", res[1]);
+        assertEquals(""b"", res[2]);
+        assertEquals("""", res[3]);
+        assertEquals("".c"", res[4]);
+
+        str = "" a  "";
+        res = StringUtils.splitPreserveAllTokens(str);
+        assertEquals(4, res.length);
+        assertEquals("""", res[0]);
+        assertEquals(""a"", res[1]);
+        assertEquals("""", res[2]);
+        assertEquals("""", res[3]);
+
+        str = "" a  b"";
+        res = StringUtils.splitPreserveAllTokens(str);
+        assertEquals(4, res.length);
+        assertEquals("""", res[0]);
+        assertEquals(""a"", res[1]);
+        assertEquals("""", res[2]);
+        assertEquals(""b"", res[3]);
+
+        str = ""a"" + WHITESPACE + ""b"" + NON_WHITESPACE + ""c"";
+        res = StringUtils.splitPreserveAllTokens(str);
+        assertEquals(WHITESPACE.length() + 1, res.length);
+        assertEquals(""a"", res[0]);
+        for (int i = 1; i < WHITESPACE.length() - 1; i++) {
+            assertEquals("""", res[i]);",assertEquals\(; assertNull\(,; abc def; abc; def; abc  def; abc; ; def;  abc ; ; abc; ; a b .c; a; b; .c;  a b .c; ; a; b; .c; a  b  .c; a; ; b; ; .c;  a  ; ; a; ; ;  a  b; ; a; ; b; a; b; c; a; ,0; 2; 0; 1; 3; 0; 1; 2; 3; 0; 1; 2; 3; 0; 1; 2; 4; 0; 1; 2; 3; 5; 0; 1; 2; 3; 4; 4; 0; 1; 2; 3; 4; 0; 1; 2; 3; 1; 0; 1; 1,True,True
+testInputHasWrongDay,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastDateParser_MoreOrLessTest.java,string,length,"final FastDateParser parser = new FastDateParser(""EEEE, MM/dd/yyy"", NEW_YORK, Locale.US);
+        final String input = ""Thursday, 03/23/61"";
+        final ParsePosition parsePosition = new ParsePosition(0);
+        assertNotNull(parser.parse(input, parsePosition));
+        assertEquals(input.length(), parsePosition.getIndex());
+
+        parsePosition.setIndex(0);
+        assertNull(parser.parse(""Thorsday, 03/23/61"", parsePosition));
+        assertEquals(0, parsePosition.getErrorIndex());",assertEquals\(; assertNull\(; assertNotNull\(,"EEEE, MM/dd/yyy; Thursday, 03/23/61; Thorsday, 03/23/61",03; 23; 61; 0; 0; 03; 23; 61; 0,True,True
+testInputHasWrongTimeZone,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastDateParser_MoreOrLessTest.java,string,length,"final FastDateParser parser = new FastDateParser(""mm:ss z"", NEW_YORK, Locale.US);
+
+        final String input = ""11:23 Pacific Standard Time"";
+        final ParsePosition parsePosition = new ParsePosition(0);
+        assertNotNull(parser.parse(input, parsePosition));
+        assertEquals(input.length(), parsePosition.getIndex());
+
+        parsePosition.setIndex(0);
+        assertNull(parser.parse(""11:23 Pacific Standard "", parsePosition));
+        assertEquals(6, parsePosition.getErrorIndex());",assertEquals\(; assertNull\(; assertNotNull\(,mm:ss z; 11:23 Pacific Standard Time; 11:23 Pacific Standard ,11; 23; 0; 0; 11; 23; 6,True,True
+test_flipI,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\util\FluentBitSetTest.java,string,length,"// Test for method void java.util.BitSet.flip(int)
+        FluentBitSet bs = newInstance();
+        bs.clear(8);
+        bs.clear(9);
+        bs.set(10);
+        bs.flip(9);
+        assertFalse(bs.get(8), ""Failed to flip bit"");
+        assertTrue(bs.get(9), ""Failed to flip bit"");
+        assertTrue(bs.get(10), ""Failed to flip bit"");
+
+        bs.set(8);
+        bs.set(9);
+        bs.clear(10);
+        bs.flip(9);
+        assertTrue(bs.get(8), ""Failed to flip bit"");
+        assertFalse(bs.get(9), ""Failed to flip bit"");
+        assertFalse(bs.get(10), ""Failed to flip bit"");
+
+        assertIndexOutOfBoundsException(() -> newInstance().flip(-1), ""Attempt to flip at negative index failed to generate exception"");
+
+        // Try setting a bit on a 64 boundary
+        bs.flip(128);
+        assertEquals(192, bs.size(), ""Failed to grow BitSet"");
+        assertTrue(bs.get(128), ""Failed to flip bit"");
+
+        bs = newInstance(64);
+        for (int i = bs.size(); --i >= 0;) {
+            bs.flip(i);
+            assertTrue(bs.get(i), ""Test1: Incorrectly flipped bit"" + i);
+            assertEquals(i + 1, bs.length(), ""Incorrect length"");
+            for (int j = bs.size(); --j > i;) {
+                assertFalse(bs.get(j), ""Test2: Incorrectly flipped bit"" + j);",assertEquals\(; assertTrue\(; assertFalse\(,Failed to flip bit; Failed to flip bit; Failed to flip bit; Failed to flip bit; Failed to flip bit; Failed to flip bit; Attempt to flip at negative index failed to generate exception; Failed to grow BitSet; Failed to flip bit; Test1: Incorrectly flipped bit; Incorrect length; Test2: Incorrectly flipped bit,8; 9; 10; 9; 8; 9; 10; 8; 9; 10; 9; 8; 9; 10; 1; 64; 128; 192; 128; 64; 0; 1,True,True
+test_getI,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\util\FluentBitSetTest.java,string,length,"// Test for method boolean java.util.BitSet.get(int)
+
+        FluentBitSet bs = newInstance();
+        bs.set(8);
+        assertFalse(eightFbs.get(99), ""Get returned true for index out of range"");
+        assertTrue(eightFbs.get(3), ""Get returned false for set value"");
+        assertFalse(bs.get(0), ""Get returned true for a non set value"");
+
+        assertIndexOutOfBoundsException(() -> newInstance().get(-1), ""Attempt to get at negative index failed to generate exception"");
+
+        bs = newInstance(1);
+        assertFalse(bs.get(64), ""Access greater than size"");
+
+        bs = newInstance();
+        bs.set(63);
+        assertTrue(bs.get(63), ""Test highest bit"");
+
+        bs = newInstance(0);
+        assertEquals(0, bs.length(), ""Test1: Wrong length,"");
+        assertEquals(0, bs.size(), ""Test1: Wrong size,"");
+
+        bs.get(2);
+        assertEquals(0, bs.length(), ""Test2: Wrong length,"");
+        assertEquals(0, bs.size(), ""Test2: Wrong size,"");
+
+        bs.get(70);
+        assertEquals(0, bs.length(), ""Test3: Wrong length,"");
+        assertEquals(0, bs.size(), ""Test3: Wrong size,"");",assertEquals\(; assertTrue\(; assertFalse\(,"Get returned true for index out of range; Get returned false for set value; Get returned true for a non set value; Attempt to get at negative index failed to generate exception; Access greater than size; Test highest bit; Test1: Wrong length,; Test1: Wrong size,; Test2: Wrong length,; Test2: Wrong size,; Test3: Wrong length,; Test3: Wrong size,",8; 99; 3; 0; 1; 1; 64; 63; 63; 0; 0; 0; 2; 0; 0; 70; 0; 0,True,True
+test_getII,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\util\FluentBitSetTest.java,string,length,"final FluentBitSet bitset = newInstance(30);
+        bitset.get(3, 3);
+
+        // Test for method boolean java.util.BitSet.get(int, int)
+        FluentBitSet bs = newInstance(512);
+        bs.set(3, 9);
+        bs.set(10, 20);
+        bs.set(60, 75);
+        bs.set(121);
+        bs.set(130, 140);
+
+        // pos1 and pos2 are in the same bitset element, at index0
+        FluentBitSet resultbs = bs.get(3, 6);
+        FluentBitSet correctbs = newInstance(3);
+        correctbs.set(0, 3);
+        assertEquals(correctbs, resultbs, ""Test1: Returned incorrect BitSet"");
+
+        // pos1 and pos2 are in the same bitset element, at index 1
+        resultbs = bs.get(100, 125);
+        correctbs = newInstance(25);
+        correctbs.set(21);
+        assertEquals(correctbs, resultbs, ""Test2: Returned incorrect BitSet"");
+
+        // pos1 in bitset element at index 0, and pos2 in bitset element at
+        // index 1
+        resultbs = bs.get(15, 125);
+        correctbs = newInstance(25);
+        correctbs.set(0, 5);
+        correctbs.set(45, 60);
+        correctbs.set(121 - 15);
+        assertEquals(correctbs, resultbs, ""Test3: Returned incorrect BitSet"");
+
+        // pos1 in bitset element at index 1, and pos2 in bitset element at
+        // index 2
+        resultbs = bs.get(70, 145);
+        correctbs = newInstance(75);
+        correctbs.set(0, 5);
+        correctbs.set(51);
+        correctbs.set(60, 70);
+        assertEquals(correctbs, resultbs, ""Test4: Returned incorrect BitSet"");
+
+        // pos1 in bitset element at index 0, and pos2 in bitset element at
+        // index 2
+        resultbs = bs.get(5, 145);
+        correctbs = newInstance(140);
+        correctbs.set(0, 4);
+        correctbs.set(5, 15);
+        correctbs.set(55, 70);
+        correctbs.set(116);
+        correctbs.set(125, 135);
+        assertEquals(correctbs, resultbs, ""Test5: Returned incorrect BitSet"");
+
+        // pos1 in bitset element at index 0, and pos2 in bitset element at
+        // index 3
+        resultbs = bs.get(5, 250);
+        correctbs = newInstance(200);
+        correctbs.set(0, 4);
+        correctbs.set(5, 15);
+        correctbs.set(55, 70);
+        correctbs.set(116);
+        correctbs.set(125, 135);
+        assertEquals(correctbs, resultbs, ""Test6: Returned incorrect BitSet"");
+
+        assertEquals(bs.get(0, bs.size()), bs, ""equality principle 1 "");
+
+        // more tests
+        FluentBitSet bs2 = newInstance(129);
+        bs2.set(0, 20);
+        bs2.set(62, 65);
+        bs2.set(121, 123);
+        resultbs = bs2.get(1, 124);
+        correctbs = newInstance(129);
+        correctbs.set(0, 19);
+        correctbs.set(61, 64);
+        correctbs.set(120, 122);
+        assertEquals(correctbs, resultbs, ""Test7: Returned incorrect BitSet"");
+
+        // equality principle with some boundary conditions
+        bs2 = newInstance(128);
+        bs2.set(2, 20);
+        bs2.set(62);
+        bs2.set(121, 123);
+        bs2.set(127);
+        resultbs = bs2.get(0, bs2.size());
+        assertEquals(resultbs, bs2, ""equality principle 2 "");
+
+        bs2 = newInstance(128);
+        bs2.set(2, 20);
+        bs2.set(62);
+        bs2.set(121, 123);
+        bs2.set(127);
+        bs2.flip(0, 128);
+        resultbs = bs2.get(0, bs.size());
+        assertEquals(resultbs, bs2, ""equality principle 3 "");
+
+        bs = newInstance(0);
+        assertEquals(0, bs.length(), ""Test1: Wrong length,"");
+        assertEquals(0, bs.size(), ""Test1: Wrong size,"");
+
+        bs.get(0, 2);
+        assertEquals(0, bs.length(), ""Test2: Wrong length,"");
+        assertEquals(0, bs.size(), ""Test2: Wrong size,"");
+
+        bs.get(60, 64);
+        assertEquals(0, bs.length(), ""Test3: Wrong length,"");
+        assertEquals(0, bs.size(), ""Test3: Wrong size,"");
+
+        bs.get(64, 120);
+        assertEquals(0, bs.length(), ""Test4: Wrong length,"");
+        assertEquals(0, bs.size(), ""Test4: Wrong size,"");
+
+        bs.set(25);
+        assertEquals(26, bs.length(), ""Test5: Wrong length,"");
+        assertEquals(64, bs.size(), ""Test5: Wrong size,"");
+
+        bs.get(60, 64);
+        assertEquals(26, bs.length(), ""Test6: Wrong length,"");
+        assertEquals(64, bs.size(), ""Test6: Wrong size,"");
+
+        bs.get(64, 120);
+        assertEquals(64, bs.size(), ""Test7: Wrong size,"");
+        assertEquals(26, bs.length(), ""Test7: Wrong length,"");
+
+        bs.get(80);
+        assertEquals(64, bs.size(), ""Test8: Wrong size,"");
+        assertEquals(26, bs.length(), ""Test8: Wrong length,"");
+
+        bs.get(25);
+        assertEquals(64, bs.size(), ""Test9: Wrong size,"");
+        assertEquals(26, bs.length(), ""Test9: Wrong length,"");",assertEquals\(,"Test1: Returned incorrect BitSet; Test2: Returned incorrect BitSet; Test3: Returned incorrect BitSet; Test4: Returned incorrect BitSet; Test5: Returned incorrect BitSet; Test6: Returned incorrect BitSet; equality principle 1 ; Test7: Returned incorrect BitSet; equality principle 2 ; equality principle 3 ; Test1: Wrong length,; Test1: Wrong size,; Test2: Wrong length,; Test2: Wrong size,; Test3: Wrong length,; Test3: Wrong size,; Test4: Wrong length,; Test4: Wrong size,; Test5: Wrong length,; Test5: Wrong size,; Test6: Wrong length,; Test6: Wrong size,; Test7: Wrong size,; Test7: Wrong length,; Test8: Wrong size,; Test8: Wrong length,; Test9: Wrong size,; Test9: Wrong length,",30; 3; 3; 512; 3; 9; 10; 20; 60; 75; 121; 130; 140; 3; 6; 3; 0; 3; 1; 100; 125; 25; 21; 0; 1; 15; 125; 25; 0; 5; 45; 60; 121; 15; 1; 2; 70; 145; 75; 0; 5; 51; 60; 70; 0; 2; 5; 145; 140; 0; 4; 5; 15; 55; 70; 116; 125; 135; 0; 3; 5; 250; 200; 0; 4; 5; 15; 55; 70; 116; 125; 135; 0; 1; 129; 0; 20; 62; 65; 121; 123; 1; 124; 129; 0; 19; 61; 64; 120; 122; 128; 2; 20; 62; 121; 123; 127; 0; 2; 128; 2; 20; 62; 121; 123; 127; 0; 128; 0; 3; 0; 0; 0; 0; 2; 0; 0; 60; 64; 0; 0; 64; 120; 0; 0; 25; 26; 64; 60; 64; 26; 64; 64; 120; 64; 26; 80; 64; 26; 25; 64; 26,True,True
+test_length,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\util\FluentBitSetTest.java,string,length,"final FluentBitSet bs = newInstance();
+        assertEquals(0, bs.length(), ""BitSet returned wrong length"");
+        bs.set(5);
+        assertEquals(6, bs.length(), ""BitSet returned wrong length"");
+        bs.set(10);
+        assertEquals(11, bs.length(), ""BitSet returned wrong length"");
+        bs.set(432);
+        assertEquals(433, bs.length(), ""BitSet returned wrong length"");
+        bs.set(300);
+        assertEquals(433, bs.length(), ""BitSet returned wrong length"");",assertEquals\(,BitSet returned wrong length; BitSet returned wrong length; BitSet returned wrong length; BitSet returned wrong length; BitSet returned wrong length,0; 5; 6; 10; 11; 432; 433; 300; 433,False,True

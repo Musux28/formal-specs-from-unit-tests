@@ -1,0 +1,362 @@
+method_name,file_path,operation_type,function_tested,method_body,assertions,string_literals,integer_literals,is_edge_case,is_complete
+testIndexOf_char,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,indexOf,"final StrBuilder sb = new StrBuilder(""abab"");
+        assertEquals(0, sb.indexOf('a'));
+
+        // should work like String#indexOf
+        assertEquals(""abab"".indexOf('a'), sb.indexOf('a'));
+
+        assertEquals(1, sb.indexOf('b'));
+        assertEquals(""abab"".indexOf('b'), sb.indexOf('b'));
+
+        assertEquals(-1, sb.indexOf('z'));",assertEquals\(,abab; abab; abab,0; 1; 1,False,True
+testIndexOf_char_int,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,indexOf,"StrBuilder sb = new StrBuilder(""abab"");
+        assertEquals(0, sb.indexOf('a', -1));
+        assertEquals(0, sb.indexOf('a', 0));
+        assertEquals(2, sb.indexOf('a', 1));
+        assertEquals(-1, sb.indexOf('a', 4));
+        assertEquals(-1, sb.indexOf('a', 5));
+
+        // should work like String#indexOf
+        assertEquals(""abab"".indexOf('a', 1), sb.indexOf('a', 1));
+
+        assertEquals(3, sb.indexOf('b', 2));
+        assertEquals(""abab"".indexOf('b', 2), sb.indexOf('b', 2));
+
+        assertEquals(-1, sb.indexOf('z', 2));
+
+        sb = new StrBuilder(""xyzabc"");
+        assertEquals(2, sb.indexOf('z', 0));
+        assertEquals(-1, sb.indexOf('z', 3));",assertEquals\(,abab; abab; abab; xyzabc,0; 1; 0; 0; 2; 1; 1; 4; 1; 5; 1; 1; 3; 2; 2; 2; 1; 2; 2; 0; 1; 3,False,True
+testIndexOf_String,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,indexOf,"final StrBuilder sb = new StrBuilder(""abab"");
+
+        assertEquals(0, sb.indexOf(""a""));
+        //should work like String#indexOf
+        assertEquals(""abab"".indexOf(""a""), sb.indexOf(""a""));
+
+        assertEquals(0, sb.indexOf(""ab""));
+        //should work like String#indexOf
+        assertEquals(""abab"".indexOf(""ab""), sb.indexOf(""ab""));
+
+        assertEquals(1, sb.indexOf(""b""));
+        assertEquals(""abab"".indexOf(""b""), sb.indexOf(""b""));
+
+        assertEquals(1, sb.indexOf(""ba""));
+        assertEquals(""abab"".indexOf(""ba""), sb.indexOf(""ba""));
+
+        assertEquals(-1, sb.indexOf(""z""));
+
+        assertEquals(-1, sb.indexOf((String) null));",assertEquals\(,abab; a; abab; a; a; ab; abab; ab; ab; b; abab; b; b; ba; abab; ba; ba; z,0; 0; 1; 1; 1; 1,True,True
+testIndexOf_String_int,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,indexOf,"StrBuilder sb = new StrBuilder(""abab"");
+        assertEquals(0, sb.indexOf(""a"", -1));
+        assertEquals(0, sb.indexOf(""a"", 0));
+        assertEquals(2, sb.indexOf(""a"", 1));
+        assertEquals(2, sb.indexOf(""a"", 2));
+        assertEquals(-1, sb.indexOf(""a"", 3));
+        assertEquals(-1, sb.indexOf(""a"", 4));
+        assertEquals(-1, sb.indexOf(""a"", 5));
+
+        assertEquals(-1, sb.indexOf(""abcdef"", 0));
+        assertEquals(0, sb.indexOf("""", 0));
+        assertEquals(1, sb.indexOf("""", 1));
+
+        //should work like String#indexOf
+        assertEquals (""abab"".indexOf(""a"", 1), sb.indexOf(""a"", 1));
+
+        assertEquals(2, sb.indexOf(""ab"", 1));
+        //should work like String#indexOf
+        assertEquals(""abab"".indexOf(""ab"", 1), sb.indexOf(""ab"", 1));
+
+        assertEquals(3, sb.indexOf(""b"", 2));
+        assertEquals(""abab"".indexOf(""b"", 2), sb.indexOf(""b"", 2));
+
+        assertEquals(1, sb.indexOf(""ba"", 1));
+        assertEquals(""abab"".indexOf(""ba"", 2), sb.indexOf(""ba"", 2));
+
+        assertEquals(-1, sb.indexOf(""z"", 2));
+
+        sb = new StrBuilder(""xyzabc"");
+        assertEquals(2, sb.indexOf(""za"", 0));
+        assertEquals(-1, sb.indexOf(""za"", 3));
+
+        assertEquals(-1, sb.indexOf((String) null, 2));",assertEquals\(,abab; a; a; a; a; a; a; a; abcdef; ; ; abab; a; a; ab; abab; ab; ab; b; abab; b; b; ba; abab; ba; ba; z; xyzabc; za; za,0; 1; 0; 0; 2; 1; 2; 2; 1; 3; 1; 4; 1; 5; 1; 0; 0; 0; 1; 1; 1; 1; 2; 1; 1; 1; 3; 2; 2; 2; 1; 1; 2; 2; 1; 2; 2; 0; 1; 3; 1; 2,True,True
+testIndexOf_StrMatcher,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,indexOf,"final StrBuilder sb = new StrBuilder();
+        assertEquals(-1, sb.indexOf((StrMatcher) null));
+        assertEquals(-1, sb.indexOf(StrMatcher.charMatcher('a')));
+
+        sb.append(""ab bd"");
+        assertEquals(0, sb.indexOf(StrMatcher.charMatcher('a')));
+        assertEquals(1, sb.indexOf(StrMatcher.charMatcher('b')));
+        assertEquals(2, sb.indexOf(StrMatcher.spaceMatcher()));
+        assertEquals(4, sb.indexOf(StrMatcher.charMatcher('d')));
+        assertEquals(-1, sb.indexOf(StrMatcher.noneMatcher()));
+        assertEquals(-1, sb.indexOf((StrMatcher) null));
+
+        sb.append("" A1 junction"");
+        assertEquals(6, sb.indexOf(A_NUMBER_MATCHER));",assertEquals\(,ab bd;  A1 junction,1; 1; 0; 1; 2; 4; 1; 1; 6,True,True
+testIndexOf_StrMatcher_int,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,indexOf,"final StrBuilder sb = new StrBuilder();
+        assertEquals(-1, sb.indexOf((StrMatcher) null, 2));
+        assertEquals(-1, sb.indexOf(StrMatcher.charMatcher('a'), 2));
+        assertEquals(-1, sb.indexOf(StrMatcher.charMatcher('a'), 0));
+
+        sb.append(""ab bd"");
+        assertEquals(0, sb.indexOf(StrMatcher.charMatcher('a'), -2));
+        assertEquals(0, sb.indexOf(StrMatcher.charMatcher('a'), 0));
+        assertEquals(-1, sb.indexOf(StrMatcher.charMatcher('a'), 2));
+        assertEquals(-1, sb.indexOf(StrMatcher.charMatcher('a'), 20));
+
+        assertEquals(1, sb.indexOf(StrMatcher.charMatcher('b'), -1));
+        assertEquals(1, sb.indexOf(StrMatcher.charMatcher('b'), 0));
+        assertEquals(1, sb.indexOf(StrMatcher.charMatcher('b'), 1));
+        assertEquals(3, sb.indexOf(StrMatcher.charMatcher('b'), 2));
+        assertEquals(3, sb.indexOf(StrMatcher.charMatcher('b'), 3));
+        assertEquals(-1, sb.indexOf(StrMatcher.charMatcher('b'), 4));
+        assertEquals(-1, sb.indexOf(StrMatcher.charMatcher('b'), 5));
+        assertEquals(-1, sb.indexOf(StrMatcher.charMatcher('b'), 6));
+
+        assertEquals(2, sb.indexOf(StrMatcher.spaceMatcher(), -2));
+        assertEquals(2, sb.indexOf(StrMatcher.spaceMatcher(), 0));
+        assertEquals(2, sb.indexOf(StrMatcher.spaceMatcher(), 2));
+        assertEquals(-1, sb.indexOf(StrMatcher.spaceMatcher(), 4));
+        assertEquals(-1, sb.indexOf(StrMatcher.spaceMatcher(), 20));
+
+        assertEquals(-1, sb.indexOf(StrMatcher.noneMatcher(), 0));
+        assertEquals(-1, sb.indexOf((StrMatcher) null, 0));
+
+        sb.append("" A1 junction with A2"");
+        assertEquals(6, sb.indexOf(A_NUMBER_MATCHER, 5));
+        assertEquals(6, sb.indexOf(A_NUMBER_MATCHER, 6));
+        assertEquals(23, sb.indexOf(A_NUMBER_MATCHER, 7));
+        assertEquals(23, sb.indexOf(A_NUMBER_MATCHER, 22));
+        assertEquals(23, sb.indexOf(A_NUMBER_MATCHER, 23));
+        assertEquals(-1, sb.indexOf(A_NUMBER_MATCHER, 24));",assertEquals\(,ab bd;  A1 junction with A2,1; 2; 1; 2; 1; 0; 0; 2; 0; 0; 1; 2; 1; 20; 1; 1; 1; 0; 1; 1; 3; 2; 3; 3; 1; 4; 1; 5; 1; 6; 2; 2; 2; 0; 2; 2; 1; 4; 1; 20; 1; 0; 1; 0; 6; 5; 6; 6; 23; 7; 23; 22; 23; 23; 1; 24,True,True
+testIndexOfLang294,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,indexOf,"final StrBuilder sb = new StrBuilder(""onetwothree"");
+        sb.deleteFirst(""three"");
+        assertEquals(-1, sb.indexOf(""three""));",assertEquals\(,onetwothree; three; three,1,False,True
+testLang295,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,indexOf,"final StrBuilder sb = new StrBuilder(""onetwothree"");
+        sb.deleteFirst(""three"");
+        assertFalse(sb.contains('h'), ""The contains(char) method is looking beyond the end of the string"");
+        assertEquals(-1, sb.indexOf('h'), ""The indexOf(char) method is looking beyond the end of the string"");",assertEquals\(; assertFalse\(,onetwothree; three; The contains(char) method is looking beyond the end of the string; The indexOf(char) method is looking beyond the end of the string,1,False,True
+testToStringNull,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\concurrent\ConstantInitializerTest.java,string,indexOf,"final String s = new ConstantInitializer<>(null).toString();
+        assertTrue(s.indexOf(""object = null"") > 0, ""Object not found: "" + s);",assertTrue\(,object = null; Object not found: ,0,True,True
+testContains_StringWithBadSupplementaryChars,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsContainsTest.java,string,indexOf,"// Test edge case: 1/2 of a (broken) supplementary char
+        assertFalse(StringUtils.contains(CharUSuppCharLow, CharU20001));
+        assertFalse(StringUtils.contains(CharUSuppCharHigh, CharU20001));
+        assertFalse(StringUtils.contains(CharU20001, CharUSuppCharLow));
+        assertEquals(0, CharU20001.indexOf(CharUSuppCharHigh));
+        assertTrue(StringUtils.contains(CharU20001, CharUSuppCharHigh));
+        assertTrue(StringUtils.contains(CharU20001 + CharUSuppCharHigh + ""a"", ""a""));
+        assertTrue(StringUtils.contains(CharU20001 + CharUSuppCharLow + ""a"", ""a""));",assertEquals\(; assertTrue\(; assertFalse\(,a; a; a; a,1; 2; 0,True,True
+testContainsAny_StringCharArrayWithBadSupplementaryChars,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsContainsTest.java,string,indexOf,"// Test edge case: 1/2 of a (broken) supplementary char
+        assertFalse(StringUtils.containsAny(CharUSuppCharLow, CharU20001.toCharArray()));
+        assertFalse(StringUtils.containsAny(""abc"" + CharUSuppCharLow + ""xyz"", CharU20001.toCharArray()));
+        assertEquals(-1, CharUSuppCharHigh.indexOf(CharU20001));
+        assertFalse(StringUtils.containsAny(CharUSuppCharHigh, CharU20001.toCharArray()));
+        assertFalse(StringUtils.containsAny(CharU20001, CharUSuppCharLow.toCharArray()));
+        assertEquals(0, CharU20001.indexOf(CharUSuppCharHigh));
+        assertTrue(StringUtils.containsAny(CharU20001, CharUSuppCharHigh.toCharArray()));",assertEquals\(; assertTrue\(; assertFalse\(,abc; xyz,1; 2; 1; 0,True,True
+testContainsAny_StringCharArrayWithSupplementaryChars,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsContainsTest.java,string,indexOf,"assertTrue(StringUtils.containsAny(CharU20000 + CharU20001, CharU20000.toCharArray()));
+        assertTrue(StringUtils.containsAny(""a"" + CharU20000 + CharU20001, ""a"".toCharArray()));
+        assertTrue(StringUtils.containsAny(CharU20000 + ""a"" + CharU20001, ""a"".toCharArray()));
+        assertTrue(StringUtils.containsAny(CharU20000 + CharU20001 + ""a"", ""a"".toCharArray()));
+        assertTrue(StringUtils.containsAny(CharU20000 + CharU20001, CharU20001.toCharArray()));
+        assertTrue(StringUtils.containsAny(CharU20000, CharU20000.toCharArray()));
+        // Sanity check:
+        assertEquals(-1, CharU20000.indexOf(CharU20001));
+        assertEquals(0, CharU20000.indexOf(CharU20001.charAt(0)));
+        assertEquals(-1, CharU20000.indexOf(CharU20001.charAt(1)));
+        // Test:
+        assertFalse(StringUtils.containsAny(CharU20000, CharU20001.toCharArray()));
+        assertFalse(StringUtils.containsAny(CharU20001, CharU20000.toCharArray()));",assertEquals\(; assertTrue\(; assertFalse\(,a; a; a; a; a; a,1; 0; 0; 1; 1,False,True
+testContainsAny_StringWithBadSupplementaryChars,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsContainsTest.java,string,indexOf,"// Test edge case: 1/2 of a (broken) supplementary char
+        assertFalse(StringUtils.containsAny(CharUSuppCharLow, CharU20001));
+        assertEquals(-1, CharUSuppCharHigh.indexOf(CharU20001));
+        assertFalse(StringUtils.containsAny(CharUSuppCharHigh, CharU20001));
+        assertFalse(StringUtils.containsAny(CharU20001, CharUSuppCharLow));
+        assertEquals(0, CharU20001.indexOf(CharUSuppCharHigh));
+        assertTrue(StringUtils.containsAny(CharU20001, CharUSuppCharHigh));",assertEquals\(; assertTrue\(; assertFalse\(,,1; 2; 1; 0,True,True
+testContainsAny_StringWithSupplementaryChars,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsContainsTest.java,string,indexOf,"assertTrue(StringUtils.containsAny(CharU20000 + CharU20001, CharU20000));
+        assertTrue(StringUtils.containsAny(CharU20000 + CharU20001, CharU20001));
+        assertTrue(StringUtils.containsAny(CharU20000, CharU20000));
+        // Sanity check:
+        assertEquals(-1, CharU20000.indexOf(CharU20001));
+        assertEquals(0, CharU20000.indexOf(CharU20001.charAt(0)));
+        assertEquals(-1, CharU20000.indexOf(CharU20001.charAt(1)));
+        // Test:
+        assertFalse(StringUtils.containsAny(CharU20000, CharU20001));
+        assertFalse(StringUtils.containsAny(CharU20001, CharU20000));",assertEquals\(; assertTrue\(; assertFalse\(,,1; 0; 0; 1; 1,False,True
+testContainsNone_CharArrayWithBadSupplementaryChars,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsContainsTest.java,string,indexOf,"// Test edge case: 1/2 of a (broken) supplementary char
+        assertTrue(StringUtils.containsNone(CharUSuppCharLow, CharU20001.toCharArray()));
+        assertEquals(-1, CharUSuppCharHigh.indexOf(CharU20001));
+        assertTrue(StringUtils.containsNone(CharUSuppCharHigh, CharU20001.toCharArray()));
+        assertEquals(-1, CharU20001.indexOf(CharUSuppCharLow));
+        assertTrue(StringUtils.containsNone(CharU20001, CharUSuppCharLow.toCharArray()));
+        assertEquals(0, CharU20001.indexOf(CharUSuppCharHigh));
+        assertFalse(StringUtils.containsNone(CharU20001, CharUSuppCharHigh.toCharArray()));",assertEquals\(; assertTrue\(; assertFalse\(,,1; 2; 1; 1; 0,True,True
+testContainsNone_CharArrayWithSupplementaryChars,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsContainsTest.java,string,indexOf,"assertFalse(StringUtils.containsNone(CharU20000 + CharU20001, CharU20000.toCharArray()));
+        assertFalse(StringUtils.containsNone(CharU20000 + CharU20001, CharU20001.toCharArray()));
+        assertFalse(StringUtils.containsNone(CharU20000, CharU20000.toCharArray()));
+        // Sanity check:
+        assertEquals(-1, CharU20000.indexOf(CharU20001));
+        assertEquals(0, CharU20000.indexOf(CharU20001.charAt(0)));
+        assertEquals(-1, CharU20000.indexOf(CharU20001.charAt(1)));
+        // Test:
+        assertTrue(StringUtils.containsNone(CharU20000, CharU20001.toCharArray()));
+        assertTrue(StringUtils.containsNone(CharU20001, CharU20000.toCharArray()));",assertEquals\(; assertTrue\(; assertFalse\(,,1; 0; 0; 1; 1,False,True
+testContainsNone_StringWithBadSupplementaryChars,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsContainsTest.java,string,indexOf,"// Test edge case: 1/2 of a (broken) supplementary char
+        assertTrue(StringUtils.containsNone(CharUSuppCharLow, CharU20001));
+        assertEquals(-1, CharUSuppCharHigh.indexOf(CharU20001));
+        assertTrue(StringUtils.containsNone(CharUSuppCharHigh, CharU20001));
+        assertEquals(-1, CharU20001.indexOf(CharUSuppCharLow));
+        assertTrue(StringUtils.containsNone(CharU20001, CharUSuppCharLow));
+        assertEquals(0, CharU20001.indexOf(CharUSuppCharHigh));
+        assertFalse(StringUtils.containsNone(CharU20001, CharUSuppCharHigh));",assertEquals\(; assertTrue\(; assertFalse\(,,1; 2; 1; 1; 0,True,True
+testContainsNone_StringWithSupplementaryChars,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsContainsTest.java,string,indexOf,"assertFalse(StringUtils.containsNone(CharU20000 + CharU20001, CharU20000));
+        assertFalse(StringUtils.containsNone(CharU20000 + CharU20001, CharU20001));
+        assertFalse(StringUtils.containsNone(CharU20000, CharU20000));
+        // Sanity check:
+        assertEquals(-1, CharU20000.indexOf(CharU20001));
+        assertEquals(0, CharU20000.indexOf(CharU20001.charAt(0)));
+        assertEquals(-1, CharU20000.indexOf(CharU20001.charAt(1)));
+        // Test:
+        assertTrue(StringUtils.containsNone(CharU20000, CharU20001));
+        assertTrue(StringUtils.containsNone(CharU20001, CharU20000));",assertEquals\(; assertTrue\(; assertFalse\(,,1; 0; 0; 1; 1,False,True
+testIndexOfBoolean,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,indexOf,"boolean[] array = null;
+        assertEquals(-1, ArrayUtils.indexOf(array, true));
+        array = new boolean[0];
+        assertEquals(-1, ArrayUtils.indexOf(array, true));
+        array = new boolean[]{true, false, true",assertEquals\(,,1; 0; 1,True,True
+testIndexOfBooleanWithStartIndex,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,indexOf,"boolean[] array = null;
+        assertEquals(-1, ArrayUtils.indexOf(array, true, 2));
+        array = new boolean[0];
+        assertEquals(-1, ArrayUtils.indexOf(array, true, 2));
+        array = new boolean[]{true, false, true",assertEquals\(,,1; 2; 0; 1; 2,True,True
+testIndexOfByte,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,indexOf,"byte[] array = null;
+        assertEquals(-1, ArrayUtils.indexOf(array, (byte) 0));
+        array = new byte[]{0, 1, 2, 3, 0",assertEquals\(,,1; 0; 0; 1; 2; 3; 0,True,True
+testIndexOfByteWithStartIndex,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,indexOf,"byte[] array = null;
+        assertEquals(-1, ArrayUtils.indexOf(array, (byte) 0, 2));
+        array = new byte[]{0, 1, 2, 3, 0",assertEquals\(,,1; 0; 2; 0; 1; 2; 3; 0,True,True
+testIndexOfChar,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,indexOf,"char[] array = null;
+        assertEquals(-1, ArrayUtils.indexOf(array, 'a'));
+        array = new char[]{'a', 'b', 'c', 'd', 'a'",assertEquals\(,,1,True,True
+testIndexOfCharWithStartIndex,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,indexOf,"char[] array = null;
+        assertEquals(-1, ArrayUtils.indexOf(array, 'a', 2));
+        array = new char[]{'a', 'b', 'c', 'd', 'a'",assertEquals\(,,1; 2,True,True
+testIndexOfDouble,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,indexOf,"double[] array = null;
+        assertEquals(-1, ArrayUtils.indexOf(array, 0));
+        array = new double[0];
+        assertEquals(-1, ArrayUtils.indexOf(array, 0));
+        array = new double[]{0, 1, 2, 3, 0",assertEquals\(,,1; 0; 0; 1; 0; 0; 1; 2; 3; 0,True,True
+testIndexOfDoubleTolerance,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,indexOf,"double[] array = null;
+        assertEquals(-1, ArrayUtils.indexOf(array, (double) 0, (double) 0));
+        array = new double[0];
+        assertEquals(-1, ArrayUtils.indexOf(array, (double) 0, (double) 0));
+        array = new double[]{0, 1, 2, 3, 0",assertEquals\(,,1; 0; 0; 0; 1; 0; 0; 0; 1; 2; 3; 0,True,True
+testIndexOfDoubleWithStartIndex,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,indexOf,"double[] array = null;
+        assertEquals(-1, ArrayUtils.indexOf(array, 0, 2));
+        array = new double[0];
+        assertEquals(-1, ArrayUtils.indexOf(array, 0, 2));
+        array = new double[]{0, 1, 2, 3, 0",assertEquals\(,,1; 0; 2; 0; 1; 0; 2; 0; 1; 2; 3; 0,True,True
+testIndexOfDoubleWithStartIndexTolerance,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,indexOf,"double[] array = null;
+        assertEquals(-1, ArrayUtils.indexOf(array, 0, 2, 0));
+        array = new double[0];
+        assertEquals(-1, ArrayUtils.indexOf(array, 0, 2, 0));
+        array = new double[]{0, 1, 2, 3, 0",assertEquals\(,,1; 0; 2; 0; 0; 1; 0; 2; 0; 0; 1; 2; 3; 0,True,True
+testIndexOfFloat,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,indexOf,"float[] array = null;
+        assertEquals(-1, ArrayUtils.indexOf(array, 0));
+        array = new float[0];
+        assertEquals(-1, ArrayUtils.indexOf(array, 0));
+        array = new float[]{0, 1, 2, 3, 0",assertEquals\(,,1; 0; 0; 1; 0; 0; 1; 2; 3; 0,True,True
+testIndexOfFloatWithStartIndex,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,indexOf,"float[] array = null;
+        assertEquals(-1, ArrayUtils.indexOf(array, 0, 2));
+        array = new float[0];
+        assertEquals(-1, ArrayUtils.indexOf(array, 0, 2));
+        array = new float[]{0, 1, 2, 3, 0",assertEquals\(,,1; 0; 2; 0; 1; 0; 2; 0; 1; 2; 3; 0,True,True
+testIndexOfInt,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,indexOf,"int[] array = null;
+        assertEquals(-1, ArrayUtils.indexOf(array, 0));
+        array = new int[]{0, 1, 2, 3, 0",assertEquals\(,,1; 0; 0; 1; 2; 3; 0,True,True
+testIndexOfIntWithStartIndex,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,indexOf,"int[] array = null;
+        assertEquals(-1, ArrayUtils.indexOf(array, 0, 2));
+        array = new int[]{0, 1, 2, 3, 0",assertEquals\(,,1; 0; 2; 0; 1; 2; 3; 0,True,True
+testIndexOfLong,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,indexOf,"long[] array = null;
+        assertEquals(-1, ArrayUtils.indexOf(array, 0));
+        array = new long[]{0, 1, 2, 3, 0",assertEquals\(,,1; 0; 0; 1; 2; 3; 0,True,True
+testIndexOfLongWithStartIndex,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,indexOf,"long[] array = null;
+        assertEquals(-1, ArrayUtils.indexOf(array, 0, 2));
+        array = new long[]{0, 1, 2, 3, 0",assertEquals\(,,1; 0; 2; 0; 1; 2; 3; 0,True,True
+testIndexOfShort,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,indexOf,"short[] array = null;
+        assertEquals(-1, ArrayUtils.indexOf(array, (short) 0));
+        array = new short[]{0, 1, 2, 3, 0",assertEquals\(,,1; 0; 0; 1; 2; 3; 0,True,True
+testIndexOfShortWithStartIndex,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,indexOf,"short[] array = null;
+        assertEquals(-1, ArrayUtils.indexOf(array, (short) 0, 2));
+        array = new short[]{0, 1, 2, 3, 0",assertEquals\(,,1; 0; 2; 0; 1; 2; 3; 0,True,True
+testAppendToStringUsingMultiLineStyle,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\ToStringBuilderTest.java,string,indexOf,"final MultiLineTestObject obj = new MultiLineTestObject();
+        final ToStringBuilder testBuilder = new ToStringBuilder(this, ToStringStyle.MULTI_LINE_STYLE).appendToString(obj.toString());
+        assertEquals(-1, testBuilder.toString().indexOf(""testInt=31337""));",assertEquals\(,testInt=31337,1; 31337,False,True
+testIndexOf_char,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsEqualsIndexOfTest.java,string,indexOf,"assertEquals(-1, StringUtils.indexOf(null, ' '));
+        assertEquals(-1, StringUtils.indexOf("""", ' '));
+        assertEquals(0, StringUtils.indexOf(""aabaabaa"", 'a'));
+        assertEquals(2, StringUtils.indexOf(""aabaabaa"", 'b'));
+
+        assertEquals(2, StringUtils.indexOf(new StringBuilder(""aabaabaa""), 'b'));
+        assertEquals(StringUtils.INDEX_NOT_FOUND, StringUtils.indexOf(new StringBuilder(""aabaabaa""), -1738));",assertEquals\(,; aabaabaa; aabaabaa; aabaabaa; aabaabaa,1; 1; 0; 2; 2; 1738,True,True
+testIndexOf_charInt,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsEqualsIndexOfTest.java,string,indexOf,"assertEquals(-1, StringUtils.indexOf(null, ' ', 0));
+        assertEquals(-1, StringUtils.indexOf(null, ' ', -1));
+        assertEquals(-1, StringUtils.indexOf("""", ' ', 0));
+        assertEquals(-1, StringUtils.indexOf("""", ' ', -1));
+        assertEquals(0, StringUtils.indexOf(""aabaabaa"", 'a', 0));
+        assertEquals(2, StringUtils.indexOf(""aabaabaa"", 'b', 0));
+        assertEquals(5, StringUtils.indexOf(""aabaabaa"", 'b', 3));
+        assertEquals(-1, StringUtils.indexOf(""aabaabaa"", 'b', 9));
+        assertEquals(2, StringUtils.indexOf(""aabaabaa"", 'b', -1));
+
+        assertEquals(5, StringUtils.indexOf(new StringBuilder(""aabaabaa""), 'b', 3));
+
+        //LANG-1300 tests go here
+        final int CODE_POINT = 0x2070E;
+        StringBuilder builder = new StringBuilder();
+        builder.appendCodePoint(CODE_POINT);
+        assertEquals(0, StringUtils.indexOf(builder, CODE_POINT, 0));
+        assertEquals(0, StringUtils.indexOf(builder.toString(), CODE_POINT, 0));
+        builder.appendCodePoint(CODE_POINT);
+        assertEquals(2, StringUtils.indexOf(builder, CODE_POINT, 1));
+        assertEquals(2, StringUtils.indexOf(builder.toString(), CODE_POINT, 1));
+        // inner branch on the supplementary character block
+        final char[] tmp = { (char) 55361",assertEquals\(,; ; aabaabaa; aabaabaa; aabaabaa; aabaabaa; aabaabaa; aabaabaa,1; 0; 1; 1; 1; 0; 1; 1; 0; 0; 2; 0; 5; 3; 1; 9; 2; 1; 5; 3; 1300; 0; 0; 0; 0; 2; 1; 2; 1; 55361,True,True
+testIndexOf_String,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsEqualsIndexOfTest.java,string,indexOf,"assertEquals(-1, StringUtils.indexOf(null, null));
+        assertEquals(-1, StringUtils.indexOf("""", null));
+        assertEquals(0, StringUtils.indexOf("""", """"));
+        assertEquals(0, StringUtils.indexOf(""aabaabaa"", ""a""));
+        assertEquals(2, StringUtils.indexOf(""aabaabaa"", ""b""));
+        assertEquals(1, StringUtils.indexOf(""aabaabaa"", ""ab""));
+        assertEquals(0, StringUtils.indexOf(""aabaabaa"", """"));
+
+        assertEquals(2, StringUtils.indexOf(new StringBuilder(""aabaabaa""), ""b""));",assertEquals\(,; ; ; aabaabaa; a; aabaabaa; b; aabaabaa; ab; aabaabaa; ; aabaabaa; b,1; 1; 0; 0; 2; 1; 0; 2,True,True
+testIndexOf_StringInt,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsEqualsIndexOfTest.java,string,indexOf,"assertEquals(-1, StringUtils.indexOf(null, null, 0));
+        assertEquals(-1, StringUtils.indexOf(null, null, -1));
+        assertEquals(-1, StringUtils.indexOf(null, """", 0));
+        assertEquals(-1, StringUtils.indexOf(null, """", -1));
+        assertEquals(-1, StringUtils.indexOf("""", null, 0));
+        assertEquals(-1, StringUtils.indexOf("""", null, -1));
+        assertEquals(0, StringUtils.indexOf("""", """", 0));
+        assertEquals(0, StringUtils.indexOf("""", """", -1));
+        assertEquals(0, StringUtils.indexOf("""", """", 9));
+        assertEquals(0, StringUtils.indexOf(""abc"", """", 0));
+        assertEquals(0, StringUtils.indexOf(""abc"", """", -1));
+        assertEquals(3, StringUtils.indexOf(""abc"", """", 9));
+        assertEquals(3, StringUtils.indexOf(""abc"", """", 3));
+        assertEquals(0, StringUtils.indexOf(""aabaabaa"", ""a"", 0));
+        assertEquals(2, StringUtils.indexOf(""aabaabaa"", ""b"", 0));
+        assertEquals(1, StringUtils.indexOf(""aabaabaa"", ""ab"", 0));
+        assertEquals(5, StringUtils.indexOf(""aabaabaa"", ""b"", 3));
+        assertEquals(-1, StringUtils.indexOf(""aabaabaa"", ""b"", 9));
+        assertEquals(2, StringUtils.indexOf(""aabaabaa"", ""b"", -1));
+        assertEquals(2, StringUtils.indexOf(""aabaabaa"", """", 2));
+
+        // Test that startIndex works correctly, i.e. cannot match before startIndex
+        assertEquals(7, StringUtils.indexOf(""12345678"", ""8"", 5));
+        assertEquals(7, StringUtils.indexOf(""12345678"", ""8"", 6));
+        assertEquals(7, StringUtils.indexOf(""12345678"", ""8"", 7)); // 7 is last index
+        assertEquals(-1, StringUtils.indexOf(""12345678"", ""8"", 8));
+
+        assertEquals(5, StringUtils.indexOf(new StringBuilder(""aabaabaa""), ""b"", 3));",assertEquals\(,; ; ; ; ; ; ; ; ; ; abc; ; abc; ; abc; ; abc; ; aabaabaa; a; aabaabaa; b; aabaabaa; ab; aabaabaa; b; aabaabaa; b; aabaabaa; b; aabaabaa; ; 12345678; 8; 12345678; 8; 12345678; 8; 12345678; 8; aabaabaa; b,1; 0; 1; 1; 1; 0; 1; 1; 1; 0; 1; 1; 0; 0; 0; 1; 0; 9; 0; 0; 0; 1; 3; 9; 3; 3; 0; 0; 2; 0; 1; 0; 5; 3; 1; 9; 2; 1; 2; 2; 7; 12345678; 8; 5; 7; 12345678; 8; 6; 7; 12345678; 8; 7; 7; 1; 12345678; 8; 8; 5; 3,True,True

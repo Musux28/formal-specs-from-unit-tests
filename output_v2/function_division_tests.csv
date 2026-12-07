@@ -1,0 +1,285 @@
+method_name,file_path,operation_type,function_tested,method_body,assertions,string_literals,integer_literals,is_edge_case,is_complete
+testStripAccentsUnicodeVulgarFractions,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsTrimStripTest.java,integer,division,"// 1/4, note ""⁄"", not ""/"".
+        assertEquals(""1⁄4"", StringUtils.stripAccents(""\u00BC""));
+        // 1/2, note ""⁄"", not ""/"".
+        assertEquals(""1⁄2"", StringUtils.stripAccents(""\u00BD""));
+        // 3/4, note ""⁄"", not ""/"".
+        assertEquals(""3⁄4"", StringUtils.stripAccents(""\u00BE""));",assertEquals\(,⁄; /; 1⁄4; \u00BC; ⁄; /; 1⁄2; \u00BD; ⁄; /; 3⁄4; \u00BE,1; 4; 1; 4; 1; 2; 1; 2; 3; 4; 3; 4,False,True
+testOSMatchesName,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\SystemUtilsTest.java,integer,division,"String osName = null;
+        assertFalse(SystemUtils.isOsNameMatch(osName, ""Windows""));
+        osName = """";
+        assertFalse(SystemUtils.isOsNameMatch(osName, ""Windows""));
+        osName = ""Windows 95"";
+        assertTrue(SystemUtils.isOsNameMatch(osName, ""Windows""));
+        osName = ""Windows NT"";
+        assertTrue(SystemUtils.isOsNameMatch(osName, ""Windows""));
+        osName = ""OS/2"";
+        assertFalse(SystemUtils.isOsNameMatch(osName, ""Windows""));",assertTrue\(; assertFalse\(,Windows; ; Windows; Windows 95; Windows; Windows NT; Windows; OS/2; Windows,95; 2,True,True
+testOSMatchesNameAndVersion,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\SystemUtilsTest.java,integer,division,"String osName = null;
+        String osVersion = null;
+        assertFalse(SystemUtils.isOsMatch(osName, osVersion, ""Windows 9"", ""4.1""));
+        osName = """";
+        osVersion = """";
+        assertFalse(SystemUtils.isOsMatch(osName, osVersion, ""Windows 9"", ""4.1""));
+        osName = ""Windows 95"";
+        osVersion = ""4.0"";
+        assertFalse(SystemUtils.isOsMatch(osName, osVersion, ""Windows 9"", ""4.1""));
+        osName = ""Windows 95"";
+        osVersion = ""4.1"";
+        assertTrue(SystemUtils.isOsMatch(osName, osVersion, ""Windows 9"", ""4.1""));
+        osName = ""Windows 98"";
+        osVersion = ""4.1"";
+        assertTrue(SystemUtils.isOsMatch(osName, osVersion, ""Windows 9"", ""4.1""));
+        osName = ""Windows NT"";
+        osVersion = ""4.0"";
+        assertFalse(SystemUtils.isOsMatch(osName, osVersion, ""Windows 9"", ""4.1""));
+        osName = ""OS/2"";
+        osVersion = ""4.0"";
+        assertFalse(SystemUtils.isOsMatch(osName, osVersion, ""Windows 9"", ""4.1""));",assertTrue\(; assertFalse\(,Windows 9; 4.1; ; ; Windows 9; 4.1; Windows 95; 4.0; Windows 9; 4.1; Windows 95; 4.1; Windows 9; 4.1; Windows 98; 4.1; Windows 9; 4.1; Windows NT; 4.0; Windows 9; 4.1; OS/2; 4.0; Windows 9; 4.1,9; 4; 1; 9; 4; 1; 95; 4; 0; 9; 4; 1; 95; 4; 1; 9; 4; 1; 98; 4; 1; 9; 4; 1; 4; 0; 9; 4; 1; 2; 4; 0; 9; 4; 1,True,True
+testFactory_String_improper,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\FractionTest.java,integer,division,"Fraction f;
+
+        f = Fraction.getFraction(""0/1"");
+        assertEquals(0, f.getNumerator());
+        assertEquals(1, f.getDenominator());
+
+        f = Fraction.getFraction(""1/5"");
+        assertEquals(1, f.getNumerator());
+        assertEquals(5, f.getDenominator());
+
+        f = Fraction.getFraction(""1/2"");
+        assertEquals(1, f.getNumerator());
+        assertEquals(2, f.getDenominator());
+
+        f = Fraction.getFraction(""2/3"");
+        assertEquals(2, f.getNumerator());
+        assertEquals(3, f.getDenominator());
+
+        f = Fraction.getFraction(""7/3"");
+        assertEquals(7, f.getNumerator());
+        assertEquals(3, f.getDenominator());
+
+        f = Fraction.getFraction(""2/4"");
+        assertEquals(2, f.getNumerator());
+        assertEquals(4, f.getDenominator());
+
+        assertThrows(NumberFormatException.class, () -> Fraction.getFraction(""2/d""));
+        assertThrows(NumberFormatException.class, () -> Fraction.getFraction(""2e/3""));
+        assertThrows(NumberFormatException.class, () -> Fraction.getFraction(""2/""));
+        assertThrows(NumberFormatException.class, () -> Fraction.getFraction(""/""));",assertEquals\(; assertThrows\(,0/1; 1/5; 1/2; 2/3; 7/3; 2/4; 2/d; 2e/3; 2/; /,0; 1; 0; 1; 1; 5; 1; 5; 1; 2; 1; 2; 2; 3; 2; 3; 7; 3; 7; 3; 2; 4; 2; 4; 2; 3; 2,True,True
+testFactory_String_proper,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\FractionTest.java,integer,division,"Fraction f;
+
+        f = Fraction.getFraction(""0 0/1"");
+        assertEquals(0, f.getNumerator());
+        assertEquals(1, f.getDenominator());
+
+        f = Fraction.getFraction(""1 1/5"");
+        assertEquals(6, f.getNumerator());
+        assertEquals(5, f.getDenominator());
+
+        f = Fraction.getFraction(""7 1/2"");
+        assertEquals(15, f.getNumerator());
+        assertEquals(2, f.getDenominator());
+
+        f = Fraction.getFraction(""1 2/4"");
+        assertEquals(6, f.getNumerator());
+        assertEquals(4, f.getDenominator());
+
+        f = Fraction.getFraction(""-7 1/2"");
+        assertEquals(-15, f.getNumerator());
+        assertEquals(2, f.getDenominator());
+
+        f = Fraction.getFraction(""-1 2/4"");
+        assertEquals(-6, f.getNumerator());
+        assertEquals(4, f.getDenominator());
+
+        assertThrows(NumberFormatException.class, () -> Fraction.getFraction(""2 3""));
+        assertThrows(NumberFormatException.class, () -> Fraction.getFraction(""a 3""));
+        assertThrows(NumberFormatException.class, () -> Fraction.getFraction(""2 b/4""));
+        assertThrows(NumberFormatException.class, () -> Fraction.getFraction(""2 ""));
+        assertThrows(NumberFormatException.class, () -> Fraction.getFraction("" 3""));
+        assertThrows(NumberFormatException.class, () -> Fraction.getFraction("" ""));",assertEquals\(; assertThrows\(,0 0/1; 1 1/5; 7 1/2; 1 2/4; -7 1/2; -1 2/4; 2 3; a 3; 2 b/4; 2 ;  3;  ,0; 0; 1; 0; 1; 1; 1; 5; 6; 5; 7; 1; 2; 15; 2; 1; 2; 4; 6; 4; 7; 1; 2; 15; 2; 1; 2; 4; 6; 4; 2; 3; 3; 2; 4; 2; 3,True,True
+testReduce,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\FractionTest.java,integer,division,"Fraction f;
+
+        f = Fraction.getFraction(50, 75);
+        Fraction result = f.reduce();
+        assertEquals(2, result.getNumerator());
+        assertEquals(3, result.getDenominator());
+
+        f = Fraction.getFraction(-2, -3);
+        result = f.reduce();
+        assertEquals(2, result.getNumerator());
+        assertEquals(3, result.getDenominator());
+
+        f = Fraction.getFraction(2, -3);
+        result = f.reduce();
+        assertEquals(-2, result.getNumerator());
+        assertEquals(3, result.getDenominator());
+
+        f = Fraction.getFraction(-2, 3);
+        result = f.reduce();
+        assertEquals(-2, result.getNumerator());
+        assertEquals(3, result.getDenominator());
+        assertSame(f, result);
+
+        f = Fraction.getFraction(2, 3);
+        result = f.reduce();
+        assertEquals(2, result.getNumerator());
+        assertEquals(3, result.getDenominator());
+        assertSame(f, result);
+
+        f = Fraction.getFraction(0, 1);
+        result = f.reduce();
+        assertEquals(0, result.getNumerator());
+        assertEquals(1, result.getDenominator());
+        assertSame(f, result);
+
+        f = Fraction.getFraction(0, 100);
+        result = f.reduce();
+        assertEquals(0, result.getNumerator());
+        assertEquals(1, result.getDenominator());
+        assertSame(result, Fraction.ZERO);
+
+        f = Fraction.getFraction(Integer.MIN_VALUE, 2);
+        result = f.reduce();
+        assertEquals(Integer.MIN_VALUE / 2, result.getNumerator());
+        assertEquals(1, result.getDenominator());",assertEquals\(; assertSame\(,,50; 75; 2; 3; 2; 3; 2; 3; 2; 3; 2; 3; 2; 3; 2; 3; 2; 3; 2; 3; 0; 1; 0; 1; 0; 100; 0; 1; 2; 2; 1,True,True
+testToProperString,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\FractionTest.java,integer,division,"Fraction f;
+
+        f = Fraction.getFraction(3, 5);
+        final String str = f.toProperString();
+        assertEquals(""3/5"", str);
+        assertSame(str, f.toProperString());
+
+        f = Fraction.getFraction(7, 5);
+        assertEquals(""1 2/5"", f.toProperString());
+
+        f = Fraction.getFraction(14, 10);
+        assertEquals(""1 4/10"", f.toProperString());
+
+        f = Fraction.getFraction(4, 2);
+        assertEquals(""2"", f.toProperString());
+
+        f = Fraction.getFraction(0, 2);
+        assertEquals(""0"", f.toProperString());
+
+        f = Fraction.getFraction(2, 2);
+        assertEquals(""1"", f.toProperString());
+
+        f = Fraction.getFraction(-7, 5);
+        assertEquals(""-1 2/5"", f.toProperString());
+
+        f = Fraction.getFraction(Integer.MIN_VALUE, 0, 1);
+        assertEquals(""-2147483648"", f.toProperString());
+
+        f = Fraction.getFraction(-1, 1, Integer.MAX_VALUE);
+        assertEquals(""-1 1/2147483647"", f.toProperString());
+
+        assertEquals(""-1"", Fraction.getFraction(-1).toProperString());",assertEquals\(; assertSame\(,3/5; 1 2/5; 1 4/10; 2; 0; 1; -1 2/5; -2147483648; -1 1/2147483647; -1,3; 5; 3; 5; 7; 5; 1; 2; 5; 14; 10; 1; 4; 10; 4; 2; 2; 0; 2; 0; 2; 2; 1; 7; 5; 1; 2; 5; 0; 1; 2147483648; 1; 1; 1; 1; 2147483647; 1; 1,True,True
+testToString,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\FractionTest.java,integer,division,"Fraction f;
+
+        f = Fraction.getFraction(3, 5);
+        final String str = f.toString();
+        assertEquals(""3/5"", str);
+        assertSame(str, f.toString());
+
+        f = Fraction.getFraction(7, 5);
+        assertEquals(""7/5"", f.toString());
+
+        f = Fraction.getFraction(4, 2);
+        assertEquals(""4/2"", f.toString());
+
+        f = Fraction.getFraction(0, 2);
+        assertEquals(""0/2"", f.toString());
+
+        f = Fraction.getFraction(2, 2);
+        assertEquals(""2/2"", f.toString());
+
+        f = Fraction.getFraction(Integer.MIN_VALUE, 0, 1);
+        assertEquals(""-2147483648/1"", f.toString());
+
+        f = Fraction.getFraction(-1, 1, Integer.MAX_VALUE);
+        assertEquals(""-2147483648/2147483647"", f.toString());",assertEquals\(; assertSame\(,3/5; 7/5; 4/2; 0/2; 2/2; -2147483648/1; -2147483648/2147483647,3; 5; 3; 5; 7; 5; 7; 5; 4; 2; 4; 2; 0; 2; 0; 2; 2; 2; 2; 2; 0; 1; 2147483648; 1; 1; 1; 2147483648; 2147483647,True,True
+testParseOffset,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastDateParserTest.java,integer,division,"final DateParser parser = getInstance(YMD_SLASH);
+        final Date date = parser.parse(""Today is 2015/07/04"", new ParsePosition(9));
+
+        final Calendar cal = Calendar.getInstance();
+        cal.clear();
+        cal.set(2015, Calendar.JULY, 4);
+        assertEquals(cal.getTime(), date);",assertEquals\(,Today is 2015/07/04,2015; 07; 04; 9; 2015; 4,False,True
+testLowYearPadding,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastDatePrinterTest.java,integer,division,"final Calendar cal = Calendar.getInstance();
+        final DatePrinter format = getInstance(YYYY_MM_DD);
+
+        cal.set(1, Calendar.JANUARY, 1);
+        assertEquals(""0001/01/01"", format.format(cal));
+        cal.set(10, Calendar.JANUARY, 1);
+        assertEquals(""0010/01/01"", format.format(cal));
+        cal.set(100, Calendar.JANUARY, 1);
+        assertEquals(""0100/01/01"", format.format(cal));
+        cal.set(999, Calendar.JANUARY, 1);
+        assertEquals(""0999/01/01"", format.format(cal));",assertEquals\(,0001/01/01; 0010/01/01; 0100/01/01; 0999/01/01,1; 1; 0001; 01; 01; 10; 1; 0010; 01; 01; 100; 1; 0100; 01; 01; 999; 1; 0999; 01; 01,False,True
+testSimpleDate,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastDatePrinterTest.java,integer,division,"final Calendar cal = Calendar.getInstance();
+        final DatePrinter format = getInstance(YYYY_MM_DD);
+
+        cal.set(2004, Calendar.DECEMBER, 31);
+        assertEquals(""2004/12/31"", format.format(cal));
+        cal.set(999, Calendar.DECEMBER, 31);
+        assertEquals(""0999/12/31"", format.format(cal));
+        cal.set(1, Calendar.MARCH, 2);
+        assertEquals(""0001/03/02"", format.format(cal));",assertEquals\(,2004/12/31; 0999/12/31; 0001/03/02,2004; 31; 2004; 12; 31; 999; 31; 0999; 12; 31; 1; 2; 0001; 03; 02,False,True
+testWrap_StringIntStringBooleanString,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\WordUtilsTest.java,integer,division,"//no changes test
+        String input = ""flammable/inflammable"";
+        String expected = ""flammable/inflammable"";
+        assertEquals(expected, WordUtils.wrap(input, 30, ""\n"", false, ""/""));
+
+        // wrap on / and small width
+        expected = ""flammable\ninflammable"";
+        assertEquals(expected, WordUtils.wrap(input, 2, ""\n"", false, ""/""));
+
+        // wrap long words on / 1
+        expected = ""flammable\ninflammab\nle"";
+        assertEquals(expected, WordUtils.wrap(input, 9, ""\n"", true, ""/""));
+
+        // wrap long words on / 2
+        expected = ""flammable\ninflammable"";
+        assertEquals(expected, WordUtils.wrap(input, 15, ""\n"", true, ""/""));
+
+        // wrap long words on / 3
+        input = ""flammableinflammable"";
+        expected = ""flammableinflam\nmable"";
+        assertEquals(expected, WordUtils.wrap(input, 15, ""\n"", true, ""/""));",assertEquals\(,flammable/inflammable; flammable/inflammable; \n; /; flammable\ninflammable; \n; /; flammable\ninflammab\nle; \n; /; flammable\ninflammable; \n; /; flammableinflammable; flammableinflam\nmable; \n; /,30; 2; 1; 9; 2; 15; 3; 15,False,True
+testJoin_List_CharDelimiter,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsTest.java,integer,division,"assertEquals(""/"", StringUtils.join(MIXED_STRING_LIST, '/', 0, MIXED_STRING_LIST.size() - 1));
+        assertEquals(""foo"", StringUtils.join(MIXED_TYPE_OBJECT_LIST, '/', 0, 1));
+        assertEquals(""foo/2"", StringUtils.join(MIXED_TYPE_OBJECT_LIST, '/', 0, 2));
+        assertEquals(""2"", StringUtils.join(MIXED_TYPE_OBJECT_LIST, '/', 1, 2));
+        assertEquals("""", StringUtils.join(MIXED_TYPE_OBJECT_LIST, '/', 2, 1));
+        assertNull(null, StringUtils.join((List<?>) null, '/', 0, 1));",assertEquals\(; assertNull\(,/; foo; foo/2; 2; ,0; 1; 0; 1; 2; 0; 2; 2; 1; 2; 2; 1; 0; 1,True,True
+testInputHasLessCharacters,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastDateParser_MoreOrLessTest.java,integer,division,"final FastDateParser parser = new FastDateParser(""MM/dd/yyy"", TimeZone.getDefault(), Locale.getDefault());
+        final ParsePosition parsePosition = new ParsePosition(0);
+        assertNull(parser.parse(""03/23"", parsePosition));
+        assertEquals(5, parsePosition.getErrorIndex());",assertEquals\(; assertNull\(,MM/dd/yyy; 03/23,0; 03; 23; 5,True,True
+testInputHasMoreCharacters,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastDateParser_MoreOrLessTest.java,integer,division,"final FastDateParser parser = new FastDateParser(""MM/dd"", TimeZone.getDefault(), Locale.getDefault());
+        final ParsePosition parsePosition = new ParsePosition(0);
+        final Date date = parser.parse(""3/23/61"", parsePosition);
+        assertEquals(4, parsePosition.getIndex());
+
+        final Calendar calendar = Calendar.getInstance();
+        calendar.setTime(date);
+        assertEquals(2, calendar.get(Calendar.MONTH));
+        assertEquals(23, calendar.get(Calendar.DATE));",assertEquals\(,MM/dd; 3/23/61,0; 3; 23; 61; 4; 2; 23,False,True
+testInputHasPrecedingCharacters,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastDateParser_MoreOrLessTest.java,integer,division,"final FastDateParser parser = new FastDateParser(""MM/dd"", TimeZone.getDefault(), Locale.getDefault());
+        final ParsePosition parsePosition = new ParsePosition(0);
+        final Date date = parser.parse(""A 3/23/61"", parsePosition);
+        assertNull(date);
+        assertEquals(0, parsePosition.getIndex());
+        assertEquals(0, parsePosition.getErrorIndex());",assertEquals\(; assertNull\(,MM/dd; A 3/23/61,0; 3; 23; 61; 0; 0,True,True
+testInputHasWhitespace,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastDateParser_MoreOrLessTest.java,integer,division,"final FastDateParser parser = new FastDateParser(""M/d/y"", TimeZone.getDefault(), Locale.getDefault());
+        //SimpleDateFormat parser = new SimpleDateFormat(""M/d/y"");
+        final ParsePosition parsePosition = new ParsePosition(0);
+        final Date date = parser.parse("" 3/ 23/ 1961"", parsePosition);
+        assertEquals(12, parsePosition.getIndex());
+
+        final Calendar calendar = Calendar.getInstance();
+        calendar.setTime(date);
+        assertEquals(1961, calendar.get(Calendar.YEAR));
+        assertEquals(2, calendar.get(Calendar.MONTH));
+        assertEquals(23, calendar.get(Calendar.DATE));",assertEquals\(,M/d/y; M/d/y;  3/ 23/ 1961,0; 3; 23; 1961; 12; 1961; 2; 23,False,True

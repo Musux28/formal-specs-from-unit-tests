@@ -1,0 +1,1703 @@
+method_name,file_path,operation_type,function_tested,method_body,assertions,string_literals,integer_literals,is_edge_case,is_complete
+testAddContextValue,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\AbstractExceptionContextTest.java,string,contains,"final String message = exceptionContext.getFormattedExceptionMessage(TEST_MESSAGE);
+        assertTrue(message.contains(TEST_MESSAGE));
+        assertTrue(message.contains(""test1""));
+        assertTrue(message.contains(""test2""));
+        assertTrue(message.contains(""test Date""));
+        assertTrue(message.contains(""test Nbr""));
+        assertTrue(message.contains(""some value""));
+        assertTrue(message.contains(""5""));
+
+        assertNull(exceptionContext.getFirstContextValue(""test1""));
+        assertEquals(""some value"", exceptionContext.getFirstContextValue(""test2""));
+
+        assertEquals(5, exceptionContext.getContextLabels().size());
+        assertTrue(exceptionContext.getContextLabels().contains(""test1""));
+        assertTrue(exceptionContext.getContextLabels().contains(""test2""));
+        assertTrue(exceptionContext.getContextLabels().contains(""test Date""));
+        assertTrue(exceptionContext.getContextLabels().contains(""test Nbr""));
+
+        exceptionContext.addContextValue(""test2"", ""different value"");
+        assertEquals(5, exceptionContext.getContextLabels().size());
+        assertTrue(exceptionContext.getContextLabels().contains(""test2""));
+
+        final String contextMessage = exceptionContext.getFormattedExceptionMessage(null);
+        assertFalse(contextMessage.contains(TEST_MESSAGE));",assertEquals\(; assertTrue\(; assertFalse\(; assertNull\(,test1; test2; test Date; test Nbr; some value; 5; test1; some value; test2; test1; test2; test Date; test Nbr; test2; different value; test2,5; 5; 5,True,True
+testGetContextLabels,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\AbstractExceptionContextTest.java,string,contains,"assertEquals(5, exceptionContext.getContextEntries().size());
+
+        exceptionContext.addContextValue(""test2"", ""different value"");
+
+        final Set<String> labels = exceptionContext.getContextLabels();
+        assertEquals(6, exceptionContext.getContextEntries().size());
+        assertEquals(5, labels.size());
+        assertTrue(labels.contains(""test1""));
+        assertTrue(labels.contains(""test2""));
+        assertTrue(labels.contains(""test Date""));
+        assertTrue(labels.contains(""test Nbr""));",assertEquals\(; assertTrue\(,test2; different value; test1; test2; test Date; test Nbr,5; 6; 5,True,True
+testSetContextValue,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\AbstractExceptionContextTest.java,string,contains,"exceptionContext.addContextValue(""test2"", ""different value"");
+        exceptionContext.setContextValue(""test3"", ""3"");
+
+        final String message = exceptionContext.getFormattedExceptionMessage(TEST_MESSAGE);
+        assertTrue(message.contains(TEST_MESSAGE));
+        assertTrue(message.contains(""test Poorly written obj""));
+        assertTrue(message.contains(""Crap""));
+
+        assertNull(exceptionContext.getFirstContextValue(""crap""));
+        assertInstanceOf(ObjectWithFaultyToString.class, exceptionContext.getFirstContextValue(""test Poorly written obj""));
+
+        assertEquals(7, exceptionContext.getContextEntries().size());
+        assertEquals(6, exceptionContext.getContextLabels().size());
+
+        assertTrue(exceptionContext.getContextLabels().contains(""test Poorly written obj""));
+        assertFalse(exceptionContext.getContextLabels().contains(""crap""));
+
+        exceptionContext.setContextValue(""test Poorly written obj"", ""replacement"");
+
+        assertEquals(7, exceptionContext.getContextEntries().size());
+        assertEquals(6, exceptionContext.getContextLabels().size());
+
+        exceptionContext.setContextValue(""test2"", ""another"");
+
+        assertEquals(6, exceptionContext.getContextEntries().size());
+        assertEquals(6, exceptionContext.getContextLabels().size());
+
+        final String contextMessage = exceptionContext.getFormattedExceptionMessage(null);
+        assertFalse(contextMessage.contains(TEST_MESSAGE));",assertEquals\(; assertTrue\(; assertFalse\(; assertNull\(,test2; different value; test3; 3; test Poorly written obj; Crap; crap; test Poorly written obj; test Poorly written obj; crap; test Poorly written obj; replacement; test2; another,3; 7; 6; 7; 6; 6; 6,True,True
+testCompatibilityBetweenPairs,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\tuple\PairTest.java,string,contains,"final Pair<Integer, String> pair = ImmutablePair.of(0, ""foo"");
+        final Pair<Integer, String> pair2 = MutablePair.of(0, ""foo"");
+        assertEquals(pair, pair2);
+        assertEquals(pair.hashCode(), pair2.hashCode());
+        final HashSet<Pair<Integer, String>> set = new HashSet<>();
+        set.add(pair);
+        assertTrue(set.contains(pair2));
+
+        pair2.setValue(""bar"");
+        assertNotEquals(pair, pair2);
+        assertNotEquals(pair.hashCode(), pair2.hashCode());",assertEquals\(; assertTrue\(,foo; foo; bar,0; 0,False,True
+testContains_Char,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\CharRangeTest.java,string,contains,"CharRange range = CharRange.is('c');
+        assertFalse(range.contains('b'));
+        assertTrue(range.contains('c'));
+        assertFalse(range.contains('d'));
+        assertFalse(range.contains('e'));
+
+        range = CharRange.isIn('c', 'd');
+        assertFalse(range.contains('b'));
+        assertTrue(range.contains('c'));
+        assertTrue(range.contains('d'));
+        assertFalse(range.contains('e'));
+
+        range = CharRange.isIn('d', 'c');
+        assertFalse(range.contains('b'));
+        assertTrue(range.contains('c'));
+        assertTrue(range.contains('d'));
+        assertFalse(range.contains('e'));
+
+        range = CharRange.isNotIn('c', 'd');
+        assertTrue(range.contains('b'));
+        assertFalse(range.contains('c'));
+        assertFalse(range.contains('d'));
+        assertTrue(range.contains('e'));
+        assertTrue(range.contains((char) 0));
+        assertTrue(range.contains(Character.MAX_VALUE));",assertTrue\(; assertFalse\(,,0,True,True
+testContains_Charrange,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\CharRangeTest.java,string,contains,"final CharRange a = CharRange.is('a');
+        final CharRange b = CharRange.is('b');
+        final CharRange c = CharRange.is('c');
+        final CharRange c2 = CharRange.is('c');
+        final CharRange d = CharRange.is('d');
+        final CharRange e = CharRange.is('e');
+        final CharRange cd = CharRange.isIn('c', 'd');
+        final CharRange bd = CharRange.isIn('b', 'd');
+        final CharRange bc = CharRange.isIn('b', 'c');
+        final CharRange ab = CharRange.isIn('a', 'b');
+        final CharRange de = CharRange.isIn('d', 'e');
+        final CharRange ef = CharRange.isIn('e', 'f');
+        final CharRange ae = CharRange.isIn('a', 'e');
+
+        // normal/normal
+        assertFalse(c.contains(b));
+        assertTrue(c.contains(c));
+        assertTrue(c.contains(c2));
+        assertFalse(c.contains(d));
+
+        assertFalse(c.contains(cd));
+        assertFalse(c.contains(bd));
+        assertFalse(c.contains(bc));
+        assertFalse(c.contains(ab));
+        assertFalse(c.contains(de));
+
+        assertTrue(cd.contains(c));
+        assertTrue(bd.contains(c));
+        assertTrue(bc.contains(c));
+        assertFalse(ab.contains(c));
+        assertFalse(de.contains(c));
+
+        assertTrue(ae.contains(b));
+        assertTrue(ae.contains(ab));
+        assertTrue(ae.contains(bc));
+        assertTrue(ae.contains(cd));
+        assertTrue(ae.contains(de));
+
+        final CharRange notb = CharRange.isNot('b');
+        final CharRange notc = CharRange.isNot('c');
+        final CharRange notd = CharRange.isNot('d');
+        final CharRange notab = CharRange.isNotIn('a', 'b');
+        final CharRange notbc = CharRange.isNotIn('b', 'c');
+        final CharRange notbd = CharRange.isNotIn('b', 'd');
+        final CharRange notcd = CharRange.isNotIn('c', 'd');
+        final CharRange notde = CharRange.isNotIn('d', 'e');
+        final CharRange notae = CharRange.isNotIn('a', 'e');
+        final CharRange all = CharRange.isIn((char) 0, Character.MAX_VALUE);
+        final CharRange allbutfirst = CharRange.isIn((char) 1, Character.MAX_VALUE);
+
+        // normal/negated
+        assertFalse(c.contains(notc));
+        assertFalse(c.contains(notbd));
+        assertTrue(all.contains(notc));
+        assertTrue(all.contains(notbd));
+        assertFalse(allbutfirst.contains(notc));
+        assertFalse(allbutfirst.contains(notbd));
+
+        // negated/normal
+        assertTrue(notc.contains(a));
+        assertTrue(notc.contains(b));
+        assertFalse(notc.contains(c));
+        assertTrue(notc.contains(d));
+        assertTrue(notc.contains(e));
+
+        assertTrue(notc.contains(ab));
+        assertFalse(notc.contains(bc));
+        assertFalse(notc.contains(bd));
+        assertFalse(notc.contains(cd));
+        assertTrue(notc.contains(de));
+        assertFalse(notc.contains(ae));
+        assertFalse(notc.contains(all));
+        assertFalse(notc.contains(allbutfirst));
+
+        assertTrue(notbd.contains(a));
+        assertFalse(notbd.contains(b));
+        assertFalse(notbd.contains(c));
+        assertFalse(notbd.contains(d));
+        assertTrue(notbd.contains(e));
+
+        assertTrue(notcd.contains(ab));
+        assertFalse(notcd.contains(bc));
+        assertFalse(notcd.contains(bd));
+        assertFalse(notcd.contains(cd));
+        assertFalse(notcd.contains(de));
+        assertFalse(notcd.contains(ae));
+        assertTrue(notcd.contains(ef));
+        assertFalse(notcd.contains(all));
+        assertFalse(notcd.contains(allbutfirst));
+
+        // negated/negated
+        assertFalse(notc.contains(notb));
+        assertTrue(notc.contains(notc));
+        assertFalse(notc.contains(notd));
+
+        assertFalse(notc.contains(notab));
+        assertTrue(notc.contains(notbc));
+        assertTrue(notc.contains(notbd));
+        assertTrue(notc.contains(notcd));
+        assertFalse(notc.contains(notde));
+
+        assertFalse(notbd.contains(notb));
+        assertFalse(notbd.contains(notc));
+        assertFalse(notbd.contains(notd));
+
+        assertFalse(notbd.contains(notab));
+        assertFalse(notbd.contains(notbc));
+        assertTrue(notbd.contains(notbd));
+        assertFalse(notbd.contains(notcd));
+        assertFalse(notbd.contains(notde));
+        assertTrue(notbd.contains(notae));",assertTrue\(; assertFalse\(,,0; 1,True,True
+testContainsNullArg,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\CharRangeTest.java,string,contains,"final CharRange range = CharRange.is('a');
+        final NullPointerException e = assertNullPointerException(() -> range.contains(null));
+        assertEquals(""range"", e.getMessage());",assertEquals\(,range,,True,True
+testContains_char,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,contains,"final StrBuilder sb = new StrBuilder(""abcdefghijklmnopqrstuvwxyz"");
+        assertTrue(sb.contains('a'));
+        assertTrue(sb.contains('o'));
+        assertTrue(sb.contains('z'));
+        assertFalse(sb.contains('1'));",assertTrue\(; assertFalse\(,abcdefghijklmnopqrstuvwxyz,1,False,True
+testContains_String,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,contains,"final StrBuilder sb = new StrBuilder(""abcdefghijklmnopqrstuvwxyz"");
+        assertTrue(sb.contains(""a""));
+        assertTrue(sb.contains(""pq""));
+        assertTrue(sb.contains(""z""));
+        assertFalse(sb.contains(""zyx""));
+        assertFalse(sb.contains((String) null));",assertTrue\(; assertFalse\(,abcdefghijklmnopqrstuvwxyz; a; pq; z; zyx,,True,True
+testContains_StrMatcher,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,contains,"StrBuilder sb = new StrBuilder(""abcdefghijklmnopqrstuvwxyz"");
+        assertTrue(sb.contains(StrMatcher.charMatcher('a')));
+        assertTrue(sb.contains(StrMatcher.stringMatcher(""pq"")));
+        assertTrue(sb.contains(StrMatcher.charMatcher('z')));
+        assertFalse(sb.contains(StrMatcher.stringMatcher(""zy"")));
+        assertFalse(sb.contains((StrMatcher) null));
+
+        sb = new StrBuilder();
+        assertFalse(sb.contains(A_NUMBER_MATCHER));
+        sb.append(""B A1 C"");
+        assertTrue(sb.contains(A_NUMBER_MATCHER));",assertTrue\(; assertFalse\(,abcdefghijklmnopqrstuvwxyz; pq; zy; B A1 C,,True,True
+testContextedException,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\ContextedRuntimeExceptionTest.java,string,contains,"exceptionContext = new ContextedRuntimeException();
+        final String message = exceptionContext.getMessage();
+        final String trace = ExceptionUtils.getStackTrace(exceptionContext);
+        assertTrue(trace.contains(""ContextedException""));
+        assertTrue(StringUtils.isEmpty(message));",assertTrue\(,ContextedException,,True,True
+testContextedExceptionString,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\ContextedRuntimeExceptionTest.java,string,contains,"exceptionContext = new ContextedRuntimeException(TEST_MESSAGE);
+        assertEquals(TEST_MESSAGE, exceptionContext.getMessage());
+
+        final String trace = ExceptionUtils.getStackTrace(exceptionContext);
+        assertTrue(trace.contains(TEST_MESSAGE));",assertEquals\(; assertTrue\(,,,True,True
+testContextedExceptionStringThrowable,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\ContextedRuntimeExceptionTest.java,string,contains,"exceptionContext = new ContextedRuntimeException(TEST_MESSAGE_2, new Exception(TEST_MESSAGE));
+        final String message = exceptionContext.getMessage();
+        final String trace = ExceptionUtils.getStackTrace(exceptionContext);
+        assertTrue(trace.contains(""ContextedException""));
+        assertTrue(trace.contains(TEST_MESSAGE));
+        assertTrue(trace.contains(TEST_MESSAGE_2));
+        assertTrue(message.contains(TEST_MESSAGE_2));",assertTrue\(,ContextedException,,True,True
+testContextedExceptionThrowable,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\ContextedRuntimeExceptionTest.java,string,contains,"exceptionContext = new ContextedRuntimeException(new Exception(TEST_MESSAGE));
+        final String message = exceptionContext.getMessage();
+        final String trace = ExceptionUtils.getStackTrace(exceptionContext);
+        assertTrue(trace.contains(""ContextedException""));
+        assertTrue(trace.contains(TEST_MESSAGE));
+        assertTrue(message.contains(TEST_MESSAGE));",assertTrue\(,ContextedException,,True,True
+testContextedException,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\ContextedExceptionTest.java,string,contains,"exceptionContext = new ContextedException();
+        final String message = exceptionContext.getMessage();
+        final String trace = ExceptionUtils.getStackTrace(exceptionContext);
+        assertTrue(trace.contains(""ContextedException""));
+        assertTrue(StringUtils.isEmpty(message));",assertTrue\(,ContextedException,,True,True
+testContextedExceptionString,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\ContextedExceptionTest.java,string,contains,"exceptionContext = new ContextedException(TEST_MESSAGE);
+        assertEquals(TEST_MESSAGE, exceptionContext.getMessage());
+
+        final String trace = ExceptionUtils.getStackTrace(exceptionContext);
+        assertTrue(trace.contains(TEST_MESSAGE));",assertEquals\(; assertTrue\(,,,True,True
+testContextedExceptionStringThrowable,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\ContextedExceptionTest.java,string,contains,"exceptionContext = new ContextedException(TEST_MESSAGE_2, new Exception(TEST_MESSAGE));
+        final String message = exceptionContext.getMessage();
+        final String trace = ExceptionUtils.getStackTrace(exceptionContext);
+        assertTrue(trace.contains(""ContextedException""));
+        assertTrue(trace.contains(TEST_MESSAGE));
+        assertTrue(trace.contains(TEST_MESSAGE_2));
+        assertTrue(message.contains(TEST_MESSAGE_2));",assertTrue\(,ContextedException,,True,True
+testContextedExceptionStringThrowableContext,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\ContextedExceptionTest.java,string,contains,"exceptionContext = new ContextedException(TEST_MESSAGE_2, new Exception(TEST_MESSAGE), new DefaultExceptionContext());
+        final String message = exceptionContext.getMessage();
+        final String trace = ExceptionUtils.getStackTrace(exceptionContext);
+        assertTrue(trace.contains(""ContextedException""));
+        assertTrue(trace.contains(TEST_MESSAGE));
+        assertTrue(trace.contains(TEST_MESSAGE_2));
+        assertTrue(message.contains(TEST_MESSAGE_2));",assertTrue\(,ContextedException,,True,True
+testContextedExceptionThrowable,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\ContextedExceptionTest.java,string,contains,"exceptionContext = new ContextedException(new Exception(TEST_MESSAGE));
+        final String message = exceptionContext.getMessage();
+        final String trace = ExceptionUtils.getStackTrace(exceptionContext);
+        assertTrue(trace.contains(""ContextedException""));
+        assertTrue(trace.contains(TEST_MESSAGE));
+        assertTrue(message.contains(TEST_MESSAGE));",assertTrue\(,ContextedException,,True,True
+testBetweenWithCompare,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\RangeTest.java,string,contains,"// all integers are equal
+        final Comparator<Integer> c = (o1, o2) -> 0;
+        final Comparator<String> lengthComp = Comparator.comparingInt(String::length);
+        Range<Integer> rb = Range.between(-10, 20);
+        assertFalse(rb.contains(null), ""should not contain null"");
+        assertTrue(rb.contains(10), ""should contain 10"");
+        assertTrue(rb.contains(-10), ""should contain -10"");
+        assertFalse(rb.contains(21), ""should not contain 21"");
+        assertFalse(rb.contains(-11), ""should not contain -11"");
+        rb = Range.between(-10, 20, c);
+        assertFalse(rb.contains(null), ""should not contain null"");
+        assertTrue(rb.contains(10), ""should contain 10"");
+        assertTrue(rb.contains(-10), ""should contain -10"");
+        assertTrue(rb.contains(21), ""should contain 21"");
+        assertTrue(rb.contains(-11), ""should contain -11"");
+        Range<String> rbstr = Range.between(""house"", ""i"");
+        assertFalse(rbstr.contains(null), ""should not contain null"");
+        assertTrue(rbstr.contains(""house""), ""should contain house"");
+        assertTrue(rbstr.contains(""i""), ""should contain i"");
+        assertFalse(rbstr.contains(""hose""), ""should not contain hose"");
+        assertFalse(rbstr.contains(""ice""), ""should not contain ice"");
+        rbstr = Range.between(""house"", ""i"", lengthComp);
+        assertFalse(rbstr.contains(null), ""should not contain null"");
+        assertTrue(rbstr.contains(""house""), ""should contain house"");
+        assertTrue(rbstr.contains(""i""), ""should contain i"");
+        assertFalse(rbstr.contains(""houses""), ""should not contain houses"");
+        assertFalse(rbstr.contains(""""), ""should not contain ''"");
+
+        assertNullPointerException(() -> Range.between(null, null, lengthComp));",assertTrue\(; assertFalse\(,should not contain null; should contain 10; should contain -10; should not contain 21; should not contain -11; should not contain null; should contain 10; should contain -10; should contain 21; should contain -11; house; i; should not contain null; house; should contain house; i; should contain i; hose; should not contain hose; ice; should not contain ice; house; i; should not contain null; house; should contain house; i; should contain i; houses; should not contain houses; ; should not contain '',0; 10; 20; 10; 10; 10; 10; 21; 21; 11; 11; 10; 20; 10; 10; 10; 10; 21; 21; 11; 11,True,True
+testConstructorSignatureWithAbstractComparableClasses,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\RangeTest.java,string,contains,"final DerivedComparableA derivedComparableA = new DerivedComparableA();
+        final DerivedComparableB derivedComparableB = new DerivedComparableB();
+
+        final Range<AbstractComparable> mixed = Range.between(derivedComparableA, derivedComparableB, null);
+        assertTrue(mixed.contains(derivedComparableA));
+
+        final Range<AbstractComparable> same = Range.between(derivedComparableA, derivedComparableA, null);
+        assertTrue(same.contains(derivedComparableA));
+
+        final Range<DerivedComparableA> rangeA = Range.between(derivedComparableA, derivedComparableA, null);
+        assertTrue(rangeA.contains(derivedComparableA));
+
+        final Range<DerivedComparableB> rangeB = Range.is(derivedComparableB, null);
+        assertTrue(rangeB.contains(derivedComparableB));",assertTrue\(,,,True,True
+testContains,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\RangeTest.java,string,contains,"assertFalse(intRange.contains(null));
+
+        assertFalse(intRange.contains(5));
+        assertTrue(intRange.contains(10));
+        assertTrue(intRange.contains(15));
+        assertTrue(intRange.contains(20));
+        assertFalse(intRange.contains(25));",assertTrue\(; assertFalse\(,,5; 10; 15; 20; 25,True,True
+testIsWithCompare,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\RangeTest.java,string,contains,"// all integers are equal
+        final Comparator<Integer> c = (o1, o2) -> 0;
+        Range<Integer> ri = Range.is(10);
+        assertFalse(ri.contains(null), ""should not contain null"");
+        assertTrue(ri.contains(10), ""should contain 10"");
+        assertFalse(ri.contains(11), ""should not contain 11"");
+        ri = Range.is(10, c);
+        assertFalse(ri.contains(null), ""should not contain null"");
+        assertTrue(ri.contains(10), ""should contain 10"");
+        assertTrue(ri.contains(11), ""should contain 11"");",assertTrue\(; assertFalse\(,should not contain null; should contain 10; should not contain 11; should not contain null; should contain 10; should contain 11,0; 10; 10; 10; 11; 11; 10; 10; 10; 11; 11,True,True
+testOfWithCompare,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\RangeTest.java,string,contains,"// all integers are equal
+        final Comparator<Integer> c = (o1, o2) -> 0;
+        final Comparator<String> lengthComp = Comparator.comparingInt(String::length);
+        Range<Integer> rb = Range.of(-10, 20);
+        assertFalse(rb.contains(null), ""should not contain null"");
+        assertTrue(rb.contains(10), ""should contain 10"");
+        assertTrue(rb.contains(-10), ""should contain -10"");
+        assertFalse(rb.contains(21), ""should not contain 21"");
+        assertFalse(rb.contains(-11), ""should not contain -11"");
+        rb = Range.of(-10, 20, c);
+        assertFalse(rb.contains(null), ""should not contain null"");
+        assertTrue(rb.contains(10), ""should contain 10"");
+        assertTrue(rb.contains(-10), ""should contain -10"");
+        assertTrue(rb.contains(21), ""should contain 21"");
+        assertTrue(rb.contains(-11), ""should contain -11"");
+        Range<String> rbstr = Range.of(""house"", ""i"");
+        assertFalse(rbstr.contains(null), ""should not contain null"");
+        assertTrue(rbstr.contains(""house""), ""should contain house"");
+        assertTrue(rbstr.contains(""i""), ""should contain i"");
+        assertFalse(rbstr.contains(""hose""), ""should not contain hose"");
+        assertFalse(rbstr.contains(""ice""), ""should not contain ice"");
+        rbstr = Range.of(""house"", ""i"", lengthComp);
+        assertFalse(rbstr.contains(null), ""should not contain null"");
+        assertTrue(rbstr.contains(""house""), ""should contain house"");
+        assertTrue(rbstr.contains(""i""), ""should contain i"");
+        assertFalse(rbstr.contains(""houses""), ""should not contain houses"");
+        assertFalse(rbstr.contains(""""), ""should not contain ''"");
+
+        assertNullPointerException(() -> Range.of(null, null, lengthComp));",assertTrue\(; assertFalse\(,should not contain null; should contain 10; should contain -10; should not contain 21; should not contain -11; should not contain null; should contain 10; should contain -10; should contain 21; should contain -11; house; i; should not contain null; house; should contain house; i; should contain i; hose; should not contain hose; ice; should not contain ice; house; i; should not contain null; house; should contain house; i; should contain i; houses; should not contain houses; ; should not contain '',0; 10; 20; 10; 10; 10; 10; 21; 21; 11; 11; 10; 20; 10; 10; 10; 10; 21; 21; 11; 11,True,True
+testRangeOfChars,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\RangeTest.java,string,contains,"final Range<Character> chars = Range.between('a', 'z');
+        assertTrue(chars.contains('b'));
+        assertFalse(chars.contains('B'));",assertTrue\(; assertFalse\(,,,False,True
+test_toStringExclude,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\ReflectionToStringBuilderExcludeWithAnnotationTest.java,string,contains,"final String toString = ReflectionToStringBuilder.toString(new TestFixture());
+        assertFalse(toString.contains(EXCLUDED_FIELD_NAME));
+        assertFalse(toString.contains(EXCLUDED_FIELD_VALUE));
+        assertTrue(toString.contains(INCLUDED_FIELD_NAME));
+        assertTrue(toString.contains(INCLUDED_FIELD_VALUE));",assertTrue\(; assertFalse\(,,,False,True
+testContainsInt,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\LongRangeTest.java,string,contains,"assertFalse(range1.contains(null));
+
+        assertFalse(range1.contains(5L));
+        assertTrue(range1.contains(10L));
+        assertTrue(range1.contains(15L));
+        assertTrue(range1.contains(20L));
+        assertFalse(range1.contains(25L));",assertTrue\(; assertFalse\(,,,True,True
+testContainsLong,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\LongRangeTest.java,string,contains,"assertFalse(range1.contains(null));
+
+        assertTrue(rangeFull.contains(Long.MAX_VALUE));
+        assertTrue(rangeFull.contains(Long.MIN_VALUE));
+        assertTrue(rangeFull.contains((long) Integer.MAX_VALUE + 1));
+        assertTrue(rangeFull.contains((long) Integer.MIN_VALUE - 1));
+        assertTrue(rangeFull.contains((long) Integer.MAX_VALUE));
+        assertTrue(rangeFull.contains((long) Integer.MIN_VALUE));
+
+        assertFalse(range1.contains(5L));
+        assertTrue(range1.contains(10L));
+        assertTrue(range1.contains(15L));
+        assertTrue(range1.contains(20L));
+        assertFalse(range1.contains(25L));",assertTrue\(; assertFalse\(,,1; 1,True,True
+testIsWithCompareRange,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\LongRangeTest.java,string,contains,"// all integers are equal
+        final Comparator<Integer> c = (o1, o2) -> 0;
+        Range<Integer> ri = Range.is(10);
+        assertFalse(ri.contains(null), ""should not contain null"");
+        assertTrue(ri.contains(10), ""should contain 10"");
+        assertFalse(ri.contains(11), ""should not contain 11"");
+        ri = Range.is(10, c);
+        assertFalse(ri.contains(null), ""should not contain null"");
+        assertTrue(ri.contains(10), ""should contain 10"");
+        assertTrue(ri.contains(11), ""should contain 11"");",assertTrue\(; assertFalse\(,should not contain null; should contain 10; should not contain 11; should not contain null; should contain 10; should contain 11,0; 10; 10; 10; 11; 11; 10; 10; 10; 11; 11,True,True
+testOfWithContains,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\LongRangeTest.java,string,contains,"// all integers are equal
+        final LongRange rb = of(-10, 20);
+        assertFalse(rb.contains(null), ""should not contain null"");
+        assertTrue(rb.contains(10L), ""should contain 10"");
+        assertTrue(rb.contains(-10L), ""should contain -10"");
+        assertFalse(rb.contains(21L), ""should not contain 21"");
+        assertFalse(rb.contains(-11L), ""should not contain -11"");
+
+        assertNullPointerException(() -> of(null, null));",assertTrue\(; assertFalse\(,should not contain null; should contain 10; should contain -10; should not contain 21; should not contain -11,10; 20; 10; 10; 21; 11,True,True
+testRangeOfChars,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\LongRangeTest.java,string,contains,"final LongRange chars = of((long) 'a', (long) 'z');
+        assertTrue(chars.contains((long) 'b'));
+        assertFalse(chars.contains((long) 'B'));",assertTrue\(; assertFalse\(,,,False,True
+testContainsInt,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\DoubleRangeTest.java,string,contains,"assertFalse(range1.contains(null));
+
+        assertTrue(rangeFull.contains(Double.MIN_VALUE));
+        assertTrue(rangeFull.contains(Double.MAX_VALUE));
+
+        assertFalse(range1.contains(5d));
+        assertTrue(range1.contains(10d));
+        assertTrue(range1.contains(15d));
+        assertTrue(range1.contains(20d));
+        assertFalse(range1.contains(25d));",assertTrue\(; assertFalse\(,,,True,True
+testIsWithCompareRange,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\DoubleRangeTest.java,string,contains,"// all integers are equal
+        final Comparator<Integer> c = (o1, o2) -> 0;
+        Range<Integer> ri = Range.is(10);
+        assertFalse(ri.contains(null), ""should not contain null"");
+        assertTrue(ri.contains(10), ""should contain 10"");
+        assertFalse(ri.contains(11), ""should not contain 11"");
+        ri = Range.is(10, c);
+        assertFalse(ri.contains(null), ""should not contain null"");
+        assertTrue(ri.contains(10), ""should contain 10"");
+        assertTrue(ri.contains(11), ""should contain 11"");",assertTrue\(; assertFalse\(,should not contain null; should contain 10; should not contain 11; should not contain null; should contain 10; should contain 11,0; 10; 10; 10; 11; 11; 10; 10; 10; 11; 11,True,True
+testOfWithContains,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\DoubleRangeTest.java,string,contains,"// all integers are equal
+        final DoubleRange rb = of(-10, 20);
+        assertFalse(rb.contains(null), ""should not contain null"");
+        assertTrue(rb.contains(10d), ""should contain 10"");
+        assertTrue(rb.contains(-10d), ""should contain -10"");
+        assertFalse(rb.contains(21d), ""should not contain 21"");
+        assertFalse(rb.contains(-11d), ""should not contain -11"");
+
+        assertNullPointerException(() -> of(null, null));",assertTrue\(; assertFalse\(,should not contain null; should contain 10; should contain -10; should not contain 21; should not contain -11,10; 20; 10; 10; 21; 11,True,True
+testRangeOfChars,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\DoubleRangeTest.java,string,contains,"final DoubleRange chars = of('a', 'z');
+        assertTrue(chars.contains((double) 'b'));
+        assertFalse(chars.contains((double) 'B'));",assertTrue\(; assertFalse\(,,,False,True
+testContains_Char,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsContainsTest.java,string,contains,"assertFalse(StringUtils.contains(null, ' '));
+        assertFalse(StringUtils.contains("""", ' '));
+        assertFalse(StringUtils.contains("""", null));
+        assertFalse(StringUtils.contains(null, null));
+        assertTrue(StringUtils.contains(""abc"", 'a'));
+        assertTrue(StringUtils.contains(""abc"", 'b'));
+        assertTrue(StringUtils.contains(""abc"", 'c'));
+        assertFalse(StringUtils.contains(""abc"", 'z'));",assertTrue\(; assertFalse\(,; ; abc; abc; abc; abc,,True,True
+testContains_String,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsContainsTest.java,string,contains,"assertFalse(StringUtils.contains(null, null));
+        assertFalse(StringUtils.contains(null, """"));
+        assertFalse(StringUtils.contains(null, ""a""));
+        assertFalse(StringUtils.contains("""", null));
+        assertTrue(StringUtils.contains("""", """"));
+        assertFalse(StringUtils.contains("""", ""a""));
+        assertTrue(StringUtils.contains(""abc"", ""a""));
+        assertTrue(StringUtils.contains(""abc"", ""b""));
+        assertTrue(StringUtils.contains(""abc"", ""c""));
+        assertTrue(StringUtils.contains(""abc"", ""abc""));
+        assertFalse(StringUtils.contains(""abc"", ""z""));",assertTrue\(; assertFalse\(,; a; ; ; ; ; a; abc; a; abc; b; abc; c; abc; abc; abc; z,,True,True
+testContains_StringWithSupplementaryChars,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsContainsTest.java,string,contains,"assertTrue(StringUtils.contains(CharU20000 + CharU20001, CharU20000));
+        assertTrue(StringUtils.contains(CharU20000 + CharU20001, CharU20001));
+        assertTrue(StringUtils.contains(CharU20000, CharU20000));
+        assertFalse(StringUtils.contains(CharU20000, CharU20001));",assertTrue\(; assertFalse\(,,,False,True
+testOfEnumeration,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\stream\StreamsTest.java,string,contains,"final Hashtable<String, Integer> table = new Hashtable<>();
+        assertEquals(0, Streams.of(table.elements()).count());
+        table.put(""One"", 1);
+        assertEquals(1, Streams.of(table.elements()).count());
+        table.put(""Two"", 2);
+        assertEquals(2, Streams.of(table.elements()).count());
+        final List<String> collect = Streams.of(table.keys()).collect(Collectors.toList());
+        assertTrue(collect.contains(""One""));
+        assertTrue(collect.contains(""Two""));
+        assertEquals(2, collect.size());
+        assertFalse(Streams.of(table.keys()).filter(String::isEmpty).findFirst().isPresent());
+        assertEquals(Arrays.asList(""OneOne"", ""TwoTwo""), Streams.of(table.keys()).map(s -> s + s).collect(Collectors.toList()));
+        assertFalse(Streams.of(new Hashtable<String, Object>().keys()).filter(String::isEmpty).findFirst().isPresent());",assertEquals\(; assertTrue\(; assertFalse\(,One; Two; One; Two; OneOne; TwoTwo,0; 1; 1; 2; 2; 2,True,True
+testContainsBoolean,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,contains,"boolean[] array = null;
+        assertFalse(ArrayUtils.contains(array, true));
+        array = new boolean[]{true, false, true",assertFalse\(,,,True,True
+testContainsByte,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,contains,"byte[] array = null;
+        assertFalse(ArrayUtils.contains(array, (byte) 1));
+        array = new byte[]{0, 1, 2, 3, 0",assertFalse\(,,1; 0; 1; 2; 3; 0,True,True
+testContainsChar,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,contains,"char[] array = null;
+        assertFalse(ArrayUtils.contains(array, 'b'));
+        array = new char[]{'a', 'b', 'c', 'd', 'a'",assertFalse\(,,,True,True
+testContainsDouble,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,contains,"double[] array = null;
+        assertFalse(ArrayUtils.contains(array, 1));
+        array = new double[]{0, 1, 2, 3, 0",assertFalse\(,,1; 0; 1; 2; 3; 0,True,True
+testContainsDoubleTolerance,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,contains,"double[] array = null;
+        assertFalse(ArrayUtils.contains(array, 1, 0));
+        array = new double[]{0, 1, 2, 3, 0",assertFalse\(,,1; 0; 0; 1; 2; 3; 0,True,True
+testContainsFloat,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,contains,"float[] array = null;
+        assertFalse(ArrayUtils.contains(array, 1));
+        array = new float[]{0, 1, 2, 3, 0",assertFalse\(,,1; 0; 1; 2; 3; 0,True,True
+testContainsInt,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,contains,"int[] array = null;
+        assertFalse(ArrayUtils.contains(array, 1));
+        array = new int[]{0, 1, 2, 3, 0",assertFalse\(,,1; 0; 1; 2; 3; 0,True,True
+testContainsLong,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,contains,"long[] array = null;
+        assertFalse(ArrayUtils.contains(array, 1));
+        array = new long[]{0, 1, 2, 3, 0",assertFalse\(,,1; 0; 1; 2; 3; 0,True,True
+testContainsShort,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,contains,"short[] array = null;
+        assertFalse(ArrayUtils.contains(array, (short) 1));
+        array = new short[]{0, 1, 2, 3, 0",assertFalse\(,,1; 0; 1; 2; 3; 0,True,True
+testCompatibilityBetweenTriples,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\tuple\TripleTest.java,string,contains,"final Triple<Integer, String, Boolean> triple = ImmutableTriple.of(0, ""foo"", Boolean.TRUE);
+        final Triple<Integer, String, Boolean> triple2 = MutableTriple.of(0, ""foo"", Boolean.TRUE);
+        assertEquals(triple, triple2);
+        assertEquals(triple.hashCode(), triple2.hashCode());
+        final HashSet<Triple<Integer, String, Boolean>> set = new HashSet<>();
+        set.add(triple);
+        assertTrue(set.contains(triple2));",assertEquals\(; assertTrue\(,foo; foo,0; 0,False,True
+test_ConstructorOption,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\ReflectionToStringBuilderExcludeNullValuesTest.java,string,contains,"ReflectionToStringBuilder builder = new ReflectionToStringBuilder(BOTH_NON_NULL, null, null, null, false, false, true);
+        assertTrue(builder.isExcludeNullValues());
+        String toString = builder.toString();
+        assertTrue(toString.contains(INTEGER_FIELD_NAME));
+        assertTrue(toString.contains(STRING_FIELD_NAME));
+
+        builder = new ReflectionToStringBuilder(FIRST_NULL, null, null, null, false, false, true);
+        toString = builder.toString();
+        assertFalse(toString.contains(INTEGER_FIELD_NAME));
+        assertTrue(toString.contains(STRING_FIELD_NAME));
+
+        builder = new ReflectionToStringBuilder(SECOND_NULL, null, null, null, false, false, true);
+        toString = builder.toString();
+        assertTrue(toString.contains(INTEGER_FIELD_NAME));
+        assertFalse(toString.contains(STRING_FIELD_NAME));
+
+        builder = new ReflectionToStringBuilder(BOTH_NULL, null, null, null, false, false, true);
+        toString = builder.toString();
+        assertFalse(toString.contains(INTEGER_FIELD_NAME));
+        assertFalse(toString.contains(STRING_FIELD_NAME));",assertTrue\(; assertFalse\(,,,True,True
+test_ConstructorOption_ExcludeNull,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\ReflectionToStringBuilderExcludeNullValuesTest.java,string,contains,"ReflectionToStringBuilder builder = new ReflectionToStringBuilder(BOTH_NULL, null, null, null, false, false, false);
+        builder.setExcludeNullValues(true);
+        assertTrue(builder.isExcludeNullValues());
+        String toString = builder.toString();
+        assertFalse(toString.contains(STRING_FIELD_NAME));
+        assertFalse(toString.contains(INTEGER_FIELD_NAME));
+
+        builder = new ReflectionToStringBuilder(BOTH_NULL, null, null, null, false, false, true);
+        toString = builder.toString();
+        assertFalse(toString.contains(STRING_FIELD_NAME));
+        assertFalse(toString.contains(INTEGER_FIELD_NAME));
+
+        final ReflectionToStringBuilder oldBuilder = new ReflectionToStringBuilder(BOTH_NULL);
+        oldBuilder.setExcludeNullValues(true);
+        assertTrue(oldBuilder.isExcludeNullValues());
+        toString = oldBuilder.toString();
+        assertFalse(toString.contains(STRING_FIELD_NAME));
+        assertFalse(toString.contains(INTEGER_FIELD_NAME));",assertTrue\(; assertFalse\(,,,True,True
+test_ConstructorOptionNormal,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\ReflectionToStringBuilderExcludeNullValuesTest.java,string,contains,"final ReflectionToStringBuilder builder = new ReflectionToStringBuilder(BOTH_NULL, null, null, null, false, false, false);
+        assertFalse(builder.isExcludeNullValues());
+        String toString = builder.toString();
+        assertTrue(toString.contains(STRING_FIELD_NAME));
+        assertTrue(toString.contains(INTEGER_FIELD_NAME));
+
+        //regression test older constructors
+        ReflectionToStringBuilder oldBuilder = new ReflectionToStringBuilder(BOTH_NULL);
+        toString = oldBuilder.toString();
+        assertTrue(toString.contains(STRING_FIELD_NAME));
+        assertTrue(toString.contains(INTEGER_FIELD_NAME));
+
+        oldBuilder = new ReflectionToStringBuilder(BOTH_NULL, null, null, null, false, false);
+        toString = oldBuilder.toString();
+        assertTrue(toString.contains(STRING_FIELD_NAME));
+        assertTrue(toString.contains(INTEGER_FIELD_NAME));
+
+        oldBuilder = new ReflectionToStringBuilder(BOTH_NULL, null, null);
+        toString = oldBuilder.toString();
+        assertTrue(toString.contains(STRING_FIELD_NAME));
+        assertTrue(toString.contains(INTEGER_FIELD_NAME));",assertTrue\(; assertFalse\(,,,True,True
+test_excludeNull,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\ReflectionToStringBuilderExcludeNullValuesTest.java,string,contains,"//test normal case
+        String toString = ReflectionToStringBuilder.toString(BOTH_NON_NULL, null, false, false, true, null);
+        assertTrue(toString.contains(INTEGER_FIELD_NAME));
+        assertTrue(toString.contains(STRING_FIELD_NAME));
+
+        //make one null
+        toString = ReflectionToStringBuilder.toString(FIRST_NULL, null, false, false, true, null);
+        assertFalse(toString.contains(INTEGER_FIELD_NAME));
+        assertTrue(toString.contains(STRING_FIELD_NAME));
+
+        //other one null
+        toString = ReflectionToStringBuilder.toString(SECOND_NULL, null, false, false, true, null);
+        assertTrue(toString.contains(INTEGER_FIELD_NAME));
+        assertFalse(toString.contains(STRING_FIELD_NAME));
+
+        //both null
+        toString = ReflectionToStringBuilder.toString(BOTH_NULL, null, false, false, true, null);
+        assertFalse(toString.contains(INTEGER_FIELD_NAME));
+        assertFalse(toString.contains(STRING_FIELD_NAME));",assertTrue\(; assertFalse\(,,,True,True
+test_NonExclude,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\ReflectionToStringBuilderExcludeNullValuesTest.java,string,contains,"//normal case=
+        String toString = ReflectionToStringBuilder.toString(BOTH_NON_NULL, null, false, false, false, null);
+        assertTrue(toString.contains(INTEGER_FIELD_NAME));
+        assertTrue(toString.contains(STRING_FIELD_NAME));
+
+        //make one null
+        toString = ReflectionToStringBuilder.toString(FIRST_NULL, null, false, false, false, null);
+        assertTrue(toString.contains(INTEGER_FIELD_NAME));
+        assertTrue(toString.contains(STRING_FIELD_NAME));
+
+        //other one null
+        toString = ReflectionToStringBuilder.toString(SECOND_NULL, null, false, false, false, null);
+        assertTrue(toString.contains(INTEGER_FIELD_NAME));
+        assertTrue(toString.contains(STRING_FIELD_NAME));
+
+        //make the both null
+        toString = ReflectionToStringBuilder.toString(BOTH_NULL, null, false, false, false, null);
+        assertTrue(toString.contains(INTEGER_FIELD_NAME));
+        assertTrue(toString.contains(STRING_FIELD_NAME));",assertTrue\(,,,True,True
+testIsAvailableLocale,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\LocaleUtilsTest.java,string,contains,"final Set<Locale> set = LocaleUtils.availableLocaleSet();
+        assertEquals(set.contains(LOCALE_EN), LocaleUtils.isAvailableLocale(LOCALE_EN));
+        assertEquals(set.contains(LOCALE_EN_US), LocaleUtils.isAvailableLocale(LOCALE_EN_US));
+        assertEquals(set.contains(LOCALE_EN_US_ZZZZ), LocaleUtils.isAvailableLocale(LOCALE_EN_US_ZZZZ));
+        assertEquals(set.contains(LOCALE_FR), LocaleUtils.isAvailableLocale(LOCALE_FR));
+        assertEquals(set.contains(LOCALE_FR_CA), LocaleUtils.isAvailableLocale(LOCALE_FR_CA));
+        assertEquals(set.contains(LOCALE_QQ), LocaleUtils.isAvailableLocale(LOCALE_QQ));
+        assertEquals(set.contains(LOCALE_QQ_ZZ), LocaleUtils.isAvailableLocale(LOCALE_QQ_ZZ));",assertEquals\(,,,False,True
+testIsLanguageUndetermined,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\LocaleUtilsTest.java,string,contains,"final Set<Locale> set = LocaleUtils.availableLocaleSet();
+        // Determined
+        assertNotEquals(set.contains(LOCALE_EN), LocaleUtils.isLanguageUndetermined(LOCALE_EN));
+        assertNotEquals(set.contains(LOCALE_EN_US), LocaleUtils.isLanguageUndetermined(LOCALE_EN_US));
+        assertNotEquals(set.contains(LOCALE_FR), LocaleUtils.isLanguageUndetermined(LOCALE_FR));
+        assertNotEquals(set.contains(LOCALE_FR_CA), LocaleUtils.isLanguageUndetermined(LOCALE_FR_CA));
+        // Undetermined
+        assertEquals(set.contains(LOCALE_EN_US_ZZZZ), LocaleUtils.isLanguageUndetermined(LOCALE_EN_US_ZZZZ));
+        assertEquals(set.contains(LOCALE_QQ), LocaleUtils.isLanguageUndetermined(LOCALE_QQ));
+        assertEquals(set.contains(LOCALE_QQ_ZZ), LocaleUtils.isLanguageUndetermined(LOCALE_QQ_ZZ));
+        //
+        assertTrue(LocaleUtils.isLanguageUndetermined(null));",assertEquals\(; assertTrue\(,,,True,True
+testConstructor_String_combo,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\CharSetTest.java,string,contains,"CharSet set;
+        CharRange[] array;
+
+        set = CharSet.getInstance(""abc"");
+        array = set.getCharRanges();
+        assertEquals(3, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.is('a')));
+        assertTrue(ArrayUtils.contains(array, CharRange.is('b')));
+        assertTrue(ArrayUtils.contains(array, CharRange.is('c')));
+
+        set = CharSet.getInstance(""a-ce-f"");
+        array = set.getCharRanges();
+        assertEquals(2, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.isIn('a', 'c')));
+        assertTrue(ArrayUtils.contains(array, CharRange.isIn('e', 'f')));
+
+        set = CharSet.getInstance(""ae-f"");
+        array = set.getCharRanges();
+        assertEquals(2, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.is('a')));
+        assertTrue(ArrayUtils.contains(array, CharRange.isIn('e', 'f')));
+
+        set = CharSet.getInstance(""e-fa"");
+        array = set.getCharRanges();
+        assertEquals(2, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.is('a')));
+        assertTrue(ArrayUtils.contains(array, CharRange.isIn('e', 'f')));
+
+        set = CharSet.getInstance(""ae-fm-pz"");
+        array = set.getCharRanges();
+        assertEquals(4, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.is('a')));
+        assertTrue(ArrayUtils.contains(array, CharRange.isIn('e', 'f')));
+        assertTrue(ArrayUtils.contains(array, CharRange.isIn('m', 'p')));
+        assertTrue(ArrayUtils.contains(array, CharRange.is('z')));",assertEquals\(; assertTrue\(,abc; a-ce-f; ae-f; e-fa; ae-fm-pz,3; 2; 2; 2; 4,False,True
+testConstructor_String_comboNegated,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\CharSetTest.java,string,contains,"CharSet set;
+        CharRange[] array;
+
+        set = CharSet.getInstance(""^abc"");
+        array = set.getCharRanges();
+        assertEquals(3, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.isNot('a')));
+        assertTrue(ArrayUtils.contains(array, CharRange.is('b')));
+        assertTrue(ArrayUtils.contains(array, CharRange.is('c')));
+
+        set = CharSet.getInstance(""b^ac"");
+        array = set.getCharRanges();
+        assertEquals(3, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.is('b')));
+        assertTrue(ArrayUtils.contains(array, CharRange.isNot('a')));
+        assertTrue(ArrayUtils.contains(array, CharRange.is('c')));
+
+        set = CharSet.getInstance(""db^ac"");
+        array = set.getCharRanges();
+        assertEquals(4, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.is('d')));
+        assertTrue(ArrayUtils.contains(array, CharRange.is('b')));
+        assertTrue(ArrayUtils.contains(array, CharRange.isNot('a')));
+        assertTrue(ArrayUtils.contains(array, CharRange.is('c')));
+
+        set = CharSet.getInstance(""^b^a"");
+        array = set.getCharRanges();
+        assertEquals(2, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.isNot('b')));
+        assertTrue(ArrayUtils.contains(array, CharRange.isNot('a')));
+
+        set = CharSet.getInstance(""b^a-c^z"");
+        array = set.getCharRanges();
+        assertEquals(3, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.isNotIn('a', 'c')));
+        assertTrue(ArrayUtils.contains(array, CharRange.isNot('z')));
+        assertTrue(ArrayUtils.contains(array, CharRange.is('b')));",assertEquals\(; assertTrue\(,^abc; b^ac; db^ac; ^b^a; b^a-c^z,3; 3; 4; 2; 3,False,True
+testConstructor_String_oddCombinations,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\CharSetTest.java,string,contains,"CharSet set;
+        CharRange[] array;
+
+        set = CharSet.getInstance(""a-^c"");
+        array = set.getCharRanges();
+        assertTrue(ArrayUtils.contains(array, CharRange.isIn('a', '^'))); // ""a-^""
+        assertTrue(ArrayUtils.contains(array, CharRange.is('c'))); // ""c""
+        assertFalse(set.contains('b'));
+        assertTrue(set.contains('^'));
+        assertTrue(set.contains('_')); // between ^ and a
+        assertTrue(set.contains('c'));
+
+        set = CharSet.getInstance(""^a-^c"");
+        array = set.getCharRanges();
+        assertTrue(ArrayUtils.contains(array, CharRange.isNotIn('a', '^'))); // ""^a-^""
+        assertTrue(ArrayUtils.contains(array, CharRange.is('c'))); // ""c""
+        assertTrue(set.contains('b'));
+        assertFalse(set.contains('^'));
+        assertFalse(set.contains('_')); // between ^ and a
+
+        set = CharSet.getInstance(""a- ^-- ""); //contains everything
+        array = set.getCharRanges();
+        assertTrue(ArrayUtils.contains(array, CharRange.isIn('a', ' '))); // ""a- ""
+        assertTrue(ArrayUtils.contains(array, CharRange.isNotIn('-', ' '))); // ""^-- ""
+        assertTrue(set.contains('#'));
+        assertTrue(set.contains('^'));
+        assertTrue(set.contains('a'));
+        assertTrue(set.contains('*'));
+        assertTrue(set.contains('A'));
+
+        set = CharSet.getInstance(""^-b"");
+        array = set.getCharRanges();
+        assertTrue(ArrayUtils.contains(array, CharRange.isIn('^', 'b'))); // ""^-b""
+        assertTrue(set.contains('b'));
+        assertTrue(set.contains('_')); // between ^ and a
+        assertFalse(set.contains('A'));
+        assertTrue(set.contains('^'));
+
+        set = CharSet.getInstance(""b-^"");
+        array = set.getCharRanges();
+        assertTrue(ArrayUtils.contains(array, CharRange.isIn('^', 'b'))); // ""b-^""
+        assertTrue(set.contains('b'));
+        assertTrue(set.contains('^'));
+        assertTrue(set.contains('a')); // between ^ and b
+        assertFalse(set.contains('c'));",assertTrue\(; assertFalse\(,a-^c; a-^; c; ^a-^c; ^a-^; c; a- ^-- ; a- ; ^-- ; ^-b; ^-b; b-^; b-^,,False,True
+testConstructor_String_oddDash,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\CharSetTest.java,string,contains,"CharSet set;
+        CharRange[] array;
+
+        set = CharSet.getInstance(""-"");
+        array = set.getCharRanges();
+        assertEquals(1, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.is('-')));
+
+        set = CharSet.getInstance(""--"");
+        array = set.getCharRanges();
+        assertEquals(1, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.is('-')));
+
+        set = CharSet.getInstance(""---"");
+        array = set.getCharRanges();
+        assertEquals(1, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.is('-')));
+
+        set = CharSet.getInstance(""----"");
+        array = set.getCharRanges();
+        assertEquals(1, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.is('-')));
+
+        set = CharSet.getInstance(""-a"");
+        array = set.getCharRanges();
+        assertEquals(2, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.is('-')));
+        assertTrue(ArrayUtils.contains(array, CharRange.is('a')));
+
+        set = CharSet.getInstance(""a-"");
+        array = set.getCharRanges();
+        assertEquals(2, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.is('a')));
+        assertTrue(ArrayUtils.contains(array, CharRange.is('-')));
+
+        set = CharSet.getInstance(""a--"");
+        array = set.getCharRanges();
+        assertEquals(1, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.isIn('a', '-')));
+
+        set = CharSet.getInstance(""--a"");
+        array = set.getCharRanges();
+        assertEquals(1, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.isIn('-', 'a')));",assertEquals\(; assertTrue\(,-; --; ---; ----; -a; a-; a--; --a,1; 1; 1; 1; 2; 2; 1; 1,False,True
+testConstructor_String_oddNegate,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\CharSetTest.java,string,contains,"CharSet set;
+        CharRange[] array;
+        set = CharSet.getInstance(""^"");
+        array = set.getCharRanges();
+        assertEquals(1, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.is('^'))); // ""^""
+
+        set = CharSet.getInstance(""^^"");
+        array = set.getCharRanges();
+        assertEquals(1, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.isNot('^'))); // ""^^""
+
+        set = CharSet.getInstance(""^^^"");
+        array = set.getCharRanges();
+        assertEquals(2, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.isNot('^'))); // ""^^""
+        assertTrue(ArrayUtils.contains(array, CharRange.is('^'))); // ""^""
+
+        set = CharSet.getInstance(""^^^^"");
+        array = set.getCharRanges();
+        assertEquals(1, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.isNot('^'))); // ""^^"" x2
+
+        set = CharSet.getInstance(""a^"");
+        array = set.getCharRanges();
+        assertEquals(2, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.is('a'))); // ""a""
+        assertTrue(ArrayUtils.contains(array, CharRange.is('^'))); // ""^""
+
+        set = CharSet.getInstance(""^a-"");
+        array = set.getCharRanges();
+        assertEquals(2, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.isNot('a'))); // ""^a""
+        assertTrue(ArrayUtils.contains(array, CharRange.is('-'))); // ""-""
+
+        set = CharSet.getInstance(""^^-c"");
+        array = set.getCharRanges();
+        assertEquals(1, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.isNotIn('^', 'c'))); // ""^^-c""
+
+        set = CharSet.getInstance(""^c-^"");
+        array = set.getCharRanges();
+        assertEquals(1, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.isNotIn('c', '^'))); // ""^c-^""
+
+        set = CharSet.getInstance(""^c-^d"");
+        array = set.getCharRanges();
+        assertEquals(2, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.isNotIn('c', '^'))); // ""^c-^""
+        assertTrue(ArrayUtils.contains(array, CharRange.is('d'))); // ""d""
+
+        set = CharSet.getInstance(""^^-"");
+        array = set.getCharRanges();
+        assertEquals(2, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.isNot('^'))); // ""^^""
+        assertTrue(ArrayUtils.contains(array, CharRange.is('-'))); // ""-""",assertEquals\(; assertTrue\(,^; ^; ^^; ^^; ^^^; ^^; ^; ^^^^; ^^; a^; a; ^; ^a-; ^a; -; ^^-c; ^^-c; ^c-^; ^c-^; ^c-^d; ^c-^; d; ^^-; ^^; -,1; 1; 2; 1; 2; 2; 1; 1; 2; 2,False,True
+testContains_Char,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\CharSetTest.java,string,contains,"final CharSet btod = CharSet.getInstance(""b-d"");
+        final CharSet dtob = CharSet.getInstance(""d-b"");
+        final CharSet bcd = CharSet.getInstance(""bcd"");
+        final CharSet bd = CharSet.getInstance(""bd"");
+        final CharSet notbtod = CharSet.getInstance(""^b-d"");
+
+        assertFalse(btod.contains('a'));
+        assertTrue(btod.contains('b'));
+        assertTrue(btod.contains('c'));
+        assertTrue(btod.contains('d'));
+        assertFalse(btod.contains('e'));
+
+        assertFalse(bcd.contains('a'));
+        assertTrue(bcd.contains('b'));
+        assertTrue(bcd.contains('c'));
+        assertTrue(bcd.contains('d'));
+        assertFalse(bcd.contains('e'));
+
+        assertFalse(bd.contains('a'));
+        assertTrue(bd.contains('b'));
+        assertFalse(bd.contains('c'));
+        assertTrue(bd.contains('d'));
+        assertFalse(bd.contains('e'));
+
+        assertTrue(notbtod.contains('a'));
+        assertFalse(notbtod.contains('b'));
+        assertFalse(notbtod.contains('c'));
+        assertFalse(notbtod.contains('d'));
+        assertTrue(notbtod.contains('e'));
+
+        assertFalse(dtob.contains('a'));
+        assertTrue(dtob.contains('b'));
+        assertTrue(dtob.contains('c'));
+        assertTrue(dtob.contains('d'));
+        assertFalse(dtob.contains('e'));
+
+        final CharRange[] array = dtob.getCharRanges();
+        assertEquals(""[b-d]"", dtob.toString());
+        assertEquals(1, array.length);",assertEquals\(; assertTrue\(; assertFalse\(,b-d; d-b; bcd; bd; ^b-d; [b-d],1,False,True
+testJavadocExamples,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\CharSetTest.java,string,contains,"assertFalse(CharSet.getInstance(""^a-c"").contains('a'));
+        assertTrue(CharSet.getInstance(""^a-c"").contains('d'));
+        assertTrue(CharSet.getInstance(""^^a-c"").contains('a'));
+        assertFalse(CharSet.getInstance(""^^a-c"").contains('^'));
+        assertTrue(CharSet.getInstance(""^a-cd-f"").contains('d'));
+        assertTrue(CharSet.getInstance(""a-c^"").contains('^'));
+        assertTrue(CharSet.getInstance(""^"", ""a-c"").contains('^'));",assertTrue\(; assertFalse\(,^a-c; ^a-c; ^^a-c; ^^a-c; ^a-cd-f; a-c^; ^; a-c,,False,True
+testStatics,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\CharSetTest.java,string,contains,"CharRange[] array;
+
+        array = CharSet.EMPTY.getCharRanges();
+        assertEquals(0, array.length);
+
+        array = CharSet.ASCII_ALPHA.getCharRanges();
+        assertEquals(2, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.isIn('a', 'z')));
+        assertTrue(ArrayUtils.contains(array, CharRange.isIn('A', 'Z')));
+
+        array = CharSet.ASCII_ALPHA_LOWER.getCharRanges();
+        assertEquals(1, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.isIn('a', 'z')));
+
+        array = CharSet.ASCII_ALPHA_UPPER.getCharRanges();
+        assertEquals(1, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.isIn('A', 'Z')));
+
+        array = CharSet.ASCII_NUMERIC.getCharRanges();
+        assertEquals(1, array.length);
+        assertTrue(ArrayUtils.contains(array, CharRange.isIn('0', '9')));",assertEquals\(; assertTrue\(,,0; 2; 1; 1; 1; 0; 9,True,True
+testContainsInt,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\IntegerRangeTest.java,string,contains,"assertFalse(range1.contains(null));
+
+        assertTrue(rangeFull.contains(Integer.MIN_VALUE));
+        assertTrue(rangeFull.contains(Integer.MAX_VALUE));
+
+        assertFalse(range1.contains(5));
+        assertTrue(range1.contains(10));
+        assertTrue(range1.contains(15));
+        assertTrue(range1.contains(20));
+        assertFalse(range1.contains(25));",assertTrue\(; assertFalse\(,,5; 10; 15; 20; 25,True,True
+testIsWithCompareRange,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\IntegerRangeTest.java,string,contains,"// all integers are equal
+        final Comparator<Integer> c = (o1, o2) -> 0;
+        Range<Integer> ri = Range.is(10);
+        assertFalse(ri.contains(null), ""should not contain null"");
+        assertTrue(ri.contains(10), ""should contain 10"");
+        assertFalse(ri.contains(11), ""should not contain 11"");
+        ri = Range.is(10, c);
+        assertFalse(ri.contains(null), ""should not contain null"");
+        assertTrue(ri.contains(10), ""should contain 10"");
+        assertTrue(ri.contains(11), ""should contain 11"");",assertTrue\(; assertFalse\(,should not contain null; should contain 10; should not contain 11; should not contain null; should contain 10; should contain 11,0; 10; 10; 10; 11; 11; 10; 10; 10; 11; 11,True,True
+testOfWithContains,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\IntegerRangeTest.java,string,contains,"// all integers are equal
+        final IntegerRange rb = of(-10, 20);
+        assertFalse(rb.contains(null), ""should not contain null"");
+        assertTrue(rb.contains(10), ""should contain 10"");
+        assertTrue(rb.contains(-10), ""should contain -10"");
+        assertFalse(rb.contains(21), ""should not contain 21"");
+        assertFalse(rb.contains(-11), ""should not contain -11"");
+
+        assertNullPointerException(() -> of(null, null));",assertTrue\(; assertFalse\(,should not contain null; should contain 10; should contain -10; should not contain 21; should not contain -11,10; 20; 10; 10; 10; 10; 21; 21; 11; 11,True,True
+testRangeOfChars,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\IntegerRangeTest.java,string,contains,"final IntegerRange chars = of('a', 'z');
+        assertTrue(chars.contains((int) 'b'));
+        assertFalse(chars.contains((int) 'B'));",assertTrue\(; assertFalse\(,,,False,True
+addNode_newNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    assertThat(networkAsMutableNetwork.addNode(N1)).isTrue();
+    assertThat(networkAsMutableNetwork.nodes()).contains(N1);",assertThat\(,,,False,True
+addNode_newNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    assertThat(networkAsMutableNetwork.addNode(N1)).isTrue();
+    assertThat(networkAsMutableNetwork.nodes()).contains(N1);",assertThat\(,,,False,True
+createDirected,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,string,contains,"MutableNetwork<Integer, String> directedGraph = NetworkBuilder.directed().build();
+    assertThat(directedGraph.nodes()).isEmpty();
+    assertThat(directedGraph.edges()).isEmpty();
+    assertThat(directedGraph.addEdge(N1, N2, E12)).isTrue();
+    assertThat(directedGraph.edgesConnecting(N1, N2)).isEqualTo(ImmutableSet.of(E12));
+    assertThat(directedGraph.edgesConnecting(N2, N1)).isEmpty();
+
+    // By default, parallel edges are not allowed.
+    IllegalArgumentException e =
+        assertThrows(IllegalArgumentException.class, () -> directedGraph.addEdge(N1, N2, E12_A));
+    assertThat(e).hasMessageThat().contains(ERROR_PARALLEL_EDGE);
+
+    // By default, self-loop edges are not allowed.
+    e = assertThrows(IllegalArgumentException.class, () -> directedGraph.addEdge(N1, N1, E11));
+    assertThat(e).hasMessageThat().contains(ERROR_SELF_LOOP);",assertThat\(; assertThrows\(,,,True,True
+createUndirected,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,string,contains,"MutableNetwork<Integer, String> undirectedGraph = NetworkBuilder.undirected().build();
+    assertThat(undirectedGraph.nodes()).isEmpty();
+    assertThat(undirectedGraph.edges()).isEmpty();
+    assertThat(undirectedGraph.addEdge(N1, N2, E12)).isTrue();
+    assertThat(undirectedGraph.edgesConnecting(N1, N2)).isEqualTo(ImmutableSet.of(E12));
+    assertThat(undirectedGraph.edgesConnecting(N2, N1)).isEqualTo(ImmutableSet.of(E12));
+
+    // By default, parallel edges are not allowed.
+    IllegalArgumentException e =
+        assertThrows(IllegalArgumentException.class, () -> undirectedGraph.addEdge(N1, N2, E12_A));
+    assertThat(e).hasMessageThat().contains(ERROR_PARALLEL_EDGE);
+    e = assertThrows(IllegalArgumentException.class, () -> undirectedGraph.addEdge(N2, N1, E21));
+    assertThat(e).hasMessageThat().contains(ERROR_PARALLEL_EDGE);
+
+    // By default, self-loop edges are not allowed.
+    e = assertThrows(IllegalArgumentException.class, () -> undirectedGraph.addEdge(N1, N1, E11));
+    assertThat(e).hasMessageThat().contains(ERROR_SELF_LOOP);",assertThat\(; assertThrows\(,,,True,True
+builder_expectedNodeCount_negative,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,string,contains,"IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> NetworkBuilder.directed().expectedNodeCount(-1));
+    assertThat(e).hasMessageThat().contains(ERROR_NEGATIVE_COUNT);",assertThat\(; assertThrows\(,,1,True,True
+builder_expectedEdgeCount_negative,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,string,contains,"IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> NetworkBuilder.directed().expectedEdgeCount(-1));
+    assertThat(e).hasMessageThat().contains(ERROR_NEGATIVE_COUNT);",assertThat\(; assertThrows\(,,1,True,True
+createDirected,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,string,contains,"MutableNetwork<Integer, String> directedGraph = NetworkBuilder.directed().build();
+    assertThat(directedGraph.nodes()).isEmpty();
+    assertThat(directedGraph.edges()).isEmpty();
+    assertThat(directedGraph.addEdge(N1, N2, E12)).isTrue();
+    assertThat(directedGraph.edgesConnecting(N1, N2)).isEqualTo(ImmutableSet.of(E12));
+    assertThat(directedGraph.edgesConnecting(N2, N1)).isEmpty();
+
+    // By default, parallel edges are not allowed.
+    IllegalArgumentException e =
+        assertThrows(IllegalArgumentException.class, () -> directedGraph.addEdge(N1, N2, E12_A));
+    assertThat(e).hasMessageThat().contains(ERROR_PARALLEL_EDGE);
+
+    // By default, self-loop edges are not allowed.
+    e = assertThrows(IllegalArgumentException.class, () -> directedGraph.addEdge(N1, N1, E11));
+    assertThat(e).hasMessageThat().contains(ERROR_SELF_LOOP);",assertThat\(; assertThrows\(,,,True,True
+createUndirected,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,string,contains,"MutableNetwork<Integer, String> undirectedGraph = NetworkBuilder.undirected().build();
+    assertThat(undirectedGraph.nodes()).isEmpty();
+    assertThat(undirectedGraph.edges()).isEmpty();
+    assertThat(undirectedGraph.addEdge(N1, N2, E12)).isTrue();
+    assertThat(undirectedGraph.edgesConnecting(N1, N2)).isEqualTo(ImmutableSet.of(E12));
+    assertThat(undirectedGraph.edgesConnecting(N2, N1)).isEqualTo(ImmutableSet.of(E12));
+
+    // By default, parallel edges are not allowed.
+    IllegalArgumentException e =
+        assertThrows(IllegalArgumentException.class, () -> undirectedGraph.addEdge(N1, N2, E12_A));
+    assertThat(e).hasMessageThat().contains(ERROR_PARALLEL_EDGE);
+    e = assertThrows(IllegalArgumentException.class, () -> undirectedGraph.addEdge(N2, N1, E21));
+    assertThat(e).hasMessageThat().contains(ERROR_PARALLEL_EDGE);
+
+    // By default, self-loop edges are not allowed.
+    e = assertThrows(IllegalArgumentException.class, () -> undirectedGraph.addEdge(N1, N1, E11));
+    assertThat(e).hasMessageThat().contains(ERROR_SELF_LOOP);",assertThat\(; assertThrows\(,,,True,True
+builder_expectedNodeCount_negative,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,string,contains,"IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> NetworkBuilder.directed().expectedNodeCount(-1));
+    assertThat(e).hasMessageThat().contains(ERROR_NEGATIVE_COUNT);",assertThat\(; assertThrows\(,,1,True,True
+builder_expectedEdgeCount_negative,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,string,contains,"IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> NetworkBuilder.directed().expectedEdgeCount(-1));
+    assertThat(e).hasMessageThat().contains(ERROR_NEGATIVE_COUNT);",assertThat\(; assertThrows\(,,1,True,True
+putEdge_orderMismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedGraphTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    EndpointPair<Integer> endpoints = EndpointPair.unordered(N1, N2);
+    IllegalArgumentException e =
+        assertThrows(IllegalArgumentException.class, () -> graphAsMutableGraph.putEdge(endpoints));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,,,True,True
+putEdge_doesntAllowSelfLoops,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedGraphTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(graph.allowsSelfLoops()).isFalse();
+
+    IllegalArgumentException e =
+        assertThrows(IllegalArgumentException.class, () -> graphAsMutableGraph.putEdge(N1, N1));
+    assertThat(e).hasMessageThat().contains(ERROR_SELF_LOOP);",assertThat\(; assertThrows\(,,,True,True
+removeEdge_orderMismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedGraphTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    putEdge(N1, N2);
+    EndpointPair<Integer> endpoints = EndpointPair.unordered(N1, N2);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> graphAsMutableGraph.removeEdge(endpoints));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,,,True,True
+putEdge_orderMismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedGraphTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    EndpointPair<Integer> endpoints = EndpointPair.unordered(N1, N2);
+    IllegalArgumentException e =
+        assertThrows(IllegalArgumentException.class, () -> graphAsMutableGraph.putEdge(endpoints));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,,,True,True
+putEdge_doesntAllowSelfLoops,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedGraphTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(graph.allowsSelfLoops()).isFalse();
+
+    IllegalArgumentException e =
+        assertThrows(IllegalArgumentException.class, () -> graphAsMutableGraph.putEdge(N1, N1));
+    assertThat(e).hasMessageThat().contains(ERROR_SELF_LOOP);",assertThat\(; assertThrows\(,,,True,True
+removeEdge_orderMismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedGraphTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    putEdge(N1, N2);
+    EndpointPair<Integer> endpoints = EndpointPair.unordered(N1, N2);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> graphAsMutableGraph.removeEdge(endpoints));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,,,True,True
+addEdge_existingNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    // Adding nodes initially for safety (insulating from possible future
+    // modifications to proxy methods)
+    addNode(N1);
+    addNode(N2);
+    assertThat(networkAsMutableNetwork.addEdge(N1, N2, E12)).isTrue();
+    assertThat(network.edges()).contains(E12);
+    assertThat(network.edgesConnecting(N1, N2)).containsExactly(E12);
+    assertThat(network.edgesConnecting(N2, N1)).containsExactly(E12);",assertThat\(,,,True,True
+addEdge_existingEdgeBetweenDifferentNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    addEdge(N1, N2, E12);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N4, N5, E12));
+    assertThat(e).hasMessageThat().contains(ERROR_REUSE_EDGE);",assertThat\(; assertThrows\(,,,True,True
+addEdge_parallelEdge_notAllowed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsParallelEdges()).isFalse();
+
+    addEdge(N1, N2, E12);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> networkAsMutableNetwork.addEdge(N1, N2, EDGE_NOT_IN_GRAPH));
+    assertThat(e).hasMessageThat().contains(ERROR_PARALLEL_EDGE);
+    e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> networkAsMutableNetwork.addEdge(N2, N1, EDGE_NOT_IN_GRAPH));
+    assertThat(e).hasMessageThat().contains(ERROR_PARALLEL_EDGE);",assertThat\(; assertThrows\(,,,True,True
+addEdge_orderMismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    EndpointPair<Integer> endpoints = EndpointPair.ordered(N1, N2);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(endpoints, E12));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,,,True,True
+addEdge_selfLoop_notAllowed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isFalse();
+
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N1, N1, E11));
+    assertThat(e).hasMessageThat().contains(ERROR_SELF_LOOP);",assertThat\(; assertThrows\(,,,True,True
+addEdge_selfLoop,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    assertThat(networkAsMutableNetwork.addEdge(N1, N1, E11)).isTrue();
+    assertThat(network.edges()).contains(E11);
+    assertThat(network.edgesConnecting(N1, N1)).containsExactly(E11);",assertThat\(,,,True,True
+addEdge_existingEdgeBetweenDifferentNodes_selfLoops,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    addEdge(N1, N1, E11);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N1, N2, E11));
+    assertThat(e).hasMessageThat().contains(ERROR_REUSE_EDGE);
+    e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N2, N2, E11));
+    assertThat(e).hasMessageThat().contains(ERROR_REUSE_EDGE);
+    addEdge(N1, N2, E12);
+    e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N1, N1, E12));
+    assertThat(e).hasMessageThat().contains(ERROR_REUSE_EDGE);",assertThat\(; assertThrows\(,,,True,True
+addEdge_parallelSelfLoopEdge_notAllowed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+    assume().that(network.allowsParallelEdges()).isFalse();
+
+    addEdge(N1, N1, E11);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> networkAsMutableNetwork.addEdge(N1, N1, EDGE_NOT_IN_GRAPH));
+    assertThat(e).hasMessageThat().contains(ERROR_PARALLEL_EDGE);",assertThat\(; assertThrows\(,,,True,True
+addEdge_existingNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    // Adding nodes initially for safety (insulating from possible future
+    // modifications to proxy methods)
+    addNode(N1);
+    addNode(N2);
+    assertThat(networkAsMutableNetwork.addEdge(N1, N2, E12)).isTrue();
+    assertThat(network.edges()).contains(E12);
+    assertThat(network.edgesConnecting(N1, N2)).containsExactly(E12);
+    assertThat(network.edgesConnecting(N2, N1)).containsExactly(E12);",assertThat\(,,,True,True
+addEdge_existingEdgeBetweenDifferentNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    addEdge(N1, N2, E12);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N4, N5, E12));
+    assertThat(e).hasMessageThat().contains(ERROR_REUSE_EDGE);",assertThat\(; assertThrows\(,,,True,True
+addEdge_parallelEdge_notAllowed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsParallelEdges()).isFalse();
+
+    addEdge(N1, N2, E12);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> networkAsMutableNetwork.addEdge(N1, N2, EDGE_NOT_IN_GRAPH));
+    assertThat(e).hasMessageThat().contains(ERROR_PARALLEL_EDGE);
+    e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> networkAsMutableNetwork.addEdge(N2, N1, EDGE_NOT_IN_GRAPH));
+    assertThat(e).hasMessageThat().contains(ERROR_PARALLEL_EDGE);",assertThat\(; assertThrows\(,,,True,True
+addEdge_orderMismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    EndpointPair<Integer> endpoints = EndpointPair.ordered(N1, N2);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(endpoints, E12));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,,,True,True
+addEdge_selfLoop_notAllowed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isFalse();
+
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N1, N1, E11));
+    assertThat(e).hasMessageThat().contains(ERROR_SELF_LOOP);",assertThat\(; assertThrows\(,,,True,True
+addEdge_selfLoop,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    assertThat(networkAsMutableNetwork.addEdge(N1, N1, E11)).isTrue();
+    assertThat(network.edges()).contains(E11);
+    assertThat(network.edgesConnecting(N1, N1)).containsExactly(E11);",assertThat\(,,,True,True
+addEdge_existingEdgeBetweenDifferentNodes_selfLoops,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    addEdge(N1, N1, E11);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N1, N2, E11));
+    assertThat(e).hasMessageThat().contains(ERROR_REUSE_EDGE);
+    e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N2, N2, E11));
+    assertThat(e).hasMessageThat().contains(ERROR_REUSE_EDGE);
+    addEdge(N1, N2, E12);
+    e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N1, N1, E12));
+    assertThat(e).hasMessageThat().contains(ERROR_REUSE_EDGE);",assertThat\(; assertThrows\(,,,True,True
+addEdge_parallelSelfLoopEdge_notAllowed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+    assume().that(network.allowsParallelEdges()).isFalse();
+
+    addEdge(N1, N1, E11);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> networkAsMutableNetwork.addEdge(N1, N1, EDGE_NOT_IN_GRAPH));
+    assertThat(e).hasMessageThat().contains(ERROR_PARALLEL_EDGE);",assertThat\(; assertThrows\(,,,True,True
+asMapValues_contains,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\cache\CacheBuilderGwtTest.java,string,contains,"Cache<Integer, Integer> cache =
+        CacheBuilder.newBuilder().expireAfterWrite(1000, MILLISECONDS).ticker(fakeTicker).build();
+
+    cache.put(10, 20);
+    fakeTicker.advance(500, MILLISECONDS);
+    cache.put(20, 22);
+    cache.put(5, 10);
+
+    fakeTicker.advance(501, MILLISECONDS);
+
+    assertThat(cache.asMap().values().contains(22)).isTrue();
+    assertThat(cache.asMap().values().contains(10)).isTrue();
+    assertThat(cache.asMap().values().contains(20)).isFalse();",assertThat\(,,1000; 10; 20; 500; 20; 22; 5; 10; 501; 22; 10; 20,False,True
+asMapKeySet_contains,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\cache\CacheBuilderGwtTest.java,string,contains,"Cache<Integer, Integer> cache =
+        CacheBuilder.newBuilder().expireAfterWrite(1000, MILLISECONDS).ticker(fakeTicker).build();
+
+    cache.put(10, 20);
+    fakeTicker.advance(500, MILLISECONDS);
+    cache.put(20, 22);
+    cache.put(5, 10);
+
+    fakeTicker.advance(501, MILLISECONDS);
+
+    assertThat(cache.asMap().keySet().contains(20)).isTrue();
+    assertThat(cache.asMap().keySet().contains(5)).isTrue();
+    assertThat(cache.asMap().keySet().contains(10)).isFalse();",assertThat\(,,1000; 10; 20; 500; 20; 22; 5; 10; 501; 20; 5; 10,False,True
+asMapValues_contains,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\cache\CacheBuilderGwtTest.java,string,contains,"Cache<Integer, Integer> cache =
+        CacheBuilder.newBuilder().expireAfterWrite(1000, MILLISECONDS).ticker(fakeTicker).build();
+
+    cache.put(10, 20);
+    fakeTicker.advance(500, MILLISECONDS);
+    cache.put(20, 22);
+    cache.put(5, 10);
+
+    fakeTicker.advance(501, MILLISECONDS);
+
+    assertThat(cache.asMap().values().contains(22)).isTrue();
+    assertThat(cache.asMap().values().contains(10)).isTrue();
+    assertThat(cache.asMap().values().contains(20)).isFalse();",assertThat\(,,1000; 10; 20; 500; 20; 22; 5; 10; 501; 22; 10; 20,False,True
+asMapKeySet_contains,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\cache\CacheBuilderGwtTest.java,string,contains,"Cache<Integer, Integer> cache =
+        CacheBuilder.newBuilder().expireAfterWrite(1000, MILLISECONDS).ticker(fakeTicker).build();
+
+    cache.put(10, 20);
+    fakeTicker.advance(500, MILLISECONDS);
+    cache.put(20, 22);
+    cache.put(5, 10);
+
+    fakeTicker.advance(501, MILLISECONDS);
+
+    assertThat(cache.asMap().keySet().contains(20)).isTrue();
+    assertThat(cache.asMap().keySet().contains(5)).isTrue();
+    assertThat(cache.asMap().keySet().contains(10)).isFalse();",assertThat\(,,1000; 10; 20; 500; 20; 22; 5; 10; 501; 20; 5; 10,False,True
+addEdge_existingNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    // Adding nodes initially for safety (insulating from possible future
+    // modifications to proxy methods)
+    addNode(N1);
+    addNode(N2);
+    assertThat(networkAsMutableNetwork.addEdge(N1, N2, E12)).isTrue();
+    assertThat(network.edges()).contains(E12);
+    assertThat(network.edgesConnecting(N1, N2)).containsExactly(E12);
+    // Direction of the added edge is correctly handled
+    assertThat(network.edgesConnecting(N2, N1)).isEmpty();",assertThat\(,,,True,True
+addEdge_existingEdgeBetweenDifferentNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    addEdge(N1, N2, E12);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N4, N5, E12));
+    assertThat(e).hasMessageThat().contains(ERROR_REUSE_EDGE);
+    e = assertThrows(IllegalArgumentException.class, () -> addEdge(N2, N1, E12));
+    assertThat(e).hasMessageThat().contains(ERROR_REUSE_EDGE);",assertThat\(; assertThrows\(,,,True,True
+addEdge_parallelEdge_notAllowed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsParallelEdges()).isFalse();
+
+    addEdge(N1, N2, E12);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> networkAsMutableNetwork.addEdge(N1, N2, EDGE_NOT_IN_GRAPH));
+    assertThat(e).hasMessageThat().contains(ERROR_PARALLEL_EDGE);",assertThat\(; assertThrows\(,,,True,True
+addEdge_orderMismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    EndpointPair<Integer> endpoints = EndpointPair.unordered(N1, N2);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(endpoints, E12));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,,,True,True
+addEdge_selfLoop_notAllowed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isFalse();
+
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N1, N1, E11));
+    assertThat(e).hasMessageThat().contains(ERROR_SELF_LOOP);",assertThat\(; assertThrows\(,,,True,True
+addEdge_selfLoop_allowed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    assertThat(networkAsMutableNetwork.addEdge(N1, N1, E11)).isTrue();
+    assertThat(network.edges()).contains(E11);
+    assertThat(network.edgesConnecting(N1, N1)).containsExactly(E11);",assertThat\(,,,True,True
+addEdge_existingEdgeBetweenDifferentNodes_selfLoops,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    addEdge(N1, N1, E11);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N1, N2, E11));
+    assertThat(e).hasMessageThat().contains(ERROR_REUSE_EDGE);
+    e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N2, N2, E11));
+    assertThat(e).hasMessageThat().contains(ERROR_REUSE_EDGE);
+    addEdge(N1, N2, E12);
+    e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N1, N1, E12));
+    assertThat(e).hasMessageThat().contains(ERROR_REUSE_EDGE);",assertThat\(; assertThrows\(,,,True,True
+addEdge_parallelSelfLoopEdge_notAllowed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+    assume().that(network.allowsParallelEdges()).isFalse();
+
+    addEdge(N1, N1, E11);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> networkAsMutableNetwork.addEdge(N1, N1, EDGE_NOT_IN_GRAPH));
+    assertThat(e).hasMessageThat().contains(ERROR_PARALLEL_EDGE);",assertThat\(; assertThrows\(,,,True,True
+addEdge_existingNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    // Adding nodes initially for safety (insulating from possible future
+    // modifications to proxy methods)
+    addNode(N1);
+    addNode(N2);
+    assertThat(networkAsMutableNetwork.addEdge(N1, N2, E12)).isTrue();
+    assertThat(network.edges()).contains(E12);
+    assertThat(network.edgesConnecting(N1, N2)).containsExactly(E12);
+    // Direction of the added edge is correctly handled
+    assertThat(network.edgesConnecting(N2, N1)).isEmpty();",assertThat\(,,,True,True
+addEdge_existingEdgeBetweenDifferentNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    addEdge(N1, N2, E12);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N4, N5, E12));
+    assertThat(e).hasMessageThat().contains(ERROR_REUSE_EDGE);
+    e = assertThrows(IllegalArgumentException.class, () -> addEdge(N2, N1, E12));
+    assertThat(e).hasMessageThat().contains(ERROR_REUSE_EDGE);",assertThat\(; assertThrows\(,,,True,True
+addEdge_parallelEdge_notAllowed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsParallelEdges()).isFalse();
+
+    addEdge(N1, N2, E12);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> networkAsMutableNetwork.addEdge(N1, N2, EDGE_NOT_IN_GRAPH));
+    assertThat(e).hasMessageThat().contains(ERROR_PARALLEL_EDGE);",assertThat\(; assertThrows\(,,,True,True
+addEdge_orderMismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    EndpointPair<Integer> endpoints = EndpointPair.unordered(N1, N2);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(endpoints, E12));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,,,True,True
+addEdge_selfLoop_notAllowed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isFalse();
+
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N1, N1, E11));
+    assertThat(e).hasMessageThat().contains(ERROR_SELF_LOOP);",assertThat\(; assertThrows\(,,,True,True
+addEdge_selfLoop_allowed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    assertThat(networkAsMutableNetwork.addEdge(N1, N1, E11)).isTrue();
+    assertThat(network.edges()).contains(E11);
+    assertThat(network.edgesConnecting(N1, N1)).containsExactly(E11);",assertThat\(,,,True,True
+addEdge_existingEdgeBetweenDifferentNodes_selfLoops,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    addEdge(N1, N1, E11);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N1, N2, E11));
+    assertThat(e).hasMessageThat().contains(ERROR_REUSE_EDGE);
+    e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N2, N2, E11));
+    assertThat(e).hasMessageThat().contains(ERROR_REUSE_EDGE);
+    addEdge(N1, N2, E12);
+    e =
+        assertThrows(
+            IllegalArgumentException.class, () -> networkAsMutableNetwork.addEdge(N1, N1, E12));
+    assertThat(e).hasMessageThat().contains(ERROR_REUSE_EDGE);",assertThat\(; assertThrows\(,,,True,True
+addEdge_parallelSelfLoopEdge_notAllowed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+    assume().that(network.allowsParallelEdges()).isFalse();
+
+    addEdge(N1, N1, E11);
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> networkAsMutableNetwork.addEdge(N1, N1, EDGE_NOT_IN_GRAPH));
+    assertThat(e).hasMessageThat().contains(ERROR_PARALLEL_EDGE);",assertThat\(; assertThrows\(,,,True,True
+putEdge_doesntAllowSelfLoops,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedGraphTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(graph.allowsSelfLoops()).isFalse();
+
+    IllegalArgumentException e =
+        assertThrows(IllegalArgumentException.class, () -> putEdge(N1, N1));
+    assertThat(e).hasMessageThat().contains(ERROR_SELF_LOOP);",assertThat\(; assertThrows\(,,,True,True
+putEdge_doesntAllowSelfLoops,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedGraphTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+    assume().that(graph.allowsSelfLoops()).isFalse();
+
+    IllegalArgumentException e =
+        assertThrows(IllegalArgumentException.class, () -> putEdge(N1, N1));
+    assertThat(e).hasMessageThat().contains(ERROR_SELF_LOOP);",assertThat\(; assertThrows\(,,,True,True
+addNode_newNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    assertThat(graphAsMutableGraph.addNode(N1)).isTrue();
+    assertThat(graph.nodes()).contains(N1);",assertThat\(,,,False,True
+removeEdge_nodeNotPresent,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    putEdge(N1, N2);
+    assertThat(graphAsMutableGraph.removeEdge(N1, NODE_NOT_IN_GRAPH)).isFalse();
+    assertThat(graph.successors(N1)).contains(N2);",assertThat\(,,,True,True
+removeEdge_edgeNotPresent,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    putEdge(N1, N2);
+    addNode(N3);
+
+    assertThat(graphAsMutableGraph.removeEdge(N1, N3)).isFalse();
+    assertThat(graph.successors(N1)).contains(N2);",assertThat\(,,,True,True
+addNode_newNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    assertThat(graphAsMutableGraph.addNode(N1)).isTrue();
+    assertThat(graph.nodes()).contains(N1);",assertThat\(,,,False,True
+removeEdge_nodeNotPresent,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    putEdge(N1, N2);
+    assertThat(graphAsMutableGraph.removeEdge(N1, NODE_NOT_IN_GRAPH)).isFalse();
+    assertThat(graph.successors(N1)).contains(N2);",assertThat\(,,,True,True
+removeEdge_edgeNotPresent,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    putEdge(N1, N2);
+    addNode(N3);
+
+    assertThat(graphAsMutableGraph.removeEdge(N1, N3)).isFalse();
+    assertThat(graph.successors(N1)).contains(N2);",assertThat\(,,,True,True
+directedGraph,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,string,contains,"graph = ValueGraphBuilder.directed().allowsSelfLoops(true).build();
+    graph.putEdgeValue(1, 2, ""valueA"");
+    graph.putEdgeValue(2, 1, ""valueB"");
+    graph.putEdgeValue(2, 3, ""valueC"");
+    graph.putEdgeValue(4, 4, ""valueD"");
+
+    assertThat(graph.edgeValueOrDefault(1, 2, null)).isEqualTo(""valueA"");
+    assertThat(graph.edgeValueOrDefault(2, 1, null)).isEqualTo(""valueB"");
+    assertThat(graph.edgeValueOrDefault(2, 3, null)).isEqualTo(""valueC"");
+    assertThat(graph.edgeValueOrDefault(4, 4, null)).isEqualTo(""valueD"");
+    assertThat(graph.edgeValueOrDefault(1, 2, DEFAULT)).isEqualTo(""valueA"");
+    assertThat(graph.edgeValueOrDefault(2, 1, DEFAULT)).isEqualTo(""valueB"");
+    assertThat(graph.edgeValueOrDefault(2, 3, DEFAULT)).isEqualTo(""valueC"");
+    assertThat(graph.edgeValueOrDefault(4, 4, DEFAULT)).isEqualTo(""valueD"");
+
+    String toString = graph.toString();
+    assertThat(toString).contains(""valueA"");
+    assertThat(toString).contains(""valueB"");
+    assertThat(toString).contains(""valueC"");
+    assertThat(toString).contains(""valueD"");",assertThat\(,valueA; valueB; valueC; valueD; valueA; valueB; valueC; valueD; valueA; valueB; valueC; valueD; valueA; valueB; valueC; valueD,1; 2; 2; 1; 2; 3; 4; 4; 1; 2; 2; 1; 2; 3; 4; 4; 1; 2; 2; 1; 2; 3; 4; 4,True,True
+undirectedGraph,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,string,contains,"graph = ValueGraphBuilder.undirected().allowsSelfLoops(true).build();
+    graph.putEdgeValue(1, 2, ""valueA"");
+    graph.putEdgeValue(2, 1, ""valueB""); // overwrites valueA in undirected case
+    graph.putEdgeValue(2, 3, ""valueC"");
+    graph.putEdgeValue(4, 4, ""valueD"");
+
+    assertThat(graph.edgeValueOrDefault(1, 2, null)).isEqualTo(""valueB"");
+    assertThat(graph.edgeValueOrDefault(2, 1, null)).isEqualTo(""valueB"");
+    assertThat(graph.edgeValueOrDefault(2, 3, null)).isEqualTo(""valueC"");
+    assertThat(graph.edgeValueOrDefault(4, 4, null)).isEqualTo(""valueD"");
+    assertThat(graph.edgeValueOrDefault(1, 2, DEFAULT)).isEqualTo(""valueB"");
+    assertThat(graph.edgeValueOrDefault(2, 1, DEFAULT)).isEqualTo(""valueB"");
+    assertThat(graph.edgeValueOrDefault(2, 3, DEFAULT)).isEqualTo(""valueC"");
+    assertThat(graph.edgeValueOrDefault(4, 4, DEFAULT)).isEqualTo(""valueD"");
+
+    String toString = graph.toString();
+    assertThat(toString).doesNotContain(""valueA"");
+    assertThat(toString).contains(""valueB"");
+    assertThat(toString).contains(""valueC"");
+    assertThat(toString).contains(""valueD"");",assertThat\(,valueA; valueB; valueC; valueD; valueB; valueB; valueC; valueD; valueB; valueB; valueC; valueD; valueA; valueB; valueC; valueD,1; 2; 2; 1; 2; 3; 4; 4; 1; 2; 2; 1; 2; 3; 4; 4; 1; 2; 2; 1; 2; 3; 4; 4,True,True
+edgeValueOrDefault_directed_mismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,string,contains,"graph = ValueGraphBuilder.directed().build();
+    graph.putEdgeValue(1, 2, ""A"");
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> graph.edgeValueOrDefault(EndpointPair.unordered(1, 2), ""default""));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);
+    e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> graph.edgeValueOrDefault(EndpointPair.unordered(2, 1), ""default""));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,A; default; default,1; 2; 1; 2; 2; 1,True,True
+edgeValueOrDefault_undirected_mismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,string,contains,"graph = ValueGraphBuilder.undirected().build();
+    graph.putEdgeValue(1, 2, ""A"");
+    // Check that edgeValueOrDefault() throws on each possible ordering of an ordered EndpointPair
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> graph.edgeValueOrDefault(EndpointPair.ordered(1, 2), ""default""));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);
+    e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> graph.edgeValueOrDefault(EndpointPair.ordered(2, 1), ""default""));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,A; default; default,1; 2; 1; 2; 2; 1,True,True
+putEdgeValue_directed_orderMismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,string,contains,"graph = ValueGraphBuilder.directed().build();
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> graph.putEdgeValue(EndpointPair.unordered(1, 2), ""irrelevant""));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,irrelevant,1; 2,True,True
+putEdgeValue_undirected_orderMismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,string,contains,"graph = ValueGraphBuilder.undirected().build();
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> graph.putEdgeValue(EndpointPair.ordered(1, 2), ""irrelevant""));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,irrelevant,1; 2,True,True
+removeEdge_directed_orderMismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,string,contains,"graph = ValueGraphBuilder.directed().build();
+    graph.putEdgeValue(1, 2, ""1->2"");
+    graph.putEdgeValue(2, 1, ""2->1"");
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> graph.removeEdge(EndpointPair.unordered(1, 2)));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);
+    e =
+        assertThrows(
+            IllegalArgumentException.class, () -> graph.removeEdge(EndpointPair.unordered(2, 1)));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,1->2; 2->1,1; 2; 1; 2; 2; 1; 2; 1; 1; 2; 2; 1,True,True
+removeEdge_undirected_orderMismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,string,contains,"graph = ValueGraphBuilder.undirected().build();
+    graph.putEdgeValue(1, 2, ""1-2"");
+    // Check that removeEdge() throws on each possible ordering of an ordered EndpointPair
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> graph.removeEdge(EndpointPair.ordered(1, 2)));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);
+    e =
+        assertThrows(
+            IllegalArgumentException.class, () -> graph.removeEdge(EndpointPair.ordered(2, 1)));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,1-2,1; 2; 1; 2; 1; 2; 2; 1,True,True
+directedGraph,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,string,contains,"graph = ValueGraphBuilder.directed().allowsSelfLoops(true).build();
+    graph.putEdgeValue(1, 2, ""valueA"");
+    graph.putEdgeValue(2, 1, ""valueB"");
+    graph.putEdgeValue(2, 3, ""valueC"");
+    graph.putEdgeValue(4, 4, ""valueD"");
+
+    assertThat(graph.edgeValueOrDefault(1, 2, null)).isEqualTo(""valueA"");
+    assertThat(graph.edgeValueOrDefault(2, 1, null)).isEqualTo(""valueB"");
+    assertThat(graph.edgeValueOrDefault(2, 3, null)).isEqualTo(""valueC"");
+    assertThat(graph.edgeValueOrDefault(4, 4, null)).isEqualTo(""valueD"");
+    assertThat(graph.edgeValueOrDefault(1, 2, DEFAULT)).isEqualTo(""valueA"");
+    assertThat(graph.edgeValueOrDefault(2, 1, DEFAULT)).isEqualTo(""valueB"");
+    assertThat(graph.edgeValueOrDefault(2, 3, DEFAULT)).isEqualTo(""valueC"");
+    assertThat(graph.edgeValueOrDefault(4, 4, DEFAULT)).isEqualTo(""valueD"");
+
+    String toString = graph.toString();
+    assertThat(toString).contains(""valueA"");
+    assertThat(toString).contains(""valueB"");
+    assertThat(toString).contains(""valueC"");
+    assertThat(toString).contains(""valueD"");",assertThat\(,valueA; valueB; valueC; valueD; valueA; valueB; valueC; valueD; valueA; valueB; valueC; valueD; valueA; valueB; valueC; valueD,1; 2; 2; 1; 2; 3; 4; 4; 1; 2; 2; 1; 2; 3; 4; 4; 1; 2; 2; 1; 2; 3; 4; 4,True,True
+undirectedGraph,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,string,contains,"graph = ValueGraphBuilder.undirected().allowsSelfLoops(true).build();
+    graph.putEdgeValue(1, 2, ""valueA"");
+    graph.putEdgeValue(2, 1, ""valueB""); // overwrites valueA in undirected case
+    graph.putEdgeValue(2, 3, ""valueC"");
+    graph.putEdgeValue(4, 4, ""valueD"");
+
+    assertThat(graph.edgeValueOrDefault(1, 2, null)).isEqualTo(""valueB"");
+    assertThat(graph.edgeValueOrDefault(2, 1, null)).isEqualTo(""valueB"");
+    assertThat(graph.edgeValueOrDefault(2, 3, null)).isEqualTo(""valueC"");
+    assertThat(graph.edgeValueOrDefault(4, 4, null)).isEqualTo(""valueD"");
+    assertThat(graph.edgeValueOrDefault(1, 2, DEFAULT)).isEqualTo(""valueB"");
+    assertThat(graph.edgeValueOrDefault(2, 1, DEFAULT)).isEqualTo(""valueB"");
+    assertThat(graph.edgeValueOrDefault(2, 3, DEFAULT)).isEqualTo(""valueC"");
+    assertThat(graph.edgeValueOrDefault(4, 4, DEFAULT)).isEqualTo(""valueD"");
+
+    String toString = graph.toString();
+    assertThat(toString).doesNotContain(""valueA"");
+    assertThat(toString).contains(""valueB"");
+    assertThat(toString).contains(""valueC"");
+    assertThat(toString).contains(""valueD"");",assertThat\(,valueA; valueB; valueC; valueD; valueB; valueB; valueC; valueD; valueB; valueB; valueC; valueD; valueA; valueB; valueC; valueD,1; 2; 2; 1; 2; 3; 4; 4; 1; 2; 2; 1; 2; 3; 4; 4; 1; 2; 2; 1; 2; 3; 4; 4,True,True
+edgeValueOrDefault_directed_mismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,string,contains,"graph = ValueGraphBuilder.directed().build();
+    graph.putEdgeValue(1, 2, ""A"");
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> graph.edgeValueOrDefault(EndpointPair.unordered(1, 2), ""default""));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);
+    e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> graph.edgeValueOrDefault(EndpointPair.unordered(2, 1), ""default""));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,A; default; default,1; 2; 1; 2; 2; 1,True,True
+edgeValueOrDefault_undirected_mismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,string,contains,"graph = ValueGraphBuilder.undirected().build();
+    graph.putEdgeValue(1, 2, ""A"");
+    // Check that edgeValueOrDefault() throws on each possible ordering of an ordered EndpointPair
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> graph.edgeValueOrDefault(EndpointPair.ordered(1, 2), ""default""));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);
+    e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> graph.edgeValueOrDefault(EndpointPair.ordered(2, 1), ""default""));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,A; default; default,1; 2; 1; 2; 2; 1,True,True
+putEdgeValue_directed_orderMismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,string,contains,"graph = ValueGraphBuilder.directed().build();
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> graph.putEdgeValue(EndpointPair.unordered(1, 2), ""irrelevant""));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,irrelevant,1; 2,True,True
+putEdgeValue_undirected_orderMismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,string,contains,"graph = ValueGraphBuilder.undirected().build();
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> graph.putEdgeValue(EndpointPair.ordered(1, 2), ""irrelevant""));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,irrelevant,1; 2,True,True
+removeEdge_directed_orderMismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,string,contains,"graph = ValueGraphBuilder.directed().build();
+    graph.putEdgeValue(1, 2, ""1->2"");
+    graph.putEdgeValue(2, 1, ""2->1"");
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> graph.removeEdge(EndpointPair.unordered(1, 2)));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);
+    e =
+        assertThrows(
+            IllegalArgumentException.class, () -> graph.removeEdge(EndpointPair.unordered(2, 1)));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,1->2; 2->1,1; 2; 1; 2; 2; 1; 2; 1; 1; 2; 2; 1,True,True
+removeEdge_undirected_orderMismatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,string,contains,"graph = ValueGraphBuilder.undirected().build();
+    graph.putEdgeValue(1, 2, ""1-2"");
+    // Check that removeEdge() throws on each possible ordering of an ordered EndpointPair
+    IllegalArgumentException e =
+        assertThrows(
+            IllegalArgumentException.class, () -> graph.removeEdge(EndpointPair.ordered(1, 2)));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);
+    e =
+        assertThrows(
+            IllegalArgumentException.class, () -> graph.removeEdge(EndpointPair.ordered(2, 1)));
+    assertThat(e).hasMessageThat().contains(ENDPOINTS_MISMATCH);",assertThat\(; assertThrows\(,1-2,1; 2; 1; 2; 1; 2; 2; 1,True,True
+addNode_newNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    assertThat(networkAsMutableNetwork.addNode(N1)).isTrue();
+    assertThat(networkAsMutableNetwork.nodes()).contains(N1);",assertThat\(,,,False,True
+addNode_newNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,contains,"assume().that(graphIsMutable()).isTrue();
+
+    assertThat(networkAsMutableNetwork.addNode(N1)).isTrue();
+    assertThat(networkAsMutableNetwork.nodes()).contains(N1);",assertThat\(,,,False,True

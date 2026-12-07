@@ -1,0 +1,66 @@
+[
+  {
+    "error_type": "unknown",
+    "correction": "CRITICAL: Ensure code is complete, syntactically correct, and uses only Lean 4 standard library",
+    "problematic_code": [],
+    "function_context": "isEmpty",
+    "occurrences": 18
+  },
+  {
+    "error_type": "syntax_error",
+    "correction": "CRITICAL: Review Lean 4 syntax carefully. Common issues: missing colons before types, wrong arrow syntax (→ not ->), incorrect structure syntax",
+    "problematic_code": [
+      "unexpected token",
+      "expected",
+      "Expected"
+    ],
+    "function_context": "contains",
+    "occurrences": 46
+  },
+  {
+    "error_type": "unused_variable",
+    "correction": "🚨 CRITICAL LINTER WARNING - UNUSED VARIABLES DETECTED 🚨\nThis is a LINTER WARNING that prevents clean compilation.\nUnused variables/arguments detected: h\n\nMANDATORY FIX FOR FORMAL SPECIFICATIONS:\n\n✅ PREFERRED SOLUTION: PREFIX with underscore (keeps semantic information)\n   ❌ BEFORE: def indexOf_precondition (s : String) (c : Char) : Prop := True\n   ✅ AFTER:  def indexOf_precondition (_s : String) (_c : Char) : Prop := True\n   WHY: Maintains function signature documentation while silencing warning\n\n⚠️ ONLY IF TRULY IRRELEVANT: Remove the variable entirely\n   Use this ONLY when parameter has no semantic meaning\n   ❌ BEFORE: def helper (s : String) (unused : Int) : Bool := s.isEmpty\n   ✅ AFTER:  def helper (s : String) : Bool := s.isEmpty\n\n🎯 FOR PRECONDITIONS SPECIFICALLY:\n   - Preconditions should document ALL function inputs\n   - Even if current condition is 'True' (no restrictions)\n   - Use underscore prefix for unused parameters\n   - Example: def func_precondition (_param1 : T1) (_param2 : T2) : Prop := True\n\nBEST PRACTICE FOR FORMAL SPECIFICATIONS:\n- Preconditions, postconditions, and specification structures should have MATCHING signatures\n- This maintains compositionality and traceability to original function\n- Underscore prefix is the standard Lean 4 idiom for intentionally unused parameters\n\nNSA INSURE STANDARD: Keep specifications complete and semantically meaningful.\nPrefer underscore prefix over parameter removal for documentation clarity.",
+    "problematic_code": [
+      [
+        "variable",
+        "h"
+      ],
+      "unused_var: h"
+    ],
+    "function_context": "lastIndexOf",
+    "occurrences": 3
+  },
+  {
+    "error_type": "unused_variable",
+    "correction": "SPECIFIC FIX FOR DETECTED ISSUES:\nVariables to fix: h\nFor preconditions/postconditions: Prefix each with underscore (e.g., _s, _c)\nFor helper functions: Remove if truly irrelevant, otherwise prefix with underscore",
+    "problematic_code": [
+      [
+        "variable",
+        "h"
+      ],
+      "unused_var: h"
+    ],
+    "function_context": "lastIndexOf",
+    "occurrences": 3
+  },
+  {
+    "error_type": "type_mismatch",
+    "correction": "CRITICAL: Ensure all type annotations are explicit and correct. Common issues: Int vs Nat, String indexing returns Char not String",
+    "problematic_code": [
+      "has type",
+      "actual_type: Option"
+    ],
+    "function_context": "division",
+    "occurrences": 1
+  },
+  {
+    "error_type": "type_mismatch",
+    "correction": "Use type coercions when needed (e.g., Int.ofNat for Nat → Int)",
+    "problematic_code": [
+      "has type",
+      "actual_type: Option"
+    ],
+    "function_context": "division",
+    "occurrences": 1
+  }
+]

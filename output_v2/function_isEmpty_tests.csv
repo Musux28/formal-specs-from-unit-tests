@@ -1,0 +1,1221 @@
+method_name,file_path,operation_type,function_tested,method_body,assertions,string_literals,integer_literals,is_edge_case,is_complete
+testIsEmpty,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,isEmpty,"final StrBuilder sb = new StrBuilder();
+        assertTrue(sb.isEmpty());
+
+        sb.append(""Hello"");
+        assertFalse(sb.isEmpty());
+
+        sb.clear();
+        assertTrue(sb.isEmpty());",assertTrue\(; assertFalse\(,Hello,,True,True
+testDiffResultEquals,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\DiffBuilderTest.java,string,isEmpty,"final TypeTestClass class1 = new TypeTestClass();
+        class1.intField = 2;
+
+        final DiffResult<TypeTestClass> list = new DiffBuilder<>(class1, class1, SHORT_STYLE).append(""prop1"", class1.diff(class1)).build();
+        assertEquals(0, list.getNumberOfDiffs());
+        assertTrue(list.getDiffs().isEmpty());",assertEquals\(; assertTrue\(,prop1,2; 0,True,True
+testNestedDiffableNo,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\DiffBuilderTest.java,string,isEmpty,"final TypeTestClass class1 = new TypeTestClass();
+        final TypeTestClass class2 = new TypeTestClass();
+        final DiffResult<TypeTestClass> list = class1.diff(class2);
+        assertEquals(0, list.getNumberOfDiffs());
+        final List<Diff<?>> diff = list.getDiffs();
+        assertTrue(diff.isEmpty());",assertEquals\(; assertTrue\(,,0,True,True
+testAtLeastOneThreadExists,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ThreadUtilsTest.java,string,isEmpty,assertFalse(ThreadUtils.getAllThreads().isEmpty());,assertFalse\(,,,True,True
+testAtLeastOneThreadGroupsExists,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ThreadUtilsTest.java,string,isEmpty,assertFalse(ThreadUtils.getAllThreadGroups().isEmpty());,assertFalse\(,,,True,True
+testEmptyString,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\util\IterableStringTokenizerTest.java,string,isEmpty,assertTrue(new IterableStringTokenizer(StringUtils.EMPTY).toList().isEmpty());,assertTrue\(,,,True,True
+testIsEmpty,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsEmptyBlankTest.java,string,isEmpty,"assertTrue(StringUtils.isEmpty(null));
+        assertTrue(StringUtils.isEmpty(""""));
+        assertFalse(StringUtils.isEmpty("" ""));
+        assertFalse(StringUtils.isEmpty(""a""));
+        assertFalse(StringUtils.isEmpty(""foo""));
+        assertFalse(StringUtils.isEmpty(""  foo  ""));",assertTrue\(; assertFalse\(,;  ; a; foo;   foo  ,,True,True
+testIsEmpty,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ObjectUtilsTest.java,string,isEmpty,"assertTrue(ObjectUtils.isEmpty(null));
+        assertTrue(ObjectUtils.isEmpty(""""));
+        assertTrue(ObjectUtils.isEmpty(new int[] {",assertTrue\(,,,True,True
+testReflectionObjectCycle,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,string,isEmpty,"final ReflectionTestCycleA a = new ReflectionTestCycleA();
+        final ReflectionTestCycleB b = new ReflectionTestCycleB();
+        a.b = b;
+        b.a = a;
+
+        // Used to caused:
+        // java.lang.StackOverflowError
+        // at java.lang.ClassLoader.getCallerClassLoader(Native Method)
+        // at java.lang.Class.getDeclaredFields(Class.java:992)
+        // at org.apache.commons.lang.builder.HashCodeBuilder.reflectionAppend(HashCodeBuilder.java:373)
+        // at org.apache.commons.lang.builder.HashCodeBuilder.reflectionHashCode(HashCodeBuilder.java:349)
+        // at org.apache.commons.lang.builder.HashCodeBuilder.reflectionHashCode(HashCodeBuilder.java:155)
+        // at
+        // org.apache.commons.lang.builder.HashCodeBuilderTest$ReflectionTestCycleB.hashCode(HashCodeBuilderTest.java:53)
+        // at org.apache.commons.lang.builder.HashCodeBuilder.append(HashCodeBuilder.java:422)
+        // at org.apache.commons.lang.builder.HashCodeBuilder.reflectionAppend(HashCodeBuilder.java:383)
+        // at org.apache.commons.lang.builder.HashCodeBuilder.reflectionHashCode(HashCodeBuilder.java:349)
+        // at org.apache.commons.lang.builder.HashCodeBuilder.reflectionHashCode(HashCodeBuilder.java:155)
+        // at
+        // org.apache.commons.lang.builder.HashCodeBuilderTest$ReflectionTestCycleA.hashCode(HashCodeBuilderTest.java:42)
+        // at org.apache.commons.lang.builder.HashCodeBuilder.append(HashCodeBuilder.java:422)
+
+        a.hashCode();
+        assertTrue(HashCodeBuilder.getRegistry().isEmpty());
+        b.hashCode();
+        assertTrue(HashCodeBuilder.getRegistry().isEmpty());",assertTrue\(,,992; 373; 349; 155; 53; 422; 383; 349; 155; 42; 422,True,True
+testArchLabels,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArchUtilsTest.java,string,isEmpty,"for (final Arch arch : Arch.values()) {
+            // Only test label presence.
+            assertFalse(arch.getLabel().isEmpty());",assertFalse\(,,,True,True
+testTypeLabels,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArchUtilsTest.java,string,isEmpty,"for (final Type type : Type.values()) {
+            // Only test label presence.
+            assertFalse(type.getLabel().isEmpty());",assertFalse\(,,,True,True
+test_isEmpty,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\util\FluentBitSetTest.java,string,isEmpty,"final FluentBitSet bs = newInstance(500);
+        assertTrue(bs.isEmpty(), ""Test: isEmpty() returned wrong value"");
+
+        // at bitset element 0
+        bs.set(3);
+        assertFalse(bs.isEmpty(), ""Test0: isEmpty() returned wrong value"");
+
+        // at bitset element 1
+        bs.clear();
+        bs.set(12);
+        assertFalse(bs.isEmpty(), ""Test1: isEmpty() returned wrong value"");
+
+        // at bitset element 2
+        bs.clear();
+        bs.set(128);
+        assertFalse(bs.isEmpty(), ""Test2: isEmpty() returned wrong value"");
+
+        // boundary testing
+        bs.clear();
+        bs.set(459);
+        assertFalse(bs.isEmpty(), ""Test3: isEmpty() returned wrong value"");
+
+        bs.clear();
+        bs.set(511);
+        assertFalse(bs.isEmpty(), ""Test4: isEmpty() returned wrong value"");",assertTrue\(; assertFalse\(,Test: isEmpty() returned wrong value; Test0: isEmpty() returned wrong value; Test1: isEmpty() returned wrong value; Test2: isEmpty() returned wrong value; Test3: isEmpty() returned wrong value; Test4: isEmpty() returned wrong value,500; 0; 3; 1; 12; 2; 128; 459; 511,True,True
+nodes_noNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,assertThat(network.nodes()).isEmpty();,assertThat\(,,,True,True
+edges_noEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assertThat(network.edges()).isEmpty();
+    // Network with no edges, given disconnected nodes
+    addNode(N1);
+    addNode(N2);
+    assertThat(network.edges()).isEmpty();",assertThat\(,,,True,True
+incidentEdges_isolatedNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.incidentEdges(N1)).isEmpty();",assertThat\(,,,True,True
+adjacentNodes_noAdjacentNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.adjacentNodes(N1)).isEmpty();",assertThat\(,,,True,True
+adjacentEdges_noAdjacentEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addEdge(N1, N2, E12);
+    addEdge(N3, N4, E34);
+    assertThat(network.adjacentEdges(E12)).isEmpty();",assertThat\(,,,True,True
+edgesConnecting_disconnectedNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    addNode(N2);
+    assertThat(network.edgesConnecting(N1, N2)).isEmpty();",assertThat\(,,,True,True
+edgesConnecting_parallelEdges_directed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(network.allowsParallelEdges()).isTrue();
+    assume().that(network.isDirected()).isTrue();
+
+    addEdge(N1, N2, E12);
+    addEdge(N1, N2, E12_A);
+
+    assertThat(network.edgesConnecting(N1, N2)).containsExactly(E12, E12_A);
+    // Passed nodes should be in the correct edge direction, first is the
+    // source node and the second is the target node
+    assertThat(network.edgesConnecting(N2, N1)).isEmpty();",assertThat\(,,,True,True
+inEdges_noInEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.inEdges(N1)).isEmpty();",assertThat\(,,,True,True
+outEdges_noOutEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.outEdges(N1)).isEmpty();",assertThat\(,,,True,True
+predecessors_noPredecessors,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.predecessors(N1)).isEmpty();",assertThat\(,,,True,True
+successors_noSuccessors,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.successors(N1)).isEmpty();",assertThat\(,,,True,True
+removeNode_existingNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    addEdge(N1, N2, E12);
+    addEdge(N4, N1, E41);
+    assertThat(networkAsMutableNetwork.removeNode(N1)).isTrue();
+    assertThat(networkAsMutableNetwork.removeNode(N1)).isFalse();
+    assertThat(networkAsMutableNetwork.nodes()).containsExactly(N2, N4);
+    assertThat(networkAsMutableNetwork.edges()).doesNotContain(E12);
+    assertThat(networkAsMutableNetwork.edges()).doesNotContain(E41);
+
+    assertThat(network.adjacentNodes(N2)).isEmpty();
+    assertThat(network.predecessors(N2)).isEmpty();
+    assertThat(network.successors(N2)).isEmpty();
+    assertThat(network.incidentEdges(N2)).isEmpty();
+    assertThat(network.inEdges(N2)).isEmpty();
+    assertThat(network.outEdges(N2)).isEmpty();
+    assertThat(network.adjacentNodes(N4)).isEmpty();
+    assertThat(network.predecessors(N4)).isEmpty();
+    assertThat(network.successors(N4)).isEmpty();
+    assertThat(network.incidentEdges(N4)).isEmpty();
+    assertThat(network.inEdges(N4)).isEmpty();
+    assertThat(network.outEdges(N4)).isEmpty();
+
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> network.adjacentNodes(N1)));
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> network.predecessors(N1)));
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> network.successors(N1)));
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> network.incidentEdges(N1)));",assertThat\(; assertThrows\(,,,True,True
+queryAccessorSetAfterElementRemoval,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    addEdge(N1, N2, E12);
+    Set<Integer> n1AdjacentNodes = network.adjacentNodes(N1);
+    Set<Integer> n2AdjacentNodes = network.adjacentNodes(N2);
+    Set<Integer> n1Predecessors = network.predecessors(N1);
+    Set<Integer> n2Predecessors = network.predecessors(N2);
+    Set<Integer> n1Successors = network.successors(N1);
+    Set<Integer> n2Successors = network.successors(N2);
+    Set<String> n1IncidentEdges = network.incidentEdges(N1);
+    Set<String> n2IncidentEdges = network.incidentEdges(N2);
+    Set<String> n1InEdges = network.inEdges(N1);
+    Set<String> n2InEdges = network.inEdges(N2);
+    Set<String> n1OutEdges = network.outEdges(N1);
+    Set<String> n2OutEdges = network.outEdges(N2);
+    Set<String> e12AdjacentEdges = network.adjacentEdges(E12);
+    Set<String> n12EdgesConnecting = network.edgesConnecting(N1, N2);
+    assertThat(networkAsMutableNetwork.removeNode(N1)).isTrue();
+
+    // The choice of the size() method to call here is arbitrary.  We assume that if any of the Set
+    // methods executes the validation check, they all will, and thus we only need to test one of
+    // them to ensure that the validation check happens and has the expected behavior.
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1AdjacentNodes::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1Predecessors::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1Successors::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1IncidentEdges::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1InEdges::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1OutEdges::size));
+    assertEdgeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, e12AdjacentEdges::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n12EdgesConnecting::size));
+
+    assertThat(n2AdjacentNodes).isEmpty();
+    assertThat(n2Predecessors).isEmpty();
+    assertThat(n2Successors).isEmpty();
+    assertThat(n2IncidentEdges).isEmpty();
+    assertThat(n2InEdges).isEmpty();
+    assertThat(n2OutEdges).isEmpty();",assertThat\(; assertThrows\(,,,True,True
+removeEdge_existingEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    addEdge(N1, N2, E12);
+    assertThat(networkAsMutableNetwork.removeEdge(E12)).isTrue();
+    assertThat(networkAsMutableNetwork.removeEdge(E12)).isFalse();
+    assertThat(networkAsMutableNetwork.edges()).doesNotContain(E12);
+    assertThat(networkAsMutableNetwork.edgesConnecting(N1, N2)).isEmpty();",assertThat\(,,,True,True
+removeEdge_parallelSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsParallelEdges()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    addEdge(N1, N1, E11);
+    addEdge(N1, N1, E11_A);
+    addEdge(N1, N2, E12);
+    assertThat(networkAsMutableNetwork.removeEdge(E11_A)).isTrue();
+    assertThat(network.edgesConnecting(N1, N1)).containsExactly(E11);
+    assertThat(network.edgesConnecting(N1, N2)).containsExactly(E12);
+    assertThat(networkAsMutableNetwork.removeEdge(E11)).isTrue();
+    assertThat(network.edgesConnecting(N1, N1)).isEmpty();
+    assertThat(network.edgesConnecting(N1, N2)).containsExactly(E12);",assertThat\(,,,True,True
+nodes_noNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,assertThat(network.nodes()).isEmpty();,assertThat\(,,,True,True
+edges_noEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assertThat(network.edges()).isEmpty();
+    // Network with no edges, given disconnected nodes
+    addNode(N1);
+    addNode(N2);
+    assertThat(network.edges()).isEmpty();",assertThat\(,,,True,True
+incidentEdges_isolatedNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.incidentEdges(N1)).isEmpty();",assertThat\(,,,True,True
+adjacentNodes_noAdjacentNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.adjacentNodes(N1)).isEmpty();",assertThat\(,,,True,True
+adjacentEdges_noAdjacentEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addEdge(N1, N2, E12);
+    addEdge(N3, N4, E34);
+    assertThat(network.adjacentEdges(E12)).isEmpty();",assertThat\(,,,True,True
+edgesConnecting_disconnectedNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    addNode(N2);
+    assertThat(network.edgesConnecting(N1, N2)).isEmpty();",assertThat\(,,,True,True
+edgesConnecting_parallelEdges_directed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(network.allowsParallelEdges()).isTrue();
+    assume().that(network.isDirected()).isTrue();
+
+    addEdge(N1, N2, E12);
+    addEdge(N1, N2, E12_A);
+
+    assertThat(network.edgesConnecting(N1, N2)).containsExactly(E12, E12_A);
+    // Passed nodes should be in the correct edge direction, first is the
+    // source node and the second is the target node
+    assertThat(network.edgesConnecting(N2, N1)).isEmpty();",assertThat\(,,,True,True
+inEdges_noInEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.inEdges(N1)).isEmpty();",assertThat\(,,,True,True
+outEdges_noOutEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.outEdges(N1)).isEmpty();",assertThat\(,,,True,True
+predecessors_noPredecessors,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.predecessors(N1)).isEmpty();",assertThat\(,,,True,True
+successors_noSuccessors,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.successors(N1)).isEmpty();",assertThat\(,,,True,True
+removeNode_existingNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    addEdge(N1, N2, E12);
+    addEdge(N4, N1, E41);
+    assertThat(networkAsMutableNetwork.removeNode(N1)).isTrue();
+    assertThat(networkAsMutableNetwork.removeNode(N1)).isFalse();
+    assertThat(networkAsMutableNetwork.nodes()).containsExactly(N2, N4);
+    assertThat(networkAsMutableNetwork.edges()).doesNotContain(E12);
+    assertThat(networkAsMutableNetwork.edges()).doesNotContain(E41);
+
+    assertThat(network.adjacentNodes(N2)).isEmpty();
+    assertThat(network.predecessors(N2)).isEmpty();
+    assertThat(network.successors(N2)).isEmpty();
+    assertThat(network.incidentEdges(N2)).isEmpty();
+    assertThat(network.inEdges(N2)).isEmpty();
+    assertThat(network.outEdges(N2)).isEmpty();
+    assertThat(network.adjacentNodes(N4)).isEmpty();
+    assertThat(network.predecessors(N4)).isEmpty();
+    assertThat(network.successors(N4)).isEmpty();
+    assertThat(network.incidentEdges(N4)).isEmpty();
+    assertThat(network.inEdges(N4)).isEmpty();
+    assertThat(network.outEdges(N4)).isEmpty();
+
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> network.adjacentNodes(N1)));
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> network.predecessors(N1)));
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> network.successors(N1)));
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> network.incidentEdges(N1)));",assertThat\(; assertThrows\(,,,True,True
+queryAccessorSetAfterElementRemoval,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    addEdge(N1, N2, E12);
+    Set<Integer> n1AdjacentNodes = network.adjacentNodes(N1);
+    Set<Integer> n2AdjacentNodes = network.adjacentNodes(N2);
+    Set<Integer> n1Predecessors = network.predecessors(N1);
+    Set<Integer> n2Predecessors = network.predecessors(N2);
+    Set<Integer> n1Successors = network.successors(N1);
+    Set<Integer> n2Successors = network.successors(N2);
+    Set<String> n1IncidentEdges = network.incidentEdges(N1);
+    Set<String> n2IncidentEdges = network.incidentEdges(N2);
+    Set<String> n1InEdges = network.inEdges(N1);
+    Set<String> n2InEdges = network.inEdges(N2);
+    Set<String> n1OutEdges = network.outEdges(N1);
+    Set<String> n2OutEdges = network.outEdges(N2);
+    Set<String> e12AdjacentEdges = network.adjacentEdges(E12);
+    Set<String> n12EdgesConnecting = network.edgesConnecting(N1, N2);
+    assertThat(networkAsMutableNetwork.removeNode(N1)).isTrue();
+
+    // The choice of the size() method to call here is arbitrary.  We assume that if any of the Set
+    // methods executes the validation check, they all will, and thus we only need to test one of
+    // them to ensure that the validation check happens and has the expected behavior.
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1AdjacentNodes::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1Predecessors::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1Successors::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1IncidentEdges::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1InEdges::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1OutEdges::size));
+    assertEdgeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, e12AdjacentEdges::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n12EdgesConnecting::size));
+
+    assertThat(n2AdjacentNodes).isEmpty();
+    assertThat(n2Predecessors).isEmpty();
+    assertThat(n2Successors).isEmpty();
+    assertThat(n2IncidentEdges).isEmpty();
+    assertThat(n2InEdges).isEmpty();
+    assertThat(n2OutEdges).isEmpty();",assertThat\(; assertThrows\(,,,True,True
+removeEdge_existingEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    addEdge(N1, N2, E12);
+    assertThat(networkAsMutableNetwork.removeEdge(E12)).isTrue();
+    assertThat(networkAsMutableNetwork.removeEdge(E12)).isFalse();
+    assertThat(networkAsMutableNetwork.edges()).doesNotContain(E12);
+    assertThat(networkAsMutableNetwork.edgesConnecting(N1, N2)).isEmpty();",assertThat\(,,,True,True
+removeEdge_parallelSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsParallelEdges()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    addEdge(N1, N1, E11);
+    addEdge(N1, N1, E11_A);
+    addEdge(N1, N2, E12);
+    assertThat(networkAsMutableNetwork.removeEdge(E11_A)).isTrue();
+    assertThat(network.edgesConnecting(N1, N1)).containsExactly(E11);
+    assertThat(network.edgesConnecting(N1, N2)).containsExactly(E12);
+    assertThat(networkAsMutableNetwork.removeEdge(E11)).isTrue();
+    assertThat(network.edgesConnecting(N1, N1)).isEmpty();
+    assertThat(network.edgesConnecting(N1, N2)).containsExactly(E12);",assertThat\(,,,True,True
+transpose_directedNetwork,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,string,isEmpty,"MutableNetwork<Integer, String> directedGraph =
+        NetworkBuilder.directed().allowsParallelEdges(true).allowsSelfLoops(true).build();
+    directedGraph.addEdge(N1, N3, E13);
+    directedGraph.addEdge(N3, N1, E31);
+    directedGraph.addEdge(N1, N2, E12);
+    directedGraph.addEdge(N1, N2, E12_A);
+    directedGraph.addEdge(N1, N1, E11);
+    directedGraph.addEdge(N3, N4, E34);
+
+    MutableNetwork<Integer, String> expectedTranspose =
+        NetworkBuilder.directed().allowsParallelEdges(true).allowsSelfLoops(true).build();
+    expectedTranspose.addEdge(N3, N1, E13);
+    expectedTranspose.addEdge(N1, N3, E31);
+    expectedTranspose.addEdge(N2, N1, E12);
+    expectedTranspose.addEdge(N2, N1, E12_A);
+    expectedTranspose.addEdge(N1, N1, E11);
+    expectedTranspose.addEdge(N4, N3, E34);
+
+    Network<Integer, String> transpose = transpose(directedGraph);
+    assertThat(transpose).isEqualTo(expectedTranspose);
+    assertThat(transpose(transpose)).isSameInstanceAs(directedGraph);
+    AbstractNetworkTest.validateNetwork(transpose);
+
+    assertThat(transpose.edgesConnecting(N1, N2)).isEmpty();
+    assertThat(transpose.edgeConnecting(N1, N2)).isEmpty();
+    assertThat(transpose.edgeConnectingOrNull(N1, N2)).isNull();
+
+    for (Integer node : directedGraph.nodes()) {
+      assertThat(directedGraph.inDegree(node)).isSameInstanceAs(transpose.outDegree(node));
+      assertThat(directedGraph.outDegree(node)).isSameInstanceAs(transpose.inDegree(node));",assertThat\(,,,True,True
+createDirected_multigraph,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,string,isEmpty,"MutableNetwork<Integer, String> directedMultigraph =
+        NetworkBuilder.directed().allowsParallelEdges(true).build();
+    assertThat(directedMultigraph.addEdge(N1, N2, E12)).isTrue();
+    assertThat(directedMultigraph.addEdge(N1, N2, E12_A)).isTrue();
+    assertThat(directedMultigraph.edgesConnecting(N1, N2)).isEqualTo(ImmutableSet.of(E12, E12_A));
+    assertThat(directedMultigraph.edgesConnecting(N2, N1)).isEmpty();",assertThat\(,,,True,True
+createDirected_expectedNodeCount,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,string,isEmpty,"MutableNetwork<Integer, String> directedGraph =
+        NetworkBuilder.directed().expectedNodeCount(NODE_COUNT).build();
+    assertThat(directedGraph.addEdge(N1, N2, E12)).isTrue();
+    assertThat(directedGraph.edgesConnecting(N1, N2)).isEqualTo(ImmutableSet.of(E12));
+    assertThat(directedGraph.edgesConnecting(N2, N1)).isEmpty();",assertThat\(,,,True,True
+createDirected_expectedEdgeCount,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,string,isEmpty,"MutableNetwork<Integer, String> directedGraph =
+        NetworkBuilder.directed().expectedEdgeCount(EDGE_COUNT).build();
+    assertThat(directedGraph.addEdge(N1, N2, E12)).isTrue();
+    assertThat(directedGraph.edgesConnecting(N1, N2)).isEqualTo(ImmutableSet.of(E12));
+    assertThat(directedGraph.edgesConnecting(N2, N1)).isEmpty();",assertThat\(,,,True,True
+transpose_directedNetwork,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,string,isEmpty,"MutableNetwork<Integer, String> directedGraph =
+        NetworkBuilder.directed().allowsParallelEdges(true).allowsSelfLoops(true).build();
+    directedGraph.addEdge(N1, N3, E13);
+    directedGraph.addEdge(N3, N1, E31);
+    directedGraph.addEdge(N1, N2, E12);
+    directedGraph.addEdge(N1, N2, E12_A);
+    directedGraph.addEdge(N1, N1, E11);
+    directedGraph.addEdge(N3, N4, E34);
+
+    MutableNetwork<Integer, String> expectedTranspose =
+        NetworkBuilder.directed().allowsParallelEdges(true).allowsSelfLoops(true).build();
+    expectedTranspose.addEdge(N3, N1, E13);
+    expectedTranspose.addEdge(N1, N3, E31);
+    expectedTranspose.addEdge(N2, N1, E12);
+    expectedTranspose.addEdge(N2, N1, E12_A);
+    expectedTranspose.addEdge(N1, N1, E11);
+    expectedTranspose.addEdge(N4, N3, E34);
+
+    Network<Integer, String> transpose = transpose(directedGraph);
+    assertThat(transpose).isEqualTo(expectedTranspose);
+    assertThat(transpose(transpose)).isSameInstanceAs(directedGraph);
+    AbstractNetworkTest.validateNetwork(transpose);
+
+    assertThat(transpose.edgesConnecting(N1, N2)).isEmpty();
+    assertThat(transpose.edgeConnecting(N1, N2)).isEmpty();
+    assertThat(transpose.edgeConnectingOrNull(N1, N2)).isNull();
+
+    for (Integer node : directedGraph.nodes()) {
+      assertThat(directedGraph.inDegree(node)).isSameInstanceAs(transpose.outDegree(node));
+      assertThat(directedGraph.outDegree(node)).isSameInstanceAs(transpose.inDegree(node));",assertThat\(,,,True,True
+createDirected_multigraph,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,string,isEmpty,"MutableNetwork<Integer, String> directedMultigraph =
+        NetworkBuilder.directed().allowsParallelEdges(true).build();
+    assertThat(directedMultigraph.addEdge(N1, N2, E12)).isTrue();
+    assertThat(directedMultigraph.addEdge(N1, N2, E12_A)).isTrue();
+    assertThat(directedMultigraph.edgesConnecting(N1, N2)).isEqualTo(ImmutableSet.of(E12, E12_A));
+    assertThat(directedMultigraph.edgesConnecting(N2, N1)).isEmpty();",assertThat\(,,,True,True
+createDirected_expectedNodeCount,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,string,isEmpty,"MutableNetwork<Integer, String> directedGraph =
+        NetworkBuilder.directed().expectedNodeCount(NODE_COUNT).build();
+    assertThat(directedGraph.addEdge(N1, N2, E12)).isTrue();
+    assertThat(directedGraph.edgesConnecting(N1, N2)).isEqualTo(ImmutableSet.of(E12));
+    assertThat(directedGraph.edgesConnecting(N2, N1)).isEmpty();",assertThat\(,,,True,True
+createDirected_expectedEdgeCount,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,string,isEmpty,"MutableNetwork<Integer, String> directedGraph =
+        NetworkBuilder.directed().expectedEdgeCount(EDGE_COUNT).build();
+    assertThat(directedGraph.addEdge(N1, N2, E12)).isTrue();
+    assertThat(directedGraph.edgesConnecting(N1, N2)).isEqualTo(ImmutableSet.of(E12));
+    assertThat(directedGraph.edgesConnecting(N2, N1)).isEmpty();",assertThat\(,,,True,True
+predecessors_oneEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedGraphTest.java,string,isEmpty,"putEdge(N1, N2);
+    assertThat(graph.predecessors(N2)).containsExactly(N1);
+    // Edge direction handled correctly
+    assertThat(graph.predecessors(N1)).isEmpty();",assertThat\(,,,True,True
+successors_oneEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedGraphTest.java,string,isEmpty,"putEdge(N1, N2);
+    assertThat(graph.successors(N1)).containsExactly(N2);
+    // Edge direction handled correctly
+    assertThat(graph.successors(N2)).isEmpty();",assertThat\(,,,True,True
+putEdge_nodesNotInGraph,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    graphAsMutableGraph.addNode(N1);
+    assertThat(graphAsMutableGraph.putEdge(N1, N5)).isTrue();
+    assertThat(graphAsMutableGraph.putEdge(N4, N1)).isTrue();
+    assertThat(graphAsMutableGraph.putEdge(N2, N3)).isTrue();
+    assertThat(graph.nodes()).containsExactly(N1, N5, N4, N2, N3).inOrder();
+    assertThat(graph.successors(N1)).containsExactly(N5);
+    assertThat(graph.successors(N2)).containsExactly(N3);
+    assertThat(graph.successors(N3)).isEmpty();
+    assertThat(graph.successors(N4)).containsExactly(N1);
+    assertThat(graph.successors(N5)).isEmpty();",assertThat\(,,,True,True
+removeEdge_antiparallelEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    putEdge(N1, N2);
+    putEdge(N2, N1);
+
+    assertThat(graphAsMutableGraph.removeEdge(N1, N2)).isTrue();
+    assertThat(graph.successors(N1)).isEmpty();
+    assertThat(graph.predecessors(N1)).containsExactly(N2);
+    assertThat(graph.edges()).hasSize(1);
+
+    assertThat(graphAsMutableGraph.removeEdge(N2, N1)).isTrue();
+    assertThat(graph.successors(N1)).isEmpty();
+    assertThat(graph.predecessors(N1)).isEmpty();
+    assertThat(graph.edges()).isEmpty();",assertThat\(,,1,True,True
+removeNode_existingNodeWithSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(graph.allowsSelfLoops()).isTrue();
+
+    addNode(N1);
+    putEdge(N1, N1);
+    assertThat(graphAsMutableGraph.removeNode(N1)).isTrue();
+    assertThat(graph.nodes()).isEmpty();",assertThat\(,,,True,True
+removeEdge_existingSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(graph.allowsSelfLoops()).isTrue();
+
+    putEdge(N1, N1);
+    assertThat(graphAsMutableGraph.removeEdge(N1, N1)).isTrue();
+    assertThat(graph.nodes()).containsExactly(N1);
+    assertThat(graph.successors(N1)).isEmpty();",assertThat\(,,,True,True
+predecessors_oneEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedGraphTest.java,string,isEmpty,"putEdge(N1, N2);
+    assertThat(graph.predecessors(N2)).containsExactly(N1);
+    // Edge direction handled correctly
+    assertThat(graph.predecessors(N1)).isEmpty();",assertThat\(,,,True,True
+successors_oneEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedGraphTest.java,string,isEmpty,"putEdge(N1, N2);
+    assertThat(graph.successors(N1)).containsExactly(N2);
+    // Edge direction handled correctly
+    assertThat(graph.successors(N2)).isEmpty();",assertThat\(,,,True,True
+putEdge_nodesNotInGraph,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    graphAsMutableGraph.addNode(N1);
+    assertThat(graphAsMutableGraph.putEdge(N1, N5)).isTrue();
+    assertThat(graphAsMutableGraph.putEdge(N4, N1)).isTrue();
+    assertThat(graphAsMutableGraph.putEdge(N2, N3)).isTrue();
+    assertThat(graph.nodes()).containsExactly(N1, N5, N4, N2, N3).inOrder();
+    assertThat(graph.successors(N1)).containsExactly(N5);
+    assertThat(graph.successors(N2)).containsExactly(N3);
+    assertThat(graph.successors(N3)).isEmpty();
+    assertThat(graph.successors(N4)).containsExactly(N1);
+    assertThat(graph.successors(N5)).isEmpty();",assertThat\(,,,True,True
+removeEdge_antiparallelEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    putEdge(N1, N2);
+    putEdge(N2, N1);
+
+    assertThat(graphAsMutableGraph.removeEdge(N1, N2)).isTrue();
+    assertThat(graph.successors(N1)).isEmpty();
+    assertThat(graph.predecessors(N1)).containsExactly(N2);
+    assertThat(graph.edges()).hasSize(1);
+
+    assertThat(graphAsMutableGraph.removeEdge(N2, N1)).isTrue();
+    assertThat(graph.successors(N1)).isEmpty();
+    assertThat(graph.predecessors(N1)).isEmpty();
+    assertThat(graph.edges()).isEmpty();",assertThat\(,,1,True,True
+removeNode_existingNodeWithSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(graph.allowsSelfLoops()).isTrue();
+
+    addNode(N1);
+    putEdge(N1, N1);
+    assertThat(graphAsMutableGraph.removeNode(N1)).isTrue();
+    assertThat(graph.nodes()).isEmpty();",assertThat\(,,,True,True
+removeEdge_existingSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(graph.allowsSelfLoops()).isTrue();
+
+    putEdge(N1, N1);
+    assertThat(graphAsMutableGraph.removeEdge(N1, N1)).isTrue();
+    assertThat(graph.nodes()).containsExactly(N1);
+    assertThat(graph.successors(N1)).isEmpty();",assertThat\(,,,True,True
+removeNode_existingNodeWithSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    addNode(N1);
+    addEdge(N1, N1, E11);
+    assertThat(networkAsMutableNetwork.removeNode(N1)).isTrue();
+    assertThat(network.nodes()).isEmpty();
+    assertThat(network.edges()).doesNotContain(E11);",assertThat\(,,,True,True
+removeEdge_existingSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    addEdge(N1, N1, E11);
+    assertThat(networkAsMutableNetwork.removeEdge(E11)).isTrue();
+    assertThat(network.edges()).doesNotContain(E11);
+    assertThat(network.edgesConnecting(N1, N1)).isEmpty();",assertThat\(,,,True,True
+removeNode_existingNodeWithSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    addNode(N1);
+    addEdge(N1, N1, E11);
+    assertThat(networkAsMutableNetwork.removeNode(N1)).isTrue();
+    assertThat(network.nodes()).isEmpty();
+    assertThat(network.edges()).doesNotContain(E11);",assertThat\(,,,True,True
+removeEdge_existingSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    addEdge(N1, N1, E11);
+    assertThat(networkAsMutableNetwork.removeEdge(E11)).isTrue();
+    assertThat(network.edges()).doesNotContain(E11);
+    assertThat(network.edgesConnecting(N1, N1)).isEmpty();",assertThat\(,,,True,True
+edgesConnecting_directed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ImmutableNetworkTest.java,string,isEmpty,"MutableNetwork<String, String> mutableNetwork =
+        NetworkBuilder.directed().allowsSelfLoops(true).build();
+    mutableNetwork.addEdge(""A"", ""A"", ""AA"");
+    mutableNetwork.addEdge(""A"", ""B"", ""AB"");
+    Network<String, String> network = ImmutableNetwork.copyOf(mutableNetwork);
+
+    assertThat(network.edgesConnecting(""A"", ""A"")).containsExactly(""AA"");
+    assertThat(network.edgesConnecting(""A"", ""B"")).containsExactly(""AB"");
+    assertThat(network.edgesConnecting(""B"", ""A"")).isEmpty();",assertThat\(,A; A; AA; A; B; AB; A; A; AA; A; B; AB; B; A,,True,True
+immutableNetworkBuilder_addNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ImmutableNetworkTest.java,string,isEmpty,"ImmutableNetwork<String, Integer> network =
+        NetworkBuilder.directed().<String, Integer>immutable().addNode(""A"").build();
+
+    assertThat(network.nodes()).containsExactly(""A"");
+    assertThat(network.edges()).isEmpty();",assertThat\(,A; A,,True,True
+edgesConnecting_directed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ImmutableNetworkTest.java,string,isEmpty,"MutableNetwork<String, String> mutableNetwork =
+        NetworkBuilder.directed().allowsSelfLoops(true).build();
+    mutableNetwork.addEdge(""A"", ""A"", ""AA"");
+    mutableNetwork.addEdge(""A"", ""B"", ""AB"");
+    Network<String, String> network = ImmutableNetwork.copyOf(mutableNetwork);
+
+    assertThat(network.edgesConnecting(""A"", ""A"")).containsExactly(""AA"");
+    assertThat(network.edgesConnecting(""A"", ""B"")).containsExactly(""AB"");
+    assertThat(network.edgesConnecting(""B"", ""A"")).isEmpty();",assertThat\(,A; A; AA; A; B; AB; A; A; AA; A; B; AB; B; A,,True,True
+immutableNetworkBuilder_addNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ImmutableNetworkTest.java,string,isEmpty,"ImmutableNetwork<String, Integer> network =
+        NetworkBuilder.directed().<String, Integer>immutable().addNode(""A"").build();
+
+    assertThat(network.nodes()).containsExactly(""A"");
+    assertThat(network.edges()).isEmpty();",assertThat\(,A; A,,True,True
+edgesConnecting_oneEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,isEmpty,"addEdge(N1, N2, E12);
+    assertThat(network.edgesConnecting(N1, N2)).containsExactly(E12);
+    // Passed nodes should be in the correct edge direction, first is the
+    // source node and the second is the target node
+    assertThat(network.edgesConnecting(N2, N1)).isEmpty();",assertThat\(,,,True,True
+inEdges_oneEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,isEmpty,"addEdge(N1, N2, E12);
+    assertThat(network.inEdges(N2)).containsExactly(E12);
+    // Edge direction handled correctly
+    assertThat(network.inEdges(N1)).isEmpty();",assertThat\(,,,True,True
+outEdges_oneEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,isEmpty,"addEdge(N1, N2, E12);
+    assertThat(network.outEdges(N1)).containsExactly(E12);
+    // Edge direction handled correctly
+    assertThat(network.outEdges(N2)).isEmpty();",assertThat\(,,,True,True
+predecessors_oneEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,isEmpty,"addEdge(N1, N2, E12);
+    assertThat(network.predecessors(N2)).containsExactly(N1);
+    // Edge direction handled correctly
+    assertThat(network.predecessors(N1)).isEmpty();",assertThat\(,,,True,True
+successors_oneEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,isEmpty,"addEdge(N1, N2, E12);
+    assertThat(network.successors(N1)).containsExactly(N2);
+    // Edge direction handled correctly
+    assertThat(network.successors(N2)).isEmpty();",assertThat\(,,,True,True
+addEdge_nodesNotInGraph,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    networkAsMutableNetwork.addNode(N1);
+    assertThat(networkAsMutableNetwork.addEdge(N1, N5, E15)).isTrue();
+    assertThat(networkAsMutableNetwork.addEdge(N4, N1, E41)).isTrue();
+    assertThat(networkAsMutableNetwork.addEdge(N2, N3, E23)).isTrue();
+    assertThat(network.nodes()).containsExactly(N1, N5, N4, N2, N3);
+    assertThat(network.edges()).containsExactly(E15, E41, E23);
+    assertThat(network.edgesConnecting(N1, N5)).containsExactly(E15);
+    assertThat(network.edgesConnecting(N4, N1)).containsExactly(E41);
+    assertThat(network.edgesConnecting(N2, N3)).containsExactly(E23);
+    // Direction of the added edge is correctly handled
+    assertThat(network.edgesConnecting(N3, N2)).isEmpty();",assertThat\(,,,True,True
+removeNode_existingNodeWithSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    addNode(N1);
+    addEdge(N1, N1, E11);
+    assertThat(networkAsMutableNetwork.removeNode(N1)).isTrue();
+    assertThat(network.nodes()).isEmpty();
+    assertThat(network.edges()).doesNotContain(E11);",assertThat\(,,,True,True
+removeEdge_existingSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    addEdge(N1, N1, E11);
+    assertThat(networkAsMutableNetwork.removeEdge(E11)).isTrue();
+    assertThat(network.edges()).doesNotContain(E11);
+    assertThat(network.edgesConnecting(N1, N1)).isEmpty();",assertThat\(,,,True,True
+edgesConnecting_oneEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,isEmpty,"addEdge(N1, N2, E12);
+    assertThat(network.edgesConnecting(N1, N2)).containsExactly(E12);
+    // Passed nodes should be in the correct edge direction, first is the
+    // source node and the second is the target node
+    assertThat(network.edgesConnecting(N2, N1)).isEmpty();",assertThat\(,,,True,True
+inEdges_oneEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,isEmpty,"addEdge(N1, N2, E12);
+    assertThat(network.inEdges(N2)).containsExactly(E12);
+    // Edge direction handled correctly
+    assertThat(network.inEdges(N1)).isEmpty();",assertThat\(,,,True,True
+outEdges_oneEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,isEmpty,"addEdge(N1, N2, E12);
+    assertThat(network.outEdges(N1)).containsExactly(E12);
+    // Edge direction handled correctly
+    assertThat(network.outEdges(N2)).isEmpty();",assertThat\(,,,True,True
+predecessors_oneEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,isEmpty,"addEdge(N1, N2, E12);
+    assertThat(network.predecessors(N2)).containsExactly(N1);
+    // Edge direction handled correctly
+    assertThat(network.predecessors(N1)).isEmpty();",assertThat\(,,,True,True
+successors_oneEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,isEmpty,"addEdge(N1, N2, E12);
+    assertThat(network.successors(N1)).containsExactly(N2);
+    // Edge direction handled correctly
+    assertThat(network.successors(N2)).isEmpty();",assertThat\(,,,True,True
+addEdge_nodesNotInGraph,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    networkAsMutableNetwork.addNode(N1);
+    assertThat(networkAsMutableNetwork.addEdge(N1, N5, E15)).isTrue();
+    assertThat(networkAsMutableNetwork.addEdge(N4, N1, E41)).isTrue();
+    assertThat(networkAsMutableNetwork.addEdge(N2, N3, E23)).isTrue();
+    assertThat(network.nodes()).containsExactly(N1, N5, N4, N2, N3);
+    assertThat(network.edges()).containsExactly(E15, E41, E23);
+    assertThat(network.edgesConnecting(N1, N5)).containsExactly(E15);
+    assertThat(network.edgesConnecting(N4, N1)).containsExactly(E41);
+    assertThat(network.edgesConnecting(N2, N3)).containsExactly(E23);
+    // Direction of the added edge is correctly handled
+    assertThat(network.edgesConnecting(N3, N2)).isEmpty();",assertThat\(,,,True,True
+removeNode_existingNodeWithSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    addNode(N1);
+    addEdge(N1, N1, E11);
+    assertThat(networkAsMutableNetwork.removeNode(N1)).isTrue();
+    assertThat(network.nodes()).isEmpty();
+    assertThat(network.edges()).doesNotContain(E11);",assertThat\(,,,True,True
+removeEdge_existingSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractStandardDirectedNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    addEdge(N1, N1, E11);
+    assertThat(networkAsMutableNetwork.removeEdge(E11)).isTrue();
+    assertThat(network.edges()).doesNotContain(E11);
+    assertThat(network.edgesConnecting(N1, N1)).isEmpty();",assertThat\(,,,True,True
+immutableGraphBuilder_addNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\StandardImmutableGraphAdditionalTest.java,string,isEmpty,"ImmutableGraph<String> graph = GraphBuilder.directed().<String>immutable().addNode(""A"").build();
+
+    assertThat(graph.nodes()).containsExactly(""A"");
+    assertThat(graph.edges()).isEmpty();",assertThat\(,A; A,,True,True
+immutableGraphBuilder_addNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\StandardImmutableGraphAdditionalTest.java,string,isEmpty,"ImmutableGraph<String> graph = GraphBuilder.directed().<String>immutable().addNode(""A"").build();
+
+    assertThat(graph.nodes()).containsExactly(""A"");
+    assertThat(graph.edges()).isEmpty();",assertThat\(,A; A,,True,True
+removeEdge_antiparallelEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    putEdge(N1, N2);
+    putEdge(N2, N1); // no-op
+
+    assertThat(graphAsMutableGraph.removeEdge(N1, N2)).isTrue();
+    assertThat(graph.adjacentNodes(N1)).isEmpty();
+    assertThat(graph.edges()).isEmpty();
+    assertThat(graphAsMutableGraph.removeEdge(N2, N1)).isFalse();",assertThat\(,,,True,True
+removeNode_existingNodeWithSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(graph.allowsSelfLoops()).isTrue();
+
+    addNode(N1);
+    putEdge(N1, N1);
+    assertThat(graphAsMutableGraph.removeNode(N1)).isTrue();
+    assertThat(graph.nodes()).isEmpty();",assertThat\(,,,True,True
+removeEdge_existingSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(graph.allowsSelfLoops()).isTrue();
+
+    putEdge(N1, N1);
+    assertThat(graphAsMutableGraph.removeEdge(N1, N1)).isTrue();
+    assertThat(graph.nodes()).containsExactly(N1);
+    assertThat(graph.adjacentNodes(N1)).isEmpty();",assertThat\(,,,True,True
+removeEdge_antiparallelEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    putEdge(N1, N2);
+    putEdge(N2, N1); // no-op
+
+    assertThat(graphAsMutableGraph.removeEdge(N1, N2)).isTrue();
+    assertThat(graph.adjacentNodes(N1)).isEmpty();
+    assertThat(graph.edges()).isEmpty();
+    assertThat(graphAsMutableGraph.removeEdge(N2, N1)).isFalse();",assertThat\(,,,True,True
+removeNode_existingNodeWithSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(graph.allowsSelfLoops()).isTrue();
+
+    addNode(N1);
+    putEdge(N1, N1);
+    assertThat(graphAsMutableGraph.removeNode(N1)).isTrue();
+    assertThat(graph.nodes()).isEmpty();",assertThat\(,,,True,True
+removeEdge_existingSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractStandardUndirectedGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(graph.allowsSelfLoops()).isTrue();
+
+    putEdge(N1, N1);
+    assertThat(graphAsMutableGraph.removeEdge(N1, N1)).isTrue();
+    assertThat(graph.nodes()).containsExactly(N1);
+    assertThat(graph.adjacentNodes(N1)).isEmpty();",assertThat\(,,,True,True
+nodes_noNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,isEmpty,assertThat(graph.nodes()).isEmpty();,assertThat\(,,,True,True
+adjacentNodes_noAdjacentNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,isEmpty,"addNode(N1);
+    assertThat(graph.adjacentNodes(N1)).isEmpty();",assertThat\(,,,True,True
+predecessors_noPredecessors,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,isEmpty,"addNode(N1);
+    assertThat(graph.predecessors(N1)).isEmpty();",assertThat\(,,,True,True
+successors_noSuccessors,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,isEmpty,"addNode(N1);
+    assertThat(graph.successors(N1)).isEmpty();",assertThat\(,,,True,True
+incidentEdges_noIncidentEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,isEmpty,"addNode(N1);
+    assertThat(graph.incidentEdges(N1)).isEmpty();",assertThat\(,,,True,True
+removeNode_existingNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    putEdge(N1, N2);
+    putEdge(N4, N1);
+    assertThat(graphAsMutableGraph.removeNode(N1)).isTrue();
+    assertThat(graphAsMutableGraph.removeNode(N1)).isFalse();
+    assertThat(graph.nodes()).containsExactly(N2, N4);
+
+    assertThat(graph.adjacentNodes(N2)).isEmpty();
+    assertThat(graph.predecessors(N2)).isEmpty();
+    assertThat(graph.successors(N2)).isEmpty();
+    assertThat(graph.incidentEdges(N2)).isEmpty();
+    assertThat(graph.adjacentNodes(N4)).isEmpty();
+    assertThat(graph.predecessors(N4)).isEmpty();
+    assertThat(graph.successors(N4)).isEmpty();
+    assertThat(graph.incidentEdges(N4)).isEmpty();
+
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> graph.adjacentNodes(N1)));
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> graph.predecessors(N1)));
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> graph.successors(N1)));
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> graph.incidentEdges(N1)));",assertThat\(; assertThrows\(,,,True,True
+removeNode_antiparallelEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    putEdge(N1, N2);
+    putEdge(N2, N1);
+
+    assertThat(graphAsMutableGraph.removeNode(N1)).isTrue();
+    assertThat(graph.nodes()).containsExactly(N2);
+    assertThat(graph.edges()).isEmpty();
+
+    assertThat(graphAsMutableGraph.removeNode(N2)).isTrue();
+    assertThat(graph.nodes()).isEmpty();
+    assertThat(graph.edges()).isEmpty();",assertThat\(,,,True,True
+queryAccessorSetAfterElementRemoval,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    putEdge(N1, N2);
+    putEdge(N2, N1);
+    Set<Integer> n1AdjacentNodes = graph.adjacentNodes(N1);
+    Set<Integer> n2AdjacentNodes = graph.adjacentNodes(N2);
+    Set<Integer> n1Predecessors = graph.predecessors(N1);
+    Set<Integer> n2Predecessors = graph.predecessors(N2);
+    Set<Integer> n1Successors = graph.successors(N1);
+    Set<Integer> n2Successors = graph.successors(N2);
+    Set<EndpointPair<Integer>> n1IncidentEdges = graph.incidentEdges(N1);
+    Set<EndpointPair<Integer>> n2IncidentEdges = graph.incidentEdges(N2);
+    assertThat(graphAsMutableGraph.removeNode(N1)).isTrue();
+
+    // The choice of the size() method to call here is arbitrary.  We assume that if any of the Set
+    // methods executes the validation check, they all will, and thus we only need to test one of
+    // them to ensure that the validation check happens and has the expected behavior.
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1AdjacentNodes::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1Predecessors::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1Successors::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1IncidentEdges::size));
+
+    assertThat(n2AdjacentNodes).isEmpty();
+    assertThat(n2Predecessors).isEmpty();
+    assertThat(n2Successors).isEmpty();
+    assertThat(n2IncidentEdges).isEmpty();",assertThat\(; assertThrows\(,,,True,True
+removeEdge_existingEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    putEdge(N1, N2);
+    assertThat(graph.successors(N1)).containsExactly(N2);
+    assertThat(graph.predecessors(N2)).containsExactly(N1);
+    assertThat(graphAsMutableGraph.removeEdge(N1, N2)).isTrue();
+    assertThat(graphAsMutableGraph.removeEdge(N1, N2)).isFalse();
+    assertThat(graph.successors(N1)).isEmpty();
+    assertThat(graph.predecessors(N2)).isEmpty();",assertThat\(,,,True,True
+nodes_noNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,isEmpty,assertThat(graph.nodes()).isEmpty();,assertThat\(,,,True,True
+adjacentNodes_noAdjacentNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,isEmpty,"addNode(N1);
+    assertThat(graph.adjacentNodes(N1)).isEmpty();",assertThat\(,,,True,True
+predecessors_noPredecessors,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,isEmpty,"addNode(N1);
+    assertThat(graph.predecessors(N1)).isEmpty();",assertThat\(,,,True,True
+successors_noSuccessors,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,isEmpty,"addNode(N1);
+    assertThat(graph.successors(N1)).isEmpty();",assertThat\(,,,True,True
+incidentEdges_noIncidentEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,isEmpty,"addNode(N1);
+    assertThat(graph.incidentEdges(N1)).isEmpty();",assertThat\(,,,True,True
+removeNode_existingNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    putEdge(N1, N2);
+    putEdge(N4, N1);
+    assertThat(graphAsMutableGraph.removeNode(N1)).isTrue();
+    assertThat(graphAsMutableGraph.removeNode(N1)).isFalse();
+    assertThat(graph.nodes()).containsExactly(N2, N4);
+
+    assertThat(graph.adjacentNodes(N2)).isEmpty();
+    assertThat(graph.predecessors(N2)).isEmpty();
+    assertThat(graph.successors(N2)).isEmpty();
+    assertThat(graph.incidentEdges(N2)).isEmpty();
+    assertThat(graph.adjacentNodes(N4)).isEmpty();
+    assertThat(graph.predecessors(N4)).isEmpty();
+    assertThat(graph.successors(N4)).isEmpty();
+    assertThat(graph.incidentEdges(N4)).isEmpty();
+
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> graph.adjacentNodes(N1)));
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> graph.predecessors(N1)));
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> graph.successors(N1)));
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> graph.incidentEdges(N1)));",assertThat\(; assertThrows\(,,,True,True
+removeNode_antiparallelEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    putEdge(N1, N2);
+    putEdge(N2, N1);
+
+    assertThat(graphAsMutableGraph.removeNode(N1)).isTrue();
+    assertThat(graph.nodes()).containsExactly(N2);
+    assertThat(graph.edges()).isEmpty();
+
+    assertThat(graphAsMutableGraph.removeNode(N2)).isTrue();
+    assertThat(graph.nodes()).isEmpty();
+    assertThat(graph.edges()).isEmpty();",assertThat\(,,,True,True
+queryAccessorSetAfterElementRemoval,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    putEdge(N1, N2);
+    putEdge(N2, N1);
+    Set<Integer> n1AdjacentNodes = graph.adjacentNodes(N1);
+    Set<Integer> n2AdjacentNodes = graph.adjacentNodes(N2);
+    Set<Integer> n1Predecessors = graph.predecessors(N1);
+    Set<Integer> n2Predecessors = graph.predecessors(N2);
+    Set<Integer> n1Successors = graph.successors(N1);
+    Set<Integer> n2Successors = graph.successors(N2);
+    Set<EndpointPair<Integer>> n1IncidentEdges = graph.incidentEdges(N1);
+    Set<EndpointPair<Integer>> n2IncidentEdges = graph.incidentEdges(N2);
+    assertThat(graphAsMutableGraph.removeNode(N1)).isTrue();
+
+    // The choice of the size() method to call here is arbitrary.  We assume that if any of the Set
+    // methods executes the validation check, they all will, and thus we only need to test one of
+    // them to ensure that the validation check happens and has the expected behavior.
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1AdjacentNodes::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1Predecessors::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1Successors::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1IncidentEdges::size));
+
+    assertThat(n2AdjacentNodes).isEmpty();
+    assertThat(n2Predecessors).isEmpty();
+    assertThat(n2Successors).isEmpty();
+    assertThat(n2IncidentEdges).isEmpty();",assertThat\(; assertThrows\(,,,True,True
+removeEdge_existingEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\AbstractGraphTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    putEdge(N1, N2);
+    assertThat(graph.successors(N1)).containsExactly(N2);
+    assertThat(graph.predecessors(N2)).containsExactly(N1);
+    assertThat(graphAsMutableGraph.removeEdge(N1, N2)).isTrue();
+    assertThat(graphAsMutableGraph.removeEdge(N1, N2)).isFalse();
+    assertThat(graph.successors(N1)).isEmpty();
+    assertThat(graph.predecessors(N2)).isEmpty();",assertThat\(,,,True,True
+edgesConnecting_disconnectedNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\DefaultNetworkImplementationsTest.java,string,isEmpty,"network.addNode(N1);
+    network.addNode(N2);
+    assertThat(networkForTest.edgesConnecting(N1, N2)).isEmpty();",assertThat\(,,,True,True
+edgesConnecting_oneEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\DefaultNetworkImplementationsTest.java,string,isEmpty,"network.addEdge(N1, N2, E12);
+    assertThat(networkForTest.edgesConnecting(N1, N2)).containsExactly(E12);
+    if (edgeType == EdgeType.DIRECTED) {
+      assertThat(networkForTest.edgesConnecting(N2, N1)).isEmpty();",assertThat\(,,,True,True
+edgesConnecting_disconnectedNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\DefaultNetworkImplementationsTest.java,string,isEmpty,"network.addNode(N1);
+    network.addNode(N2);
+    assertThat(networkForTest.edgesConnecting(N1, N2)).isEmpty();",assertThat\(,,,True,True
+edgesConnecting_oneEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\DefaultNetworkImplementationsTest.java,string,isEmpty,"network.addEdge(N1, N2, E12);
+    assertThat(networkForTest.edgesConnecting(N1, N2)).containsExactly(E12);
+    if (edgeType == EdgeType.DIRECTED) {
+      assertThat(networkForTest.edgesConnecting(N2, N1)).isEmpty();",assertThat\(,,,True,True
+nodes_noNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,assertThat(network.nodes()).isEmpty();,assertThat\(,,,True,True
+edges_noEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assertThat(network.edges()).isEmpty();
+    // Network with no edges, given disconnected nodes
+    addNode(N1);
+    addNode(N2);
+    assertThat(network.edges()).isEmpty();",assertThat\(,,,True,True
+incidentEdges_isolatedNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.incidentEdges(N1)).isEmpty();",assertThat\(,,,True,True
+adjacentNodes_noAdjacentNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.adjacentNodes(N1)).isEmpty();",assertThat\(,,,True,True
+adjacentEdges_noAdjacentEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addEdge(N1, N2, E12);
+    addEdge(N3, N4, E34);
+    assertThat(network.adjacentEdges(E12)).isEmpty();",assertThat\(,,,True,True
+edgesConnecting_disconnectedNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    addNode(N2);
+    assertThat(network.edgesConnecting(N1, N2)).isEmpty();",assertThat\(,,,True,True
+edgesConnecting_parallelEdges_directed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(network.allowsParallelEdges()).isTrue();
+    assume().that(network.isDirected()).isTrue();
+
+    addEdge(N1, N2, E12);
+    addEdge(N1, N2, E12_A);
+
+    assertThat(network.edgesConnecting(N1, N2)).containsExactly(E12, E12_A);
+    // Passed nodes should be in the correct edge direction, first is the
+    // source node and the second is the target node
+    assertThat(network.edgesConnecting(N2, N1)).isEmpty();",assertThat\(,,,True,True
+inEdges_noInEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.inEdges(N1)).isEmpty();",assertThat\(,,,True,True
+outEdges_noOutEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.outEdges(N1)).isEmpty();",assertThat\(,,,True,True
+predecessors_noPredecessors,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.predecessors(N1)).isEmpty();",assertThat\(,,,True,True
+successors_noSuccessors,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.successors(N1)).isEmpty();",assertThat\(,,,True,True
+removeNode_existingNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    addEdge(N1, N2, E12);
+    addEdge(N4, N1, E41);
+    assertThat(networkAsMutableNetwork.removeNode(N1)).isTrue();
+    assertThat(networkAsMutableNetwork.removeNode(N1)).isFalse();
+    assertThat(networkAsMutableNetwork.nodes()).containsExactly(N2, N4);
+    assertThat(networkAsMutableNetwork.edges()).doesNotContain(E12);
+    assertThat(networkAsMutableNetwork.edges()).doesNotContain(E41);
+
+    assertThat(network.adjacentNodes(N2)).isEmpty();
+    assertThat(network.predecessors(N2)).isEmpty();
+    assertThat(network.successors(N2)).isEmpty();
+    assertThat(network.incidentEdges(N2)).isEmpty();
+    assertThat(network.inEdges(N2)).isEmpty();
+    assertThat(network.outEdges(N2)).isEmpty();
+    assertThat(network.adjacentNodes(N4)).isEmpty();
+    assertThat(network.predecessors(N4)).isEmpty();
+    assertThat(network.successors(N4)).isEmpty();
+    assertThat(network.incidentEdges(N4)).isEmpty();
+    assertThat(network.inEdges(N4)).isEmpty();
+    assertThat(network.outEdges(N4)).isEmpty();
+
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> network.adjacentNodes(N1)));
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> network.predecessors(N1)));
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> network.successors(N1)));
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> network.incidentEdges(N1)));",assertThat\(; assertThrows\(,,,True,True
+queryAccessorSetAfterElementRemoval,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    addEdge(N1, N2, E12);
+    Set<Integer> n1AdjacentNodes = network.adjacentNodes(N1);
+    Set<Integer> n2AdjacentNodes = network.adjacentNodes(N2);
+    Set<Integer> n1Predecessors = network.predecessors(N1);
+    Set<Integer> n2Predecessors = network.predecessors(N2);
+    Set<Integer> n1Successors = network.successors(N1);
+    Set<Integer> n2Successors = network.successors(N2);
+    Set<String> n1IncidentEdges = network.incidentEdges(N1);
+    Set<String> n2IncidentEdges = network.incidentEdges(N2);
+    Set<String> n1InEdges = network.inEdges(N1);
+    Set<String> n2InEdges = network.inEdges(N2);
+    Set<String> n1OutEdges = network.outEdges(N1);
+    Set<String> n2OutEdges = network.outEdges(N2);
+    Set<String> e12AdjacentEdges = network.adjacentEdges(E12);
+    Set<String> n12EdgesConnecting = network.edgesConnecting(N1, N2);
+    assertThat(networkAsMutableNetwork.removeNode(N1)).isTrue();
+
+    // The choice of the size() method to call here is arbitrary.  We assume that if any of the Set
+    // methods executes the validation check, they all will, and thus we only need to test one of
+    // them to ensure that the validation check happens and has the expected behavior.
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1AdjacentNodes::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1Predecessors::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1Successors::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1IncidentEdges::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1InEdges::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1OutEdges::size));
+    assertEdgeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, e12AdjacentEdges::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n12EdgesConnecting::size));
+
+    assertThat(n2AdjacentNodes).isEmpty();
+    assertThat(n2Predecessors).isEmpty();
+    assertThat(n2Successors).isEmpty();
+    assertThat(n2IncidentEdges).isEmpty();
+    assertThat(n2InEdges).isEmpty();
+    assertThat(n2OutEdges).isEmpty();",assertThat\(; assertThrows\(,,,True,True
+removeEdge_existingEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    addEdge(N1, N2, E12);
+    assertThat(networkAsMutableNetwork.removeEdge(E12)).isTrue();
+    assertThat(networkAsMutableNetwork.removeEdge(E12)).isFalse();
+    assertThat(networkAsMutableNetwork.edges()).doesNotContain(E12);
+    assertThat(networkAsMutableNetwork.edgesConnecting(N1, N2)).isEmpty();",assertThat\(,,,True,True
+removeEdge_parallelSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsParallelEdges()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    addEdge(N1, N1, E11);
+    addEdge(N1, N1, E11_A);
+    addEdge(N1, N2, E12);
+    assertThat(networkAsMutableNetwork.removeEdge(E11_A)).isTrue();
+    assertThat(network.edgesConnecting(N1, N1)).containsExactly(E11);
+    assertThat(network.edgesConnecting(N1, N2)).containsExactly(E12);
+    assertThat(networkAsMutableNetwork.removeEdge(E11)).isTrue();
+    assertThat(network.edgesConnecting(N1, N1)).isEmpty();
+    assertThat(network.edgesConnecting(N1, N2)).containsExactly(E12);",assertThat\(,,,True,True
+nodes_noNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,assertThat(network.nodes()).isEmpty();,assertThat\(,,,True,True
+edges_noEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assertThat(network.edges()).isEmpty();
+    // Network with no edges, given disconnected nodes
+    addNode(N1);
+    addNode(N2);
+    assertThat(network.edges()).isEmpty();",assertThat\(,,,True,True
+incidentEdges_isolatedNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.incidentEdges(N1)).isEmpty();",assertThat\(,,,True,True
+adjacentNodes_noAdjacentNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.adjacentNodes(N1)).isEmpty();",assertThat\(,,,True,True
+adjacentEdges_noAdjacentEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addEdge(N1, N2, E12);
+    addEdge(N3, N4, E34);
+    assertThat(network.adjacentEdges(E12)).isEmpty();",assertThat\(,,,True,True
+edgesConnecting_disconnectedNodes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    addNode(N2);
+    assertThat(network.edgesConnecting(N1, N2)).isEmpty();",assertThat\(,,,True,True
+edgesConnecting_parallelEdges_directed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(network.allowsParallelEdges()).isTrue();
+    assume().that(network.isDirected()).isTrue();
+
+    addEdge(N1, N2, E12);
+    addEdge(N1, N2, E12_A);
+
+    assertThat(network.edgesConnecting(N1, N2)).containsExactly(E12, E12_A);
+    // Passed nodes should be in the correct edge direction, first is the
+    // source node and the second is the target node
+    assertThat(network.edgesConnecting(N2, N1)).isEmpty();",assertThat\(,,,True,True
+inEdges_noInEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.inEdges(N1)).isEmpty();",assertThat\(,,,True,True
+outEdges_noOutEdges,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.outEdges(N1)).isEmpty();",assertThat\(,,,True,True
+predecessors_noPredecessors,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.predecessors(N1)).isEmpty();",assertThat\(,,,True,True
+successors_noSuccessors,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"addNode(N1);
+    assertThat(network.successors(N1)).isEmpty();",assertThat\(,,,True,True
+removeNode_existingNode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    addEdge(N1, N2, E12);
+    addEdge(N4, N1, E41);
+    assertThat(networkAsMutableNetwork.removeNode(N1)).isTrue();
+    assertThat(networkAsMutableNetwork.removeNode(N1)).isFalse();
+    assertThat(networkAsMutableNetwork.nodes()).containsExactly(N2, N4);
+    assertThat(networkAsMutableNetwork.edges()).doesNotContain(E12);
+    assertThat(networkAsMutableNetwork.edges()).doesNotContain(E41);
+
+    assertThat(network.adjacentNodes(N2)).isEmpty();
+    assertThat(network.predecessors(N2)).isEmpty();
+    assertThat(network.successors(N2)).isEmpty();
+    assertThat(network.incidentEdges(N2)).isEmpty();
+    assertThat(network.inEdges(N2)).isEmpty();
+    assertThat(network.outEdges(N2)).isEmpty();
+    assertThat(network.adjacentNodes(N4)).isEmpty();
+    assertThat(network.predecessors(N4)).isEmpty();
+    assertThat(network.successors(N4)).isEmpty();
+    assertThat(network.incidentEdges(N4)).isEmpty();
+    assertThat(network.inEdges(N4)).isEmpty();
+    assertThat(network.outEdges(N4)).isEmpty();
+
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> network.adjacentNodes(N1)));
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> network.predecessors(N1)));
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> network.successors(N1)));
+    assertNodeNotInGraphErrorMessage(
+        assertThrows(IllegalArgumentException.class, () -> network.incidentEdges(N1)));",assertThat\(; assertThrows\(,,,True,True
+queryAccessorSetAfterElementRemoval,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    addEdge(N1, N2, E12);
+    Set<Integer> n1AdjacentNodes = network.adjacentNodes(N1);
+    Set<Integer> n2AdjacentNodes = network.adjacentNodes(N2);
+    Set<Integer> n1Predecessors = network.predecessors(N1);
+    Set<Integer> n2Predecessors = network.predecessors(N2);
+    Set<Integer> n1Successors = network.successors(N1);
+    Set<Integer> n2Successors = network.successors(N2);
+    Set<String> n1IncidentEdges = network.incidentEdges(N1);
+    Set<String> n2IncidentEdges = network.incidentEdges(N2);
+    Set<String> n1InEdges = network.inEdges(N1);
+    Set<String> n2InEdges = network.inEdges(N2);
+    Set<String> n1OutEdges = network.outEdges(N1);
+    Set<String> n2OutEdges = network.outEdges(N2);
+    Set<String> e12AdjacentEdges = network.adjacentEdges(E12);
+    Set<String> n12EdgesConnecting = network.edgesConnecting(N1, N2);
+    assertThat(networkAsMutableNetwork.removeNode(N1)).isTrue();
+
+    // The choice of the size() method to call here is arbitrary.  We assume that if any of the Set
+    // methods executes the validation check, they all will, and thus we only need to test one of
+    // them to ensure that the validation check happens and has the expected behavior.
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1AdjacentNodes::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1Predecessors::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1Successors::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1IncidentEdges::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1InEdges::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n1OutEdges::size));
+    assertEdgeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, e12AdjacentEdges::size));
+    assertNodeRemovedFromGraphErrorMessage(
+        assertThrows(IllegalStateException.class, n12EdgesConnecting::size));
+
+    assertThat(n2AdjacentNodes).isEmpty();
+    assertThat(n2Predecessors).isEmpty();
+    assertThat(n2Successors).isEmpty();
+    assertThat(n2IncidentEdges).isEmpty();
+    assertThat(n2InEdges).isEmpty();
+    assertThat(n2OutEdges).isEmpty();",assertThat\(; assertThrows\(,,,True,True
+removeEdge_existingEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+
+    addEdge(N1, N2, E12);
+    assertThat(networkAsMutableNetwork.removeEdge(E12)).isTrue();
+    assertThat(networkAsMutableNetwork.removeEdge(E12)).isFalse();
+    assertThat(networkAsMutableNetwork.edges()).doesNotContain(E12);
+    assertThat(networkAsMutableNetwork.edgesConnecting(N1, N2)).isEmpty();",assertThat\(,,,True,True
+removeEdge_parallelSelfLoopEdge,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\AbstractNetworkTest.java,string,isEmpty,"assume().that(graphIsMutable()).isTrue();
+    assume().that(network.allowsParallelEdges()).isTrue();
+    assume().that(network.allowsSelfLoops()).isTrue();
+
+    addEdge(N1, N1, E11);
+    addEdge(N1, N1, E11_A);
+    addEdge(N1, N2, E12);
+    assertThat(networkAsMutableNetwork.removeEdge(E11_A)).isTrue();
+    assertThat(network.edgesConnecting(N1, N1)).containsExactly(E11);
+    assertThat(network.edgesConnecting(N1, N2)).containsExactly(E12);
+    assertThat(networkAsMutableNetwork.removeEdge(E11)).isTrue();
+    assertThat(network.edgesConnecting(N1, N1)).isEmpty();
+    assertThat(network.edgesConnecting(N1, N2)).containsExactly(E12);",assertThat\(,,,True,True
+transpose_directedNetwork,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\GraphsTest.java,string,isEmpty,"MutableNetwork<Integer, String> directedGraph =
+        NetworkBuilder.directed().allowsParallelEdges(true).allowsSelfLoops(true).build();
+    directedGraph.addEdge(N1, N3, E13);
+    directedGraph.addEdge(N3, N1, E31);
+    directedGraph.addEdge(N1, N2, E12);
+    directedGraph.addEdge(N1, N2, E12_A);
+    directedGraph.addEdge(N1, N1, E11);
+    directedGraph.addEdge(N3, N4, E34);
+
+    MutableNetwork<Integer, String> expectedTranspose =
+        NetworkBuilder.directed().allowsParallelEdges(true).allowsSelfLoops(true).build();
+    expectedTranspose.addEdge(N3, N1, E13);
+    expectedTranspose.addEdge(N1, N3, E31);
+    expectedTranspose.addEdge(N2, N1, E12);
+    expectedTranspose.addEdge(N2, N1, E12_A);
+    expectedTranspose.addEdge(N1, N1, E11);
+    expectedTranspose.addEdge(N4, N3, E34);
+
+    Network<Integer, String> transpose = transpose(directedGraph);
+    assertThat(transpose).isEqualTo(expectedTranspose);
+    assertThat(transpose(transpose)).isSameInstanceAs(directedGraph);
+    AbstractNetworkTest.validateNetwork(transpose);
+
+    assertThat(transpose.edgesConnecting(N1, N2)).isEmpty();
+    assertThat(transpose.edgeConnectingOrNull(N1, N2)).isNull();
+
+    for (Integer node : directedGraph.nodes()) {
+      assertThat(directedGraph.inDegree(node)).isSameInstanceAs(transpose.outDegree(node));
+      assertThat(directedGraph.outDegree(node)).isSameInstanceAs(transpose.inDegree(node));",assertThat\(,,,True,True

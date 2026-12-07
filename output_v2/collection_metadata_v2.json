@@ -1,0 +1,170 @@
+{
+  "github_token_used": true,
+  "repositories_processed": [
+    {
+      "name": "commons-lang",
+      "full_name": "apache/commons-lang",
+      "clone_url": "https://github.com/apache/commons-lang.git",
+      "stars": 2864,
+      "test_files_found": 267,
+      "tests_extracted": 581,
+      "quality_tests_kept": 576,
+      "function_distribution": {
+        "contains": 68,
+        "valueOf": 82,
+        "compareTo": 25,
+        "format": 12,
+        "subtraction": 71,
+        "division": 17,
+        "trim": 3,
+        "addition": 77,
+        "multiplication": 5,
+        "equals": 25,
+        "length": 35,
+        "charAt": 5,
+        "endsWith": 5,
+        "equalsIgnoreCase": 2,
+        "indexOf": 41,
+        "isEmpty": 12,
+        "lastIndexOf": 28,
+        "replace": 16,
+        "replaceAll": 7,
+        "replaceFirst": 7,
+        "startsWith": 12,
+        "substring": 5,
+        "split": 6,
+        "matches": 4,
+        "isBlank": 2,
+        "toLowerCase": 1,
+        "toUpperCase": 1,
+        "toString": 2
+      },
+      "clone_success": true
+    },
+    {
+      "name": "guava",
+      "full_name": "google/guava",
+      "clone_url": "https://github.com/google/guava.git",
+      "stars": 51219,
+      "test_files_found": 1077,
+      "tests_extracted": 410,
+      "quality_tests_kept": 410,
+      "function_distribution": {
+        "isEmpty": 214,
+        "contains": 168,
+        "subtraction": 24,
+        "replace": 4
+      },
+      "clone_success": true
+    }
+  ],
+  "search_parameters": {
+    "min_stars": 100,
+    "max_repos": 20,
+    "language": "java",
+    "search_queries": [],
+    "target_libraries": [
+      "Apache Commons",
+      "Guava",
+      "Spring Framework",
+      "String Utilities"
+    ],
+    "repositories_found": 17
+  },
+  "extraction_parameters": {
+    "target_count": 800,
+    "test_file_patterns": [
+      "**/src/test/**/*Test.java",
+      "**/src/test/**/Test*.java",
+      "**/*Test.java",
+      "**/test/**/*Test.java",
+      "**/tests/**/*Test.java",
+      "**/*Tests.java",
+      "**/src/test/**/*.java"
+    ],
+    "operation_patterns": {
+      "string_patterns": [
+        "\\.substring\\(",
+        "\\.indexOf\\(",
+        "\\.lastIndexOf\\(",
+        "\\.charAt\\(",
+        "\\.length\\(\\)",
+        "\\.trim\\(",
+        "\\.replace\\(",
+        "\\.replaceAll\\(",
+        "\\.replaceFirst\\(",
+        "\\.split\\(",
+        "\\.concat\\(",
+        "String\\.join\\(",
+        "\\.startsWith\\(",
+        "\\.endsWith\\(",
+        "\\.contains\\(",
+        "\\.toUpperCase\\(",
+        "\\.toLowerCase\\(",
+        "\\.isEmpty\\(",
+        "\\.isBlank\\(",
+        "\\.equals\\(",
+        "\\.equalsIgnoreCase\\(",
+        "\\.compareTo\\(",
+        "String\\.format\\(",
+        "String\\.valueOf\\(",
+        "\\.matches\\(",
+        "\\.regionMatches\\("
+      ],
+      "integer_patterns": [
+        "Integer\\.parseInt\\(",
+        "Integer\\.valueOf\\(",
+        "Integer\\.toString\\(",
+        "Integer\\.compare\\(",
+        "Integer\\.compareUnsigned\\(",
+        "Math\\.max\\(",
+        "Math\\.min\\(",
+        "Math\\.abs\\(",
+        "\\w+\\s*[+\\-*/]\\s*\\d+"
+      ]
+    }
+  },
+  "collection_statistics": {
+    "total_repositories_searched": 17,
+    "total_repositories_processed": 2,
+    "successful_repositories": 2,
+    "total_tests_collected": 986,
+    "function_distribution": {
+      "contains": 236,
+      "valueOf": 82,
+      "compareTo": 25,
+      "format": 12,
+      "subtraction": 95,
+      "division": 17,
+      "trim": 3,
+      "addition": 77,
+      "multiplication": 5,
+      "equals": 25,
+      "length": 35,
+      "charAt": 5,
+      "endsWith": 5,
+      "equalsIgnoreCase": 2,
+      "indexOf": 41,
+      "isEmpty": 226,
+      "lastIndexOf": 28,
+      "replace": 20,
+      "replaceAll": 7,
+      "replaceFirst": 7,
+      "startsWith": 12,
+      "substring": 5,
+      "split": 6,
+      "matches": 4,
+      "isBlank": 2,
+      "toLowerCase": 1,
+      "toUpperCase": 1,
+      "toString": 2
+    }
+  },
+  "errors_encountered": [],
+  "project_root": ".",
+  "output_directory": "output_v2",
+  "system_info": {
+    "python_version": "Python 3.10.0",
+    "git_version": "git version 2.48.1.windows.1"
+  }
+}

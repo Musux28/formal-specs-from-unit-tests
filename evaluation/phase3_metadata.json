@@ -1,0 +1,477 @@
+{
+  "project": "Generating Formal Specifications From Unit Tests",
+  "phase": "Phase 3 - Evaluation & Validation",
+  "evaluation_metrics": {
+    "correctness": [
+      {
+        "function": "addition",
+        "total_tests": 77,
+        "edge_cases": 38,
+        "precondition_defined": true,
+        "postcondition_defined": true,
+        "test_assertion_alignment": 0.8961038961038961,
+        "edge_case_coverage": 0.6666666666666666,
+        "semantic_coverage_score": 0.8584415584415583
+      },
+      {
+        "function": "compareTo",
+        "total_tests": 25,
+        "edge_cases": 10,
+        "precondition_defined": true,
+        "postcondition_defined": true,
+        "test_assertion_alignment": 0.72,
+        "edge_case_coverage": 1.0,
+        "semantic_coverage_score": 0.8879999999999999
+      },
+      {
+        "function": "contains",
+        "total_tests": 146,
+        "edge_cases": 119,
+        "precondition_defined": true,
+        "postcondition_defined": true,
+        "test_assertion_alignment": 0.4041095890410959,
+        "edge_case_coverage": 0.6666666666666666,
+        "semantic_coverage_score": 0.6616438356164382
+      },
+      {
+        "function": "division",
+        "total_tests": 17,
+        "edge_cases": 10,
+        "precondition_defined": true,
+        "postcondition_defined": true,
+        "test_assertion_alignment": 0.8823529411764706,
+        "edge_case_coverage": 0.6666666666666666,
+        "semantic_coverage_score": 0.8529411764705883
+      },
+      {
+        "function": "equals",
+        "total_tests": 25,
+        "edge_cases": 12,
+        "precondition_defined": true,
+        "postcondition_defined": true,
+        "test_assertion_alignment": 0.8,
+        "edge_case_coverage": 0.3333333333333333,
+        "semantic_coverage_score": 0.72
+      },
+      {
+        "function": "format",
+        "total_tests": 12,
+        "edge_cases": 1,
+        "precondition_defined": true,
+        "postcondition_defined": true,
+        "test_assertion_alignment": 0.9166666666666666,
+        "edge_case_coverage": 0.3333333333333333,
+        "semantic_coverage_score": 0.7666666666666666
+      },
+      {
+        "function": "indexOf",
+        "total_tests": 41,
+        "edge_cases": 32,
+        "precondition_defined": true,
+        "postcondition_defined": true,
+        "test_assertion_alignment": 0.975609756097561,
+        "edge_case_coverage": 0.6666666666666666,
+        "semantic_coverage_score": 0.8902439024390243
+      },
+      {
+        "function": "isEmpty",
+        "total_tests": 147,
+        "edge_cases": 147,
+        "precondition_defined": true,
+        "postcondition_defined": true,
+        "test_assertion_alignment": 0.05442176870748299,
+        "edge_case_coverage": 1.0,
+        "semantic_coverage_score": 0.6217687074829932
+      },
+      {
+        "function": "lastIndexOf",
+        "total_tests": 28,
+        "edge_cases": 26,
+        "precondition_defined": true,
+        "postcondition_defined": true,
+        "test_assertion_alignment": 1.0,
+        "edge_case_coverage": 0.6666666666666666,
+        "semantic_coverage_score": 0.8999999999999999
+      },
+      {
+        "function": "length",
+        "total_tests": 35,
+        "edge_cases": 26,
+        "precondition_defined": true,
+        "postcondition_defined": true,
+        "test_assertion_alignment": 0.8571428571428571,
+        "edge_case_coverage": 0.3333333333333333,
+        "semantic_coverage_score": 0.7428571428571429
+      },
+      {
+        "function": "replace",
+        "total_tests": 18,
+        "edge_cases": 6,
+        "precondition_defined": true,
+        "postcondition_defined": true,
+        "test_assertion_alignment": 0.8888888888888888,
+        "edge_case_coverage": 0.3333333333333333,
+        "semantic_coverage_score": 0.7555555555555555
+      },
+      {
+        "function": "startsWith",
+        "total_tests": 12,
+        "edge_cases": 8,
+        "precondition_defined": true,
+        "postcondition_defined": true,
+        "test_assertion_alignment": 0.9166666666666666,
+        "edge_case_coverage": 0.6666666666666666,
+        "semantic_coverage_score": 0.8666666666666667
+      },
+      {
+        "function": "subtraction",
+        "total_tests": 80,
+        "edge_cases": 61,
+        "precondition_defined": true,
+        "postcondition_defined": true,
+        "test_assertion_alignment": 0.7875,
+        "edge_case_coverage": 0.6666666666666666,
+        "semantic_coverage_score": 0.815
+      },
+      {
+        "function": "valueOf",
+        "total_tests": 82,
+        "edge_cases": 51,
+        "precondition_defined": true,
+        "postcondition_defined": true,
+        "test_assertion_alignment": 0.8780487804878049,
+        "edge_case_coverage": 0.3333333333333333,
+        "semantic_coverage_score": 0.751219512195122
+      }
+    ],
+    "completeness": [
+      {
+        "function": "addition",
+        "has_precondition": true,
+        "has_postcondition": true,
+        "has_structure": true,
+        "parameter_count": 19,
+        "test_behavior_coverage": 7.792207792207792,
+        "completeness_score": 1.0
+      },
+      {
+        "function": "compareTo",
+        "has_precondition": true,
+        "has_postcondition": true,
+        "has_structure": true,
+        "parameter_count": 19,
+        "test_behavior_coverage": 20.0,
+        "completeness_score": 1.0
+      },
+      {
+        "function": "contains",
+        "has_precondition": true,
+        "has_postcondition": true,
+        "has_structure": true,
+        "parameter_count": 25,
+        "test_behavior_coverage": 6.164383561643835,
+        "completeness_score": 1.0
+      },
+      {
+        "function": "division",
+        "has_precondition": true,
+        "has_postcondition": true,
+        "has_structure": true,
+        "parameter_count": 20,
+        "test_behavior_coverage": 29.411764705882355,
+        "completeness_score": 1.0
+      },
+      {
+        "function": "equals",
+        "has_precondition": true,
+        "has_postcondition": true,
+        "has_structure": true,
+        "parameter_count": 20,
+        "test_behavior_coverage": 36.0,
+        "completeness_score": 1.0
+      },
+      {
+        "function": "format",
+        "has_precondition": true,
+        "has_postcondition": true,
+        "has_structure": true,
+        "parameter_count": 35,
+        "test_behavior_coverage": 33.33333333333333,
+        "completeness_score": 1.0
+      },
+      {
+        "function": "indexOf",
+        "has_precondition": true,
+        "has_postcondition": true,
+        "has_structure": true,
+        "parameter_count": 59,
+        "test_behavior_coverage": 9.75609756097561,
+        "completeness_score": 1.0
+      },
+      {
+        "function": "isEmpty",
+        "has_precondition": true,
+        "has_postcondition": true,
+        "has_structure": true,
+        "parameter_count": 17,
+        "test_behavior_coverage": 4.081632653061225,
+        "completeness_score": 1.0
+      },
+      {
+        "function": "lastIndexOf",
+        "has_precondition": true,
+        "has_postcondition": true,
+        "has_structure": true,
+        "parameter_count": 59,
+        "test_behavior_coverage": 3.571428571428571,
+        "completeness_score": 1.0
+      },
+      {
+        "function": "length",
+        "has_precondition": true,
+        "has_postcondition": true,
+        "has_structure": true,
+        "parameter_count": 16,
+        "test_behavior_coverage": 31.428571428571427,
+        "completeness_score": 1.0
+      },
+      {
+        "function": "replace",
+        "has_precondition": true,
+        "has_postcondition": true,
+        "has_structure": true,
+        "parameter_count": 31,
+        "test_behavior_coverage": 16.666666666666664,
+        "completeness_score": 1.0
+      },
+      {
+        "function": "startsWith",
+        "has_precondition": true,
+        "has_postcondition": true,
+        "has_structure": true,
+        "parameter_count": 22,
+        "test_behavior_coverage": 41.66666666666667,
+        "completeness_score": 1.0
+      },
+      {
+        "function": "subtraction",
+        "has_precondition": true,
+        "has_postcondition": true,
+        "has_structure": true,
+        "parameter_count": 25,
+        "test_behavior_coverage": 13.750000000000002,
+        "completeness_score": 1.0
+      },
+      {
+        "function": "valueOf",
+        "has_precondition": true,
+        "has_postcondition": true,
+        "has_structure": true,
+        "parameter_count": 27,
+        "test_behavior_coverage": 13.414634146341465,
+        "completeness_score": 1.0
+      }
+    ],
+    "readability": [
+      {
+        "function": "addition",
+        "lines_of_code": 32,
+        "has_comments": true,
+        "complexity_indicators": 2,
+        "complexity": "moderate",
+        "readability_score": 0.8
+      },
+      {
+        "function": "compareTo",
+        "lines_of_code": 49,
+        "has_comments": true,
+        "complexity_indicators": 3,
+        "complexity": "complex",
+        "readability_score": 0.8
+      },
+      {
+        "function": "contains",
+        "lines_of_code": 43,
+        "has_comments": true,
+        "complexity_indicators": 5,
+        "complexity": "complex",
+        "readability_score": 0.8
+      },
+      {
+        "function": "division",
+        "lines_of_code": 45,
+        "has_comments": true,
+        "complexity_indicators": 3,
+        "complexity": "complex",
+        "readability_score": 0.8
+      },
+      {
+        "function": "equals",
+        "lines_of_code": 39,
+        "has_comments": true,
+        "complexity_indicators": 3,
+        "complexity": "complex",
+        "readability_score": 0.8
+      },
+      {
+        "function": "format",
+        "lines_of_code": 44,
+        "has_comments": true,
+        "complexity_indicators": 4,
+        "complexity": "complex",
+        "readability_score": 0.8
+      },
+      {
+        "function": "indexOf",
+        "lines_of_code": 74,
+        "has_comments": true,
+        "complexity_indicators": 5,
+        "complexity": "complex",
+        "readability_score": 0.5
+      },
+      {
+        "function": "isEmpty",
+        "lines_of_code": 38,
+        "has_comments": true,
+        "complexity_indicators": 3,
+        "complexity": "complex",
+        "readability_score": 0.8
+      },
+      {
+        "function": "lastIndexOf",
+        "lines_of_code": 72,
+        "has_comments": true,
+        "complexity_indicators": 5,
+        "complexity": "complex",
+        "readability_score": 0.5
+      },
+      {
+        "function": "length",
+        "lines_of_code": 33,
+        "has_comments": true,
+        "complexity_indicators": 2,
+        "complexity": "moderate",
+        "readability_score": 0.8
+      },
+      {
+        "function": "replace",
+        "lines_of_code": 41,
+        "has_comments": true,
+        "complexity_indicators": 3,
+        "complexity": "complex",
+        "readability_score": 0.8
+      },
+      {
+        "function": "startsWith",
+        "lines_of_code": 34,
+        "has_comments": true,
+        "complexity_indicators": 4,
+        "complexity": "complex",
+        "readability_score": 0.8
+      },
+      {
+        "function": "subtraction",
+        "lines_of_code": 30,
+        "has_comments": true,
+        "complexity_indicators": 2,
+        "complexity": "moderate",
+        "readability_score": 0.8
+      },
+      {
+        "function": "valueOf",
+        "lines_of_code": 34,
+        "has_comments": true,
+        "complexity_indicators": 4,
+        "complexity": "complex",
+        "readability_score": 0.8
+      }
+    ]
+  },
+  "total_functions": 14,
+  "specifications_evaluated": [
+    {
+      "function": "addition",
+      "precondition_type": "True (accepts all valid inputs)",
+      "postcondition_summary": "result = a + b structure addition_spec (a : Int) (b : Int) (result : Int) : Prop where pre : additio",
+      "complexity": "moderate"
+    },
+    {
+      "function": "compareTo",
+      "precondition_type": "True (accepts all valid inputs)",
+      "postcondition_summary": "(pair2 = (\"\", \"\") → result = 0) ∧ (pair1 = pair2 → result = 0) ∧ (pair1.fst < pair2.fst → result < 0",
+      "complexity": "complex"
+    },
+    {
+      "function": "contains",
+      "precondition_type": "True (accepts all valid inputs)",
+      "postcondition_summary": "result = true ↔ (substr.length = 0 ∨ (∃ i : Nat, i + substr.length ≤ s.length ∧ String.Pos.Raw.extra",
+      "complexity": "complex"
+    },
+    {
+      "function": "division",
+      "precondition_type": "True (accepts all valid inputs)",
+      "postcondition_summary": "match result with | none => denominator = 0 | some quotient => (denominator ≠ 0) ∧",
+      "complexity": "complex"
+    },
+    {
+      "function": "equals",
+      "precondition_type": "True (accepts all valid inputs)",
+      "postcondition_summary": "result = true ↔ (obj1 = obj2) structure equals_spec (obj1 : String) (obj2 : String) (result : Bool) ",
+      "complexity": "complex"
+    },
+    {
+      "function": "format",
+      "precondition_type": "True (accepts all valid inputs)",
+      "postcondition_summary": "match args with | [] => formatStr = \"\" → result = \"\" | arg1 :: rest => (formatStr = \"\" → result = \"\"",
+      "complexity": "complex"
+    },
+    {
+      "function": "indexOf",
+      "precondition_type": "True (accepts all valid inputs)",
+      "postcondition_summary": "let start := if startIdx < 0 then 0 else Int.toNat startIdx (result = -1 ↔ ∀ i : Nat, i ≥ start ∧ i ",
+      "complexity": "complex"
+    },
+    {
+      "function": "isEmpty",
+      "precondition_type": "True (accepts all valid inputs)",
+      "postcondition_summary": "result = true ↔ s.length = 0 structure isEmpty_spec (s : String) (result : Bool) : Prop where pre : ",
+      "complexity": "complex"
+    },
+    {
+      "function": "lastIndexOf",
+      "precondition_type": "True (accepts all valid inputs)",
+      "postcondition_summary": "let start := if startIdx < 0 then 0 else Int.toNat startIdx (result = -1 ↔ ∀ i : Nat, i + substr.len",
+      "complexity": "complex"
+    },
+    {
+      "function": "length",
+      "precondition_type": "True (accepts all valid inputs)",
+      "postcondition_summary": "result = sb.length structure length_spec (sb : String) (result : Nat) : Prop where pre : length_prec",
+      "complexity": "moderate"
+    },
+    {
+      "function": "replace",
+      "precondition_type": "True (accepts all valid inputs)",
+      "postcondition_summary": "let start := if startIdx < 0 then 0 else Int.toNat startIdx let stop := if endIdx < 0 then 0 else In",
+      "complexity": "complex"
+    },
+    {
+      "function": "startsWith",
+      "precondition_type": "True (accepts all valid inputs)",
+      "postcondition_summary": "result = true ↔ (prefixStr.length = 0 ∨  -- Empty prefix edge case (prefixStr.length ≤ s.length ∧ St",
+      "complexity": "complex"
+    },
+    {
+      "function": "subtraction",
+      "precondition_type": "True (accepts all valid inputs)",
+      "postcondition_summary": "result = x - y structure subtraction_spec (x : Int) (y : Int) (result : Int) : Prop where pre : subt",
+      "complexity": "moderate"
+    },
+    {
+      "function": "valueOf",
+      "precondition_type": "True (accepts all valid inputs)",
+      "postcondition_summary": "match result with | none => ∀ i : Nat, i + target.length ≤ s.length → String.Pos.Raw.extract s { byt",
+      "complexity": "complex"
+    }
+  ]
+}

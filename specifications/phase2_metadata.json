@@ -1,0 +1,197 @@
+{
+  "project": "Generating Formal Specifications From Unit Tests",
+  "phase": "Phase 2 - Specification Generation with Prompt Refinement",
+  "input_directory": "output_v2",
+  "output_directory": "specifications",
+  "configuration": {
+    "gpt_model": "gpt-4o-2024-05-13",
+    "sample_per_group": 10,
+    "min_tests_for_analysis": 5,
+    "max_refinement_iterations": 5
+  },
+  "specifications_generated": [
+    {
+      "function": "isEmpty",
+      "tests_used": 147,
+      "success": null,
+      "iterations": 0,
+      "total_cost": 0.0,
+      "specification_file": "specifications/isEmpty_specification.lean",
+      "refinement_history": [],
+      "errors": [],
+      "skipped": true
+    },
+    {
+      "function": "contains",
+      "tests_used": 146,
+      "success": null,
+      "iterations": 0,
+      "total_cost": 0.0,
+      "specification_file": "specifications/contains_specification.lean",
+      "refinement_history": [],
+      "errors": [],
+      "skipped": true
+    },
+    {
+      "function": "valueOf",
+      "tests_used": 82,
+      "success": null,
+      "iterations": 0,
+      "total_cost": 0.0,
+      "specification_file": "specifications/valueOf_specification.lean",
+      "refinement_history": [],
+      "errors": [],
+      "skipped": true
+    },
+    {
+      "function": "subtraction",
+      "tests_used": 80,
+      "success": null,
+      "iterations": 0,
+      "total_cost": 0.0,
+      "specification_file": "specifications/subtraction_specification.lean",
+      "refinement_history": [],
+      "errors": [],
+      "skipped": true
+    },
+    {
+      "function": "addition",
+      "tests_used": 77,
+      "success": null,
+      "iterations": 0,
+      "total_cost": 0.0,
+      "specification_file": "specifications/addition_specification.lean",
+      "refinement_history": [],
+      "errors": [],
+      "skipped": true
+    },
+    {
+      "function": "indexOf",
+      "tests_used": 41,
+      "success": null,
+      "iterations": 0,
+      "total_cost": 0.0,
+      "specification_file": "specifications/indexOf_specification.lean",
+      "refinement_history": [],
+      "errors": [],
+      "skipped": true
+    },
+    {
+      "function": "length",
+      "tests_used": 35,
+      "success": null,
+      "iterations": 0,
+      "total_cost": 0.0,
+      "specification_file": "specifications/length_specification.lean",
+      "refinement_history": [],
+      "errors": [],
+      "skipped": true
+    },
+    {
+      "function": "lastIndexOf",
+      "tests_used": 28,
+      "success": null,
+      "iterations": 0,
+      "total_cost": 0.0,
+      "specification_file": "specifications/lastIndexOf_specification.lean",
+      "refinement_history": [],
+      "errors": [],
+      "skipped": true
+    },
+    {
+      "function": "compareTo",
+      "tests_used": 25,
+      "success": null,
+      "iterations": 0,
+      "total_cost": 0.0,
+      "specification_file": "specifications/compareTo_specification.lean",
+      "refinement_history": [],
+      "errors": [],
+      "skipped": true
+    },
+    {
+      "function": "equals",
+      "tests_used": 25,
+      "success": null,
+      "iterations": 0,
+      "total_cost": 0.0,
+      "specification_file": "specifications/equals_specification.lean",
+      "refinement_history": [],
+      "errors": [],
+      "skipped": true
+    },
+    {
+      "function": "replace",
+      "tests_used": 18,
+      "success": null,
+      "iterations": 0,
+      "total_cost": 0.0,
+      "specification_file": "specifications/replace_specification.lean",
+      "refinement_history": [],
+      "errors": [],
+      "skipped": true
+    },
+    {
+      "function": "division",
+      "tests_used": 17,
+      "success": null,
+      "iterations": 0,
+      "total_cost": 0.0,
+      "specification_file": "specifications/division_specification.lean",
+      "refinement_history": [],
+      "errors": [],
+      "skipped": true
+    },
+    {
+      "function": "format",
+      "tests_used": 12,
+      "success": true,
+      "iterations": 1,
+      "total_cost": 0.09954,
+      "specification_file": "specifications/format_specification.lean",
+      "refinement_history": [],
+      "errors": [],
+      "skipped": false
+    },
+    {
+      "function": "startsWith",
+      "tests_used": 12,
+      "success": null,
+      "iterations": 0,
+      "total_cost": 0.0,
+      "specification_file": "specifications/startsWith_specification.lean",
+      "refinement_history": [],
+      "errors": [],
+      "skipped": true
+    }
+  ],
+  "verification_results": [],
+  "prompt_refinements": [],
+  "learned_patterns": {
+    "successful_patterns": [
+      {
+        "patterns": [
+          "namespace_used",
+          "structure_used",
+          "def_used",
+          "explicit_types",
+          "docstrings"
+        ]
+      }
+    ],
+    "problematic_patterns": []
+  },
+  "total_cost": 0.09954,
+  "errors_encountered": [],
+  "refinement_engine_state": {
+    "common_errors": {},
+    "working_constructs": [
+      "def_used",
+      "structure_used",
+      "namespace_used",
+      "docstrings",
+      "explicit_types"
+    ],
+    "successful_patterns_count": 1
+  }
+}

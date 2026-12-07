@@ -1,0 +1,927 @@
+method_name,file_path,operation_type,function_tested,method_body,assertions,string_literals,integer_literals,is_edge_case,is_complete
+testToStringCustom,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\tuple\PairTest.java,integer,subtraction,"final Calendar date = Calendar.getInstance();
+        date.set(2011, Calendar.APRIL, 25);
+        final Pair<String, Calendar> pair = Pair.of(""DOB"", date);
+        assertEquals(""Test created on 04-25-2011"", pair.toString(""Test created on %2$tm-%2$td-%2$tY""));",assertEquals\(,DOB; Test created on 04-25-2011; Test created on %2$tm-%2$td-%2$tY,2011; 25; 04; 25; 2011; 2; 2; 2,False,True
+testStripAccentsKorean,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsTrimStripTest.java,integer,subtraction,"// LANG-1655
+        final String input = ""\uC78A\uC9C0\uB9C8 \uB10C \uD750\uB9B0 \uC5B4\uB460\uC0AC\uC774 \uC67C\uC190\uC73C\uB85C \uADF8\uB9B0 \uBCC4 \uD558\uB098"";
+        assertEquals(input, StringUtils.stripAccents(input), ""Failed to handle Korean text"");",assertEquals\(,\uC78A\uC9C0\uB9C8 \uB10C \uD750\uB9B0 \uC5B4\uB460\uC0AC\uC774 \uC67C\uC190\uC73C\uB85C \uADF8\uB9B0 \uBCC4 \uD558\uB098; Failed to handle Korean text,1655,False,True
+testToString,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\GmtTimeZoneTest.java,integer,subtraction,"assertEquals(""[GmtTimeZone id=\""GMT-12:00\"",offset=-43200000]"",
+            new GmtTimeZone(true, 12, 0).toString());",assertEquals\(,"[GmtTimeZone id=\; ,offset=-43200000]",12; 00; 43200000; 12; 0,False,True
+testGetRawType_LANG_1697,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\reflect\TypeUtilsTest.java,integer,subtraction,"assertEquals(int[].class, TypeUtils.getRawType(TypeUtils.genericArrayType(Integer.TYPE), Integer.TYPE));
+        // LANG-1697:
+        assertNull(TypeUtils.getRawType(TypeUtils.genericArrayType(TypeUtils.WILDCARD_ALL), null));
+        // TODO: Is this correct?
+        assertNull(TypeUtils.getRawType(TypeUtils.genericArrayType(TypeUtils.WILDCARD_ALL), TypeUtils.WILDCARD_ALL));
+        // TODO: Is this correct?
+        assertNull(TypeUtils.getRawType(TypeUtils.genericArrayType(TypeUtils.WILDCARD_ALL), Integer.TYPE));",assertEquals\(; assertNull\(,,1697,True,True
+testIterator,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\CharRangeTest.java,integer,subtraction,"final CharRange a = CharRange.is('a');
+        final CharRange ad = CharRange.isIn('a', 'd');
+        final CharRange nota = CharRange.isNot('a');
+        final CharRange emptySet = CharRange.isNotIn((char) 0, Character.MAX_VALUE);
+        final CharRange notFirst = CharRange.isNotIn((char) 1, Character.MAX_VALUE);
+        final CharRange notLast = CharRange.isNotIn((char) 0, (char) (Character.MAX_VALUE - 1));
+
+        final Iterator<Character> aIt = a.iterator();
+        assertNotNull(aIt);
+        assertTrue(aIt.hasNext());
+        assertEquals(Character.valueOf('a'), aIt.next());
+        assertFalse(aIt.hasNext());
+
+        final Iterator<Character> adIt = ad.iterator();
+        assertNotNull(adIt);
+        assertTrue(adIt.hasNext());
+        assertEquals(Character.valueOf('a'), adIt.next());
+        assertEquals(Character.valueOf('b'), adIt.next());
+        assertEquals(Character.valueOf('c'), adIt.next());
+        assertEquals(Character.valueOf('d'), adIt.next());
+        assertFalse(adIt.hasNext());
+
+        final Iterator<Character> notaIt = nota.iterator();
+        assertNotNull(notaIt);
+        assertTrue(notaIt.hasNext());
+        while (notaIt.hasNext()) {
+            final Character c = notaIt.next();
+            assertNotEquals('a', c.charValue());",assertEquals\(; assertTrue\(; assertFalse\(; assertNotNull\(,,0; 1; 0; 1,True,True
+testToCharArrayIntInt,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,integer,subtraction,"final StrBuilder sb = new StrBuilder();
+        assertEquals(ArrayUtils.EMPTY_CHAR_ARRAY, sb.toCharArray(0, 0));
+
+        sb.append(""junit"");
+        char[] a = sb.toCharArray(0, 20); // too large test
+        assertEquals(5, a.length, ""toCharArray(int, int) result incorrect length"");
+        assertArrayEquals(""junit"".toCharArray(), a, ""toCharArray(int, int) result does not match"");
+
+        a = sb.toCharArray(0, 4);
+        assertEquals(4, a.length, ""toCharArray(int, int) result incorrect length"");
+        assertArrayEquals(""juni"".toCharArray(), a, ""toCharArray(int, int) result does not match"");
+
+        a = sb.toCharArray(0, 4);
+        assertEquals(4, a.length, ""toCharArray(int, int) result incorrect length"");
+        assertArrayEquals(""juni"".toCharArray(), a, ""toCharArray(int, int) result does not match"");
+
+        a = sb.toCharArray(0, 1);
+        assertNotNull(a, ""toCharArray(int, int) result is null"");
+
+        assertIndexOutOfBoundsException(() -> sb.toCharArray(-1, 5), ""no string index out of bound on -1"");
+        assertIndexOutOfBoundsException(() -> sb.toCharArray(6, 5), ""no string index out of bound on -1"");",assertEquals\(; assertNotNull\(; assertArrayEquals\(,"junit; toCharArray(int, int) result incorrect length; junit; toCharArray(int, int) result does not match; toCharArray(int, int) result incorrect length; juni; toCharArray(int, int) result does not match; toCharArray(int, int) result incorrect length; juni; toCharArray(int, int) result does not match; toCharArray(int, int) result is null; no string index out of bound on -1; no string index out of bound on -1",0; 0; 0; 20; 5; 0; 4; 4; 0; 4; 4; 0; 1; 1; 5; 1; 6; 5; 1,True,True
+testSupported,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\CharEncodingTest.java,integer,subtraction,"assertTrue(CharEncoding.isSupported(""UTF8""));
+        assertTrue(CharEncoding.isSupported(""UTF-8""));
+        assertTrue(CharEncoding.isSupported(""ASCII""));",assertTrue\(,UTF8; UTF-8; ASCII,8,False,True
+testToCharsetName,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\CharsetsTest.java,integer,subtraction,"Assertions.assertEquals(Charset.defaultCharset().name(), Charsets.toCharsetName((String) null));
+        Assertions.assertEquals(""UTF-8"", Charsets.toCharsetName(StandardCharsets.UTF_8.name()));",assertEquals\(,UTF-8,8,True,True
+testLANG1462,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DateFormatUtilsTest.java,integer,subtraction,"final TimeZone timeZone = TimeZone.getTimeZone(""GMT-3"");
+        final Calendar calendar = createJuneTestDate(timeZone);
+        assertEquals(""20030608101112"", DateFormatUtils.format(calendar, ""yyyyMMddHHmmss""));
+        calendar.setTimeZone(TimeZone.getTimeZone(""JST""));
+        assertEquals(""20030608221112"", DateFormatUtils.format(calendar, ""yyyyMMddHHmmss""));",assertEquals\(,GMT-3; 20030608101112; yyyyMMddHHmmss; JST; 20030608221112; yyyyMMddHHmmss,3; 20030608101112; 20030608221112,False,True
+testToLocalDate,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\CalendarUtilsTest.java,integer,subtraction,"final Calendar calendar = new GregorianCalendar(TimeZone.getTimeZone(TimeZones.GMT_ID));
+        calendar.setTimeInMillis(-27078001200000L);
+        assertEquals(""1111-12-08T05:00:00Z"", calendar.toInstant().toString());
+        assertEquals(LocalDate.of(1111, Month.DECEMBER, 8), new CalendarUtils(calendar).toLocalDate());
+        calendar.setTimeInMillis(1614700215000L);
+        assertEquals(LocalDate.of(2021, Month.MARCH, 2), new CalendarUtils(calendar).toLocalDate());",assertEquals\(,1111-12-08T05:00:00Z,1111; 12; 00; 1111; 8; 2021; 2,False,True
+testCreateBigInteger,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,subtraction,"assertEquals(new BigInteger(""12345""), NumberUtils.createBigInteger(""12345""), ""createBigInteger(String) failed"");
+        assertNull(NumberUtils.createBigInteger(null), ""createBigInteger(null) failed"");
+        testCreateBigIntegerFailure("""");
+        testCreateBigIntegerFailure("" "");
+        testCreateBigIntegerFailure(""\b\t\n\f\r"");
+        // Funky whitespaces
+        testCreateBigIntegerFailure(""\u00A0\uFEFF\u000B\u000C\u001C\u001D\u001E\u001F"");
+        assertEquals(new BigInteger(""255""), NumberUtils.createBigInteger(""0xff""), ""createBigInteger(String) failed"");
+        assertEquals(new BigInteger(""255""), NumberUtils.createBigInteger(""0Xff""), ""createBigInteger(String) failed"");
+        assertEquals(new BigInteger(""255""), NumberUtils.createBigInteger(""#ff""), ""createBigInteger(String) failed"");
+        assertEquals(new BigInteger(""-255""), NumberUtils.createBigInteger(""-0xff""), ""createBigInteger(String) failed"");
+        assertEquals(new BigInteger(""255""), NumberUtils.createBigInteger(""0377""), ""createBigInteger(String) failed"");
+        assertEquals(new BigInteger(""-255""), NumberUtils.createBigInteger(""-0377""), ""createBigInteger(String) failed"");
+        assertEquals(new BigInteger(""-255""), NumberUtils.createBigInteger(""-0377""), ""createBigInteger(String) failed"");
+        assertEquals(new BigInteger(""-0""), NumberUtils.createBigInteger(""-0""), ""createBigInteger(String) failed"");
+        assertEquals(new BigInteger(""0""), NumberUtils.createBigInteger(""0""), ""createBigInteger(String) failed"");
+        testCreateBigIntegerFailure(""#"");
+        testCreateBigIntegerFailure(""-#"");
+        testCreateBigIntegerFailure(""0x"");
+        testCreateBigIntegerFailure(""-0x"");
+        // LANG-1645
+        assertEquals(new BigInteger(""+FFFFFFFFFFFFFFFF"", 16), NumberUtils.createBigInteger(""+0xFFFFFFFFFFFFFFFF""));
+        assertEquals(new BigInteger(""+FFFFFFFFFFFFFFFF"", 16), NumberUtils.createBigInteger(""+#FFFFFFFFFFFFFFFF""));
+        assertEquals(new BigInteger(""+1234567"", 8), NumberUtils.createBigInteger(""+01234567""));",assertEquals\(; assertNull\(,12345; 12345; createBigInteger(String) failed; createBigInteger(null) failed; ;  ; \b\t\n\f\r; \u00A0\uFEFF\u000B\u000C\u001C\u001D\u001E\u001F; 255; 0xff; createBigInteger(String) failed; 255; 0Xff; createBigInteger(String) failed; 255; #ff; createBigInteger(String) failed; -255; -0xff; createBigInteger(String) failed; 255; 0377; createBigInteger(String) failed; -255; -0377; createBigInteger(String) failed; -255; -0377; createBigInteger(String) failed; -0; -0; createBigInteger(String) failed; 0; 0; createBigInteger(String) failed; #; -#; 0x; -0x; +FFFFFFFFFFFFFFFF; +0xFFFFFFFFFFFFFFFF; +FFFFFFFFFFFFFFFF; +#FFFFFFFFFFFFFFFF; +1234567; +01234567,12345; 12345; 255; 255; 255; 255; 255; 0377; 255; 0377; 255; 0377; 0; 0; 0; 0; 1645; 16; 16; 1234567; 8; 01234567,True,True
+testCreateLong,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,subtraction,"assertEquals(Long.valueOf(""12345""), NumberUtils.createLong(""12345""), ""createLong(String) failed"");
+        assertNull(NumberUtils.createLong(null), ""createLong(null) failed"");
+        testCreateLongFailure("""");
+        testCreateLongFailure("" "");
+        testCreateLongFailure(""\b\t\n\f\r"");
+        // Funky whitespaces
+        testCreateLongFailure(""\u00A0\uFEFF\u000B\u000C\u001C\u001D\u001E\u001F"");
+        // LANG-1645
+        assertEquals(Long.decode(""+0xFFFFFFFF""), NumberUtils.createLong(""+0xFFFFFFFF""));",assertEquals\(; assertNull\(,12345; 12345; createLong(String) failed; createLong(null) failed; ;  ; \b\t\n\f\r; \u00A0\uFEFF\u000B\u000C\u001C\u001D\u001E\u001F; +0xFFFFFFFF; +0xFFFFFFFF,12345; 12345; 1645,True,True
+testCreateNumberFailure_1,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,subtraction,"assertThrows(NumberFormatException.class, () -> NumberUtils.createNumber(""--1.1E-700F""));",assertThrows\(,--1.1E-700F,1,True,True
+testMaximumInt,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,subtraction,"assertEquals(12345, NumberUtils.max(12345, 12345 - 1, 12345 - 2), ""maximum(int, int, int) 1 failed"");
+        assertEquals(12345, NumberUtils.max(12345 - 1, 12345, 12345 - 2), ""maximum(int, int, int) 2 failed"");
+        assertEquals(12345, NumberUtils.max(12345 - 1, 12345 - 2, 12345), ""maximum(int, int, int) 3 failed"");
+        assertEquals(12345, NumberUtils.max(12345 - 1, 12345, 12345), ""maximum(int, int, int) 4 failed"");
+        assertEquals(12345, NumberUtils.max(12345, 12345, 12345), ""maximum(int, int, int) 5 failed"");",assertEquals\(,"maximum(int, int, int) 1 failed; maximum(int, int, int) 2 failed; maximum(int, int, int) 3 failed; maximum(int, int, int) 4 failed; maximum(int, int, int) 5 failed",12345; 12345; 12345; 1; 12345; 2; 1; 12345; 12345; 1; 12345; 12345; 2; 2; 12345; 12345; 1; 12345; 2; 12345; 3; 12345; 12345; 1; 12345; 12345; 4; 12345; 12345; 12345; 12345; 5,True,True
+testMaximumLong,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,subtraction,"assertEquals(12345L, NumberUtils.max(12345L, 12345L - 1L, 12345L - 2L), ""maximum(long, long, long) 1 failed"");
+        assertEquals(12345L, NumberUtils.max(12345L - 1L, 12345L, 12345L - 2L), ""maximum(long, long, long) 2 failed"");
+        assertEquals(12345L, NumberUtils.max(12345L - 1L, 12345L - 2L, 12345L), ""maximum(long, long, long) 3 failed"");
+        assertEquals(12345L, NumberUtils.max(12345L - 1L, 12345L, 12345L), ""maximum(long, long, long) 4 failed"");
+        assertEquals(12345L, NumberUtils.max(12345L, 12345L, 12345L), ""maximum(long, long, long) 5 failed"");",assertEquals\(,"maximum(long, long, long) 1 failed; maximum(long, long, long) 2 failed; maximum(long, long, long) 3 failed; maximum(long, long, long) 4 failed; maximum(long, long, long) 5 failed",1; 2; 3; 4; 5,True,True
+testStringToDoubleString,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,subtraction,"assertEquals(NumberUtils.toDouble(""-1.2345""), -1.2345d, ""toDouble(String) 1 failed"");
+        assertEquals(1.2345d, NumberUtils.toDouble(""1.2345""), ""toDouble(String) 2 failed"");
+        assertEquals(0.0d, NumberUtils.toDouble(""abc""), ""toDouble(String) 3 failed"");
+        // LANG-1060
+        assertEquals(NumberUtils.toDouble(""-001.2345""), -1.2345d, ""toDouble(String) 4 failed"");
+        assertEquals(1.2345d, NumberUtils.toDouble(""+001.2345""), ""toDouble(String) 5 failed"");
+        assertEquals(1.2345d, NumberUtils.toDouble(""001.2345""), ""toDouble(String) 6 failed"");
+        assertEquals(0d, NumberUtils.toDouble(""000.00000""), ""toDouble(String) 7 failed"");
+
+        assertEquals(NumberUtils.toDouble(Double.MAX_VALUE + """"), Double.MAX_VALUE,
+            ""toDouble(Double.MAX_VALUE) failed"");
+        assertEquals(NumberUtils.toDouble(Double.MIN_VALUE + """"), Double.MIN_VALUE,
+            ""toDouble(Double.MIN_VALUE) failed"");
+        assertEquals(0.0d, NumberUtils.toDouble(""""), ""toDouble(empty) failed"");
+        assertEquals(0.0d, NumberUtils.toDouble((String) null), ""toDouble(null) failed"");",assertEquals\(,-1.2345; toDouble(String) 1 failed; 1.2345; toDouble(String) 2 failed; abc; toDouble(String) 3 failed; -001.2345; toDouble(String) 4 failed; +001.2345; toDouble(String) 5 failed; 001.2345; toDouble(String) 6 failed; 000.00000; toDouble(String) 7 failed; ; toDouble(Double.MAX_VALUE) failed; ; toDouble(Double.MIN_VALUE) failed; ; toDouble(empty) failed; toDouble(null) failed,1; 2345; 1; 1; 1; 1; 2345; 2; 0; 3; 1060; 001; 2345; 1; 4; 1; 001; 2345; 5; 1; 001; 2345; 6; 000; 00000; 7; 0; 0,True,True
+testStringToDoubleStringD,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,subtraction,"assertEquals(1.2345d, NumberUtils.toDouble(""1.2345"", 5.1d), ""toDouble(String, int) 1 failed"");
+        assertEquals(5.0d, NumberUtils.toDouble(""a"", 5.0d), ""toDouble(String, int) 2 failed"");
+        // LANG-1060
+        assertEquals(1.2345d, NumberUtils.toDouble(""001.2345"", 5.1d), ""toDouble(String, int) 3 failed"");
+        assertEquals(NumberUtils.toDouble(""-001.2345"", 5.1d), -1.2345d, ""toDouble(String, int) 4 failed"");
+        assertEquals(1.2345d, NumberUtils.toDouble(""+001.2345"", 5.1d), ""toDouble(String, int) 5 failed"");
+        assertEquals(0d, NumberUtils.toDouble(""000.00"", 5.1d), ""toDouble(String, int) 7 failed"");
+        assertEquals(5.1d, NumberUtils.toDouble("""", 5.1d));
+        assertEquals(5.1d, NumberUtils.toDouble((String) null, 5.1d));",assertEquals\(,"1.2345; toDouble(String, int) 1 failed; a; toDouble(String, int) 2 failed; 001.2345; toDouble(String, int) 3 failed; -001.2345; toDouble(String, int) 4 failed; +001.2345; toDouble(String, int) 5 failed; 000.00; toDouble(String, int) 7 failed; ",1; 1; 2345; 5; 1; 5; 5; 2; 1060; 1; 001; 2345; 5; 3; 001; 2345; 5; 1; 4; 1; 001; 2345; 5; 5; 000; 00; 5; 7; 5; 5; 5; 5,True,True
+testToFloatString,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,subtraction,"assertEquals(NumberUtils.toFloat(""-1.2345""), -1.2345f, ""toFloat(String) 1 failed"");
+        assertEquals(1.2345f, NumberUtils.toFloat(""1.2345""), ""toFloat(String) 2 failed"");
+        assertEquals(0.0f, NumberUtils.toFloat(""abc""), ""toFloat(String) 3 failed"");
+        // LANG-1060
+        assertEquals(NumberUtils.toFloat(""-001.2345""), -1.2345f, ""toFloat(String) 4 failed"");
+        assertEquals(1.2345f, NumberUtils.toFloat(""+001.2345""), ""toFloat(String) 5 failed"");
+        assertEquals(1.2345f, NumberUtils.toFloat(""001.2345""), ""toFloat(String) 6 failed"");
+        assertEquals(0f, NumberUtils.toFloat(""000.00""), ""toFloat(String) 7 failed"");
+
+        assertEquals(NumberUtils.toFloat(Float.MAX_VALUE + """"), Float.MAX_VALUE, ""toFloat(Float.MAX_VALUE) failed"");
+        assertEquals(NumberUtils.toFloat(Float.MIN_VALUE + """"), Float.MIN_VALUE, ""toFloat(Float.MIN_VALUE) failed"");
+        assertEquals(0.0f, NumberUtils.toFloat(""""), ""toFloat(empty) failed"");
+        assertEquals(0.0f, NumberUtils.toFloat(null), ""toFloat(null) failed"");",assertEquals\(,-1.2345; toFloat(String) 1 failed; 1.2345; toFloat(String) 2 failed; abc; toFloat(String) 3 failed; -001.2345; toFloat(String) 4 failed; +001.2345; toFloat(String) 5 failed; 001.2345; toFloat(String) 6 failed; 000.00; toFloat(String) 7 failed; ; toFloat(Float.MAX_VALUE) failed; ; toFloat(Float.MIN_VALUE) failed; ; toFloat(empty) failed; toFloat(null) failed,1; 2345; 1; 1; 1; 1; 2345; 2; 0; 3; 1060; 001; 2345; 1; 4; 1; 001; 2345; 5; 1; 001; 2345; 6; 000; 00; 7; 0; 0,True,True
+testToFloatStringF,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,subtraction,"assertEquals(1.2345f, NumberUtils.toFloat(""1.2345"", 5.1f), ""toFloat(String, int) 1 failed"");
+        assertEquals(5.0f, NumberUtils.toFloat(""a"", 5.0f), ""toFloat(String, int) 2 failed"");
+        // LANG-1060
+        assertEquals(5.0f, NumberUtils.toFloat(""-001Z.2345"", 5.0f), ""toFloat(String, int) 3 failed"");
+        assertEquals(5.0f, NumberUtils.toFloat(""+001AB.2345"", 5.0f), ""toFloat(String, int) 4 failed"");
+        assertEquals(5.0f, NumberUtils.toFloat(""001Z.2345"", 5.0f), ""toFloat(String, int) 5 failed"");
+        assertEquals(5.0f, NumberUtils.toFloat("""", 5.0f));
+        assertEquals(5.0f, NumberUtils.toFloat(null, 5.0f));",assertEquals\(,"1.2345; toFloat(String, int) 1 failed; a; toFloat(String, int) 2 failed; -001Z.2345; toFloat(String, int) 3 failed; +001AB.2345; toFloat(String, int) 4 failed; 001Z.2345; toFloat(String, int) 5 failed; ",1; 1; 2345; 5; 1; 5; 5; 2; 1060; 5; 2345; 5; 3; 5; 2345; 5; 4; 5; 2345; 5; 5; 5; 5; 5; 5,True,True
+testReducedFactory_int_int,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\FractionTest.java,integer,subtraction,"Fraction f;
+
+        // zero
+        f = Fraction.getReducedFraction(0, 1);
+        assertEquals(0, f.getNumerator());
+        assertEquals(1, f.getDenominator());
+
+        // normal
+        f = Fraction.getReducedFraction(1, 1);
+        assertEquals(1, f.getNumerator());
+        assertEquals(1, f.getDenominator());
+
+        f = Fraction.getReducedFraction(2, 1);
+        assertEquals(2, f.getNumerator());
+        assertEquals(1, f.getDenominator());
+
+        // improper
+        f = Fraction.getReducedFraction(22, 7);
+        assertEquals(22, f.getNumerator());
+        assertEquals(7, f.getDenominator());
+
+        // negatives
+        f = Fraction.getReducedFraction(-6, 10);
+        assertEquals(-3, f.getNumerator());
+        assertEquals(5, f.getDenominator());
+
+        f = Fraction.getReducedFraction(6, -10);
+        assertEquals(-3, f.getNumerator());
+        assertEquals(5, f.getDenominator());
+
+        f = Fraction.getReducedFraction(-6, -10);
+        assertEquals(3, f.getNumerator());
+        assertEquals(5, f.getDenominator());
+
+        // zero denominator
+        assertThrows(ArithmeticException.class, () -> Fraction.getReducedFraction(1, 0));
+        assertThrows(ArithmeticException.class, () -> Fraction.getReducedFraction(2, 0));
+        assertThrows(ArithmeticException.class, () -> Fraction.getReducedFraction(-3, 0));
+
+        // reduced
+        f = Fraction.getReducedFraction(0, 2);
+        assertEquals(0, f.getNumerator());
+        assertEquals(1, f.getDenominator());
+
+        f = Fraction.getReducedFraction(2, 2);
+        assertEquals(1, f.getNumerator());
+        assertEquals(1, f.getDenominator());
+
+        f = Fraction.getReducedFraction(2, 4);
+        assertEquals(1, f.getNumerator());
+        assertEquals(2, f.getDenominator());
+
+        f = Fraction.getReducedFraction(15, 10);
+        assertEquals(3, f.getNumerator());
+        assertEquals(2, f.getDenominator());
+
+        f = Fraction.getReducedFraction(121, 22);
+        assertEquals(11, f.getNumerator());
+        assertEquals(2, f.getDenominator());
+
+        // Extreme values
+        // OK, can reduce before negating
+        f = Fraction.getReducedFraction(-2, Integer.MIN_VALUE);
+        assertEquals(1, f.getNumerator());
+        assertEquals(-(Integer.MIN_VALUE / 2), f.getDenominator());
+
+        // Can't reduce, negation will throw
+        assertThrows(ArithmeticException.class, () -> Fraction.getReducedFraction(-7, Integer.MIN_VALUE));
+
+        // LANG-662
+        f = Fraction.getReducedFraction(Integer.MIN_VALUE, 2);
+        assertEquals(Integer.MIN_VALUE / 2, f.getNumerator());
+        assertEquals(1, f.getDenominator());",assertEquals\(; assertThrows\(,,0; 1; 0; 1; 1; 1; 1; 1; 2; 1; 2; 1; 22; 7; 22; 7; 6; 10; 3; 5; 6; 10; 3; 5; 6; 10; 3; 5; 1; 0; 2; 0; 3; 0; 0; 2; 0; 1; 2; 2; 1; 1; 2; 4; 1; 2; 15; 10; 3; 2; 121; 22; 11; 2; 2; 1; 2; 7; 662; 2; 2; 1,True,True
+testTruncateLang59,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DateUtilsTest.java,integer,subtraction,"// Set TimeZone to Mountain Time
+        final TimeZone denverZone = TimeZone.getTimeZone(""America/Denver"");
+        TimeZone.setDefault(denverZone);
+        final DateFormat format = new SimpleDateFormat(""yyyy-MM-dd HH:mm:ss.SSS XXX"");
+        format.setTimeZone(denverZone);
+        final Date oct31_01MDT = new Date(1099206000000L);
+        final Date oct31MDT = new Date(oct31_01MDT.getTime() - 3600000L); // - 1 hour
+        final Date oct31_01_02MDT = new Date(oct31_01MDT.getTime() + 120000L); // + 2 minutes
+        final Date oct31_01_02_03MDT = new Date(oct31_01_02MDT.getTime() + 3000L); // + 3 seconds
+        final Date oct31_01_02_03_04MDT = new Date(oct31_01_02_03MDT.getTime() + 4L); // + 4 milliseconds
+        assertEquals(""2004-10-31 00:00:00.000 -06:00"", format.format(oct31MDT), ""Check 00:00:00.000"");
+        assertEquals(""2004-10-31 01:00:00.000 -06:00"", format.format(oct31_01MDT), ""Check 01:00:00.000"");
+        assertEquals(""2004-10-31 01:02:00.000 -06:00"", format.format(oct31_01_02MDT), ""Check 01:02:00.000"");
+        assertEquals(""2004-10-31 01:02:03.000 -06:00"", format.format(oct31_01_02_03MDT), ""Check 01:02:03.000"");
+        assertEquals(""2004-10-31 01:02:03.004 -06:00"", format.format(oct31_01_02_03_04MDT), ""Check 01:02:03.004"");
+        // Demonstrate Problem
+        final Calendar gval = Calendar.getInstance();
+        gval.setTime(new Date(oct31_01MDT.getTime()));
+        gval.set(Calendar.MINUTE, gval.get(Calendar.MINUTE)); // set minutes to the same value
+        assertEquals(gval.getTime().getTime(), oct31_01MDT.getTime() + 3600000L, ""Demonstrate Problem"");
+        // Test Truncate
+        assertEquals(oct31_01_02_03_04MDT, DateUtils.truncate(oct31_01_02_03_04MDT, Calendar.MILLISECOND), ""Truncate Calendar.MILLISECOND"");
+        assertEquals(oct31_01_02_03MDT, DateUtils.truncate(oct31_01_02_03_04MDT, Calendar.SECOND), ""Truncate Calendar.SECOND"");
+        assertEquals(oct31_01_02MDT, DateUtils.truncate(oct31_01_02_03_04MDT, Calendar.MINUTE), ""Truncate Calendar.MINUTE"");
+        assertEquals(oct31_01MDT, DateUtils.truncate(oct31_01_02_03_04MDT, Calendar.HOUR_OF_DAY), ""Truncate Calendar.HOUR_OF_DAY"");
+        assertEquals(oct31_01MDT, DateUtils.truncate(oct31_01_02_03_04MDT, Calendar.HOUR), ""Truncate Calendar.HOUR"");
+        assertEquals(oct31MDT, DateUtils.truncate(oct31_01_02_03_04MDT, Calendar.DATE), ""Truncate Calendar.DATE"");
+        // Test Round (down)
+        assertEquals(oct31_01_02_03_04MDT, DateUtils.round(oct31_01_02_03_04MDT, Calendar.MILLISECOND), ""Round Calendar.MILLISECOND"");
+        assertEquals(oct31_01_02_03MDT, DateUtils.round(oct31_01_02_03_04MDT, Calendar.SECOND), ""Round Calendar.SECOND"");
+        assertEquals(oct31_01_02MDT, DateUtils.round(oct31_01_02_03_04MDT, Calendar.MINUTE), ""Round Calendar.MINUTE"");
+        assertEquals(oct31_01MDT, DateUtils.round(oct31_01_02_03_04MDT, Calendar.HOUR_OF_DAY), ""Round Calendar.HOUR_OF_DAY"");
+        assertEquals(oct31_01MDT, DateUtils.round(oct31_01_02_03_04MDT, Calendar.HOUR), ""Round Calendar.HOUR"");
+        assertEquals(oct31MDT, DateUtils.round(oct31_01_02_03_04MDT, Calendar.DATE), ""Round Calendar.DATE"");",assertEquals\(,America/Denver; yyyy-MM-dd HH:mm:ss.SSS XXX; 2004-10-31 00:00:00.000 -06:00; Check 00:00:00.000; 2004-10-31 01:00:00.000 -06:00; Check 01:00:00.000; 2004-10-31 01:02:00.000 -06:00; Check 01:02:00.000; 2004-10-31 01:02:03.000 -06:00; Check 01:02:03.000; 2004-10-31 01:02:03.004 -06:00; Check 01:02:03.004; Demonstrate Problem; Truncate Calendar.MILLISECOND; Truncate Calendar.SECOND; Truncate Calendar.MINUTE; Truncate Calendar.HOUR_OF_DAY; Truncate Calendar.HOUR; Truncate Calendar.DATE; Round Calendar.MILLISECOND; Round Calendar.SECOND; Round Calendar.MINUTE; Round Calendar.HOUR_OF_DAY; Round Calendar.HOUR; Round Calendar.DATE,1; 2; 3; 4; 2004; 10; 31; 00; 00; 00; 000; 06; 00; 00; 00; 00; 000; 2004; 10; 31; 01; 00; 00; 000; 06; 00; 01; 00; 00; 000; 2004; 10; 31; 01; 02; 00; 000; 06; 00; 01; 02; 00; 000; 2004; 10; 31; 01; 02; 03; 000; 06; 00; 01; 02; 03; 000; 2004; 10; 31; 01; 02; 03; 004; 06; 00; 01; 02; 03; 004,True,True
+testLang538,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastDatePrinterTest.java,integer,subtraction,"// more commonly constructed with: cal = new GregorianCalendar(2009, 9, 16, 8, 42, 16)
+        // for the unit test to work in any time zone, constructing with GMT-8 rather than default locale time zone
+        final GregorianCalendar cal = new GregorianCalendar(TimeZone.getTimeZone(""GMT-8""));
+        cal.clear();
+        cal.set(2009, Calendar.OCTOBER, 16, 8, 42, 16);
+
+        final DatePrinter format = getInstance(""yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"", TimeZones.GMT);
+        assertEquals(""2009-10-16T16:42:16.000Z"", format.format(cal.getTime()), ""dateTime"");
+        assertEquals(""2009-10-16T16:42:16.000Z"", format.format(cal), ""dateTime"");",assertEquals\(,GMT-8; yyyy-MM-dd'T'HH:mm:ss.SSS'Z'; 2009-10-16T16:42:16.000Z; dateTime; 2009-10-16T16:42:16.000Z; dateTime,2009; 9; 16; 8; 42; 16; 8; 8; 2009; 16; 8; 42; 16; 2009; 10; 42; 16; 2009; 10; 42; 16,False,True
+testShortDateStyleWithLocales,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastDatePrinterTest.java,integer,subtraction,"final Locale usLocale = Locale.US;
+        final Locale swedishLocale = new Locale(""sv"", ""SE"");
+        final Calendar cal = Calendar.getInstance();
+        cal.set(2004, Calendar.FEBRUARY, 3);
+        DatePrinter fdf = getDateInstance(FastDateFormat.SHORT, usLocale);
+        assertEquals(""2/3/04"", fdf.format(cal));
+
+        fdf = getDateInstance(FastDateFormat.SHORT, swedishLocale);
+        assertEquals(""2004-02-03"", fdf.format(cal));",assertEquals\(,sv; SE; 2/3/04; 2004-02-03,2004; 3; 2; 3; 04; 2004; 02; 03,False,True
+testCaseInsensitiveStartsWithAny,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringsTest.java,integer,subtraction,"// LANG-1682
+        assertFalse(Strings.CI.startsWithAny(null, (String[]) null));
+        assertFalse(Strings.CI.startsWithAny(null, ""aBc""));
+        assertFalse(Strings.CI.startsWithAny(""AbCxYz"", (String[]) null));
+        assertFalse(Strings.CI.startsWithAny(""AbCxYz""));
+        assertTrue(Strings.CI.startsWithAny(""AbCxYz"", ""aBc""));
+        assertTrue(Strings.CI.startsWithAny(""AbCxYz"", null, ""XyZ"", ""aBc""));
+        assertFalse(Strings.CI.startsWithAny(""AbCxYz"", null, ""XyZ"", ""aBcD""));
+        assertTrue(Strings.CI.startsWithAny(""AbCxYz"", """"));
+        assertTrue(Strings.CI.startsWithAny(""abcxyz"", null, ""XyZ"", ""ABCX""));
+        assertTrue(Strings.CI.startsWithAny(""ABCXYZ"", null, ""XyZ"", ""abc""));
+
+        assertTrue(Strings.CI.startsWithAny(""AbCxYz"", new StringBuilder(""XyZ""), new StringBuffer(""aBc"")));
+        assertTrue(Strings.CI.startsWithAny(new StringBuffer(""AbCxYz""), new StringBuilder(""XyZ""), new StringBuffer(""abc"")));",assertTrue\(; assertFalse\(,aBc; AbCxYz; AbCxYz; AbCxYz; aBc; AbCxYz; XyZ; aBc; AbCxYz; XyZ; aBcD; AbCxYz; ; abcxyz; XyZ; ABCX; ABCXYZ; XyZ; abc; AbCxYz; XyZ; aBc; AbCxYz; XyZ; abc,1682,True,True
+shouldThrowIllegalArgumentExceptionWhenStringDoesNotMatchPattern,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ValidateTest.java,integer,subtraction,"final IllegalArgumentException ex = assertIllegalArgumentException(() -> Validate.matchesPattern(""hi"", ""[0-9]*"", ""MSG""));
+                assertEquals(""MSG"", ex.getMessage());",assertEquals\(,hi; [0-9]*; MSG; MSG,0; 9,True,True
+shouldThrowIllegalArgumentExceptionWithDefaultMessageWhenStringDoesNotMatchPattern,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ValidateTest.java,integer,subtraction,"final IllegalArgumentException ex = assertIllegalArgumentException(() -> Validate.matchesPattern(""hi"", ""[0-9]*""));
+                assertEquals(""The string hi does not match the pattern [0-9]*"", ex.getMessage());",assertEquals\(,hi; [0-9]*; The string hi does not match the pattern [0-9]*,0; 9; 0; 9,True,True
+testToStringCustom,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\tuple\TripleTest.java,integer,subtraction,"final Calendar date = Calendar.getInstance();
+        date.set(2011, Calendar.APRIL, 25);
+        final Triple<String, String, Calendar> triple = Triple.of(""DOB"", ""string"", date);
+        assertEquals(""Test created on 04-25-2011"", triple.toString(""Test created on %3$tm-%3$td-%3$tY""));",assertEquals\(,DOB; string; Test created on 04-25-2011; Test created on %3$tm-%3$td-%3$tY,2011; 25; 04; 25; 2011; 3; 3; 3,False,True
+testGetAllThreadGroupsDoesNotReturnNull,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ThreadUtilsTest.java,integer,subtraction,"// LANG-1706 getAllThreadGroups and findThreadGroups should not return null items
+        final Collection<ThreadGroup> threads = ThreadUtils.getAllThreadGroups();
+        assertEquals(0, threads.stream().filter(Objects::isNull).count());",assertEquals\(,,1706; 0,True,True
+testGetAllThreadsDoesNotReturnNull,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ThreadUtilsTest.java,integer,subtraction,"// LANG-1706 getAllThreads and findThreads should not return null items
+        final Collection<Thread> threads = ThreadUtils.getAllThreads();
+        assertEquals(0, threads.stream().filter(Objects::isNull).count());",assertEquals\(,,1706; 0,True,True
+test_getPackageName_Class,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ClassUtilsTest.java,integer,subtraction,"assertEquals(""java.lang"", ClassUtils.getPackageName(String.class));
+        assertEquals(""java.util"", ClassUtils.getPackageName(Map.Entry.class));
+        assertEquals("""", ClassUtils.getPackageName((Class<?>) null));
+        // LANG-535
+        assertEquals(""java.lang"", ClassUtils.getPackageName(String[].class));
+        // Primitive Arrays
+        assertEquals("""", ClassUtils.getPackageName(boolean[].class));
+        assertEquals("""", ClassUtils.getPackageName(byte[].class));
+        assertEquals("""", ClassUtils.getPackageName(char[].class));
+        assertEquals("""", ClassUtils.getPackageName(short[].class));
+        assertEquals("""", ClassUtils.getPackageName(int[].class));
+        assertEquals("""", ClassUtils.getPackageName(long[].class));
+        assertEquals("""", ClassUtils.getPackageName(float[].class));
+        assertEquals("""", ClassUtils.getPackageName(double[].class));
+        // Arrays of arrays of ...
+        assertEquals(""java.lang"", ClassUtils.getPackageName(String[][].class));
+        assertEquals(""java.lang"", ClassUtils.getPackageName(String[][][].class));
+        assertEquals(""java.lang"", ClassUtils.getPackageName(String[][][][].class));
+        // On-the-fly types
+        final class Named {
+            // empty",assertEquals\(,java.lang; java.util; ; java.lang; ; ; ; ; ; ; ; ; java.lang; java.lang; java.lang,535,True,True
+test_getShortClassName_Class,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ClassUtilsTest.java,integer,subtraction,"assertEquals(""ClassUtils"", ClassUtils.getShortClassName(ClassUtils.class));
+        assertEquals(""Map.Entry"", ClassUtils.getShortClassName(Map.Entry.class));
+        assertEquals("""", ClassUtils.getShortClassName((Class<?>) null));
+
+        // LANG-535
+        assertEquals(""String[]"", ClassUtils.getShortClassName(String[].class));
+        assertEquals(""Map.Entry[]"", ClassUtils.getShortClassName(Map.Entry[].class));
+
+        // Primitives
+        assertEquals(""boolean"", ClassUtils.getShortClassName(boolean.class));
+        assertEquals(""byte"", ClassUtils.getShortClassName(byte.class));
+        assertEquals(""char"", ClassUtils.getShortClassName(char.class));
+        assertEquals(""short"", ClassUtils.getShortClassName(short.class));
+        assertEquals(""int"", ClassUtils.getShortClassName(int.class));
+        assertEquals(""long"", ClassUtils.getShortClassName(long.class));
+        assertEquals(""float"", ClassUtils.getShortClassName(float.class));
+        assertEquals(""double"", ClassUtils.getShortClassName(double.class));
+
+        // Primitive Arrays
+        assertEquals(""boolean[]"", ClassUtils.getShortClassName(boolean[].class));
+        assertEquals(""byte[]"", ClassUtils.getShortClassName(byte[].class));
+        assertEquals(""char[]"", ClassUtils.getShortClassName(char[].class));
+        assertEquals(""short[]"", ClassUtils.getShortClassName(short[].class));
+        assertEquals(""int[]"", ClassUtils.getShortClassName(int[].class));
+        assertEquals(""long[]"", ClassUtils.getShortClassName(long[].class));
+        assertEquals(""float[]"", ClassUtils.getShortClassName(float[].class));
+        assertEquals(""double[]"", ClassUtils.getShortClassName(double[].class));
+
+        // Arrays of arrays of ...
+        assertEquals(""String[][]"", ClassUtils.getShortClassName(String[][].class));
+        assertEquals(""String[][][]"", ClassUtils.getShortClassName(String[][][].class));
+        assertEquals(""String[][][][]"", ClassUtils.getShortClassName(String[][][][].class));
+
+        // Inner types
+        final class Named {
+            // empty",assertEquals\(,ClassUtils; Map.Entry; ; String[]; Map.Entry[]; boolean; byte; char; short; int; long; float; double; boolean[]; byte[]; char[]; short[]; int[]; long[]; float[]; double[]; String[][]; String[][][]; String[][][][],535,True,True
+test_getSimpleName_Class,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ClassUtilsTest.java,integer,subtraction,"assertEquals(""ClassUtils"", ClassUtils.getSimpleName(ClassUtils.class));
+        assertEquals(""Entry"", ClassUtils.getSimpleName(Map.Entry.class));
+        assertEquals("""", ClassUtils.getSimpleName(null));
+
+        // LANG-535
+        assertEquals(""String[]"", ClassUtils.getSimpleName(String[].class));
+        assertEquals(""Entry[]"", ClassUtils.getSimpleName(Map.Entry[].class));
+
+        // Primitives
+        assertEquals(""boolean"", ClassUtils.getSimpleName(boolean.class));
+        assertEquals(""byte"", ClassUtils.getSimpleName(byte.class));
+        assertEquals(""char"", ClassUtils.getSimpleName(char.class));
+        assertEquals(""short"", ClassUtils.getSimpleName(short.class));
+        assertEquals(""int"", ClassUtils.getSimpleName(int.class));
+        assertEquals(""long"", ClassUtils.getSimpleName(long.class));
+        assertEquals(""float"", ClassUtils.getSimpleName(float.class));
+        assertEquals(""double"", ClassUtils.getSimpleName(double.class));
+
+        // Primitive Arrays
+        assertEquals(""boolean[]"", ClassUtils.getSimpleName(boolean[].class));
+        assertEquals(""byte[]"", ClassUtils.getSimpleName(byte[].class));
+        assertEquals(""char[]"", ClassUtils.getSimpleName(char[].class));
+        assertEquals(""short[]"", ClassUtils.getSimpleName(short[].class));
+        assertEquals(""int[]"", ClassUtils.getSimpleName(int[].class));
+        assertEquals(""long[]"", ClassUtils.getSimpleName(long[].class));
+        assertEquals(""float[]"", ClassUtils.getSimpleName(float[].class));
+        assertEquals(""double[]"", ClassUtils.getSimpleName(double[].class));
+
+        // Arrays of arrays of ...
+        assertEquals(""String[][]"", ClassUtils.getSimpleName(String[][].class));
+        assertEquals(""String[][][]"", ClassUtils.getSimpleName(String[][][].class));
+        assertEquals(""String[][][][]"", ClassUtils.getSimpleName(String[][][][].class));
+
+        // On-the-fly types
+        final class Named {
+            // empty",assertEquals\(,ClassUtils; Entry; ; String[]; Entry[]; boolean; byte; char; short; int; long; float; double; boolean[]; byte[]; char[]; short[]; int[]; long[]; float[]; double[]; String[][]; String[][][]; String[][][][],535,True,True
+testIsAsciiPrintable_String,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsIsTest.java,integer,subtraction,"assertFalse(StringUtils.isAsciiPrintable(null));
+        assertTrue(StringUtils.isAsciiPrintable(""""));
+        assertTrue(StringUtils.isAsciiPrintable("" ""));
+        assertTrue(StringUtils.isAsciiPrintable(""a""));
+        assertTrue(StringUtils.isAsciiPrintable(""A""));
+        assertTrue(StringUtils.isAsciiPrintable(""1""));
+        assertTrue(StringUtils.isAsciiPrintable(""Ceki""));
+        assertTrue(StringUtils.isAsciiPrintable(""!ab2c~""));
+        assertTrue(StringUtils.isAsciiPrintable(""1000""));
+        assertTrue(StringUtils.isAsciiPrintable(""10 00""));
+        assertFalse(StringUtils.isAsciiPrintable(""10\t00""));
+        assertTrue(StringUtils.isAsciiPrintable(""10.00""));
+        assertTrue(StringUtils.isAsciiPrintable(""10,00""));
+        assertTrue(StringUtils.isAsciiPrintable(""!ab-c~""));
+        assertTrue(StringUtils.isAsciiPrintable(""hkHK=Hik6i?UGH_KJgU7.tUJgKJ*GI87GI,kug""));
+        assertTrue(StringUtils.isAsciiPrintable(""\u0020""));
+        assertTrue(StringUtils.isAsciiPrintable(""\u0021""));
+        assertTrue(StringUtils.isAsciiPrintable(""\u007e""));
+        assertFalse(StringUtils.isAsciiPrintable(""\u007f""));
+        assertTrue(StringUtils.isAsciiPrintable(""G?lc?""));
+        assertTrue(StringUtils.isAsciiPrintable(""=?iso-8859-1?Q?G=FClc=FC?=""));
+        assertFalse(StringUtils.isAsciiPrintable(""G\u00fclc\u00fc""));",assertTrue\(; assertFalse\(,";  ; a; A; 1; Ceki; !ab2c~; 1000; 10 00; 10\t00; 10.00; 10,00; !ab-c~; hkHK=Hik6i?UGH_KJgU7.tUJgKJ*GI87GI,kug; \u0020; \u0021; \u007e; \u007f; G?lc?; =?iso-8859-1?Q?G=FClc=FC?=; G\u00fclc\u00fc",1; 1000; 10; 00; 10; 10; 00; 10; 00; 8859; 1,True,True
+testObjectRecursiveGenericString,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\EqualsBuilderTest.java,integer,subtraction,"// Note: Do not use literals, because string literals are always mapped by same object (internal() of String))!
+        final String s1A = String.valueOf(1);
+        final TestRecursiveGenericObject<String> o1A = new TestRecursiveGenericObject<>(s1A);
+        final TestRecursiveGenericObject<String> o1B = new TestRecursiveGenericObject<>(String.valueOf(1));
+        final TestRecursiveGenericObject<String> o2 = new TestRecursiveGenericObject<>(String.valueOf(2));
+
+        // To trigger bug reported in LANG-1356, call hashCode only on string in instance o1_a
+        s1A.hashCode();
+
+        assertTrue(new EqualsBuilder().setTestRecursive(true).append(o1A, o1B).isEquals());
+        assertTrue(new EqualsBuilder().setTestRecursive(true).append(o1B, o1A).isEquals());
+
+        assertFalse(new EqualsBuilder().setTestRecursive(true).append(o1B, o2).isEquals());",assertTrue\(; assertFalse\(,,1; 1; 2; 1356,False,True
+testToLocale_1Part,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\LocaleUtilsTest.java,integer,subtraction,"assertNull(LocaleUtils.toLocale((String) null));
+        assertValidToLocale(""us"");
+        assertValidToLocale(""fr"");
+        assertValidToLocale(""de"");
+        assertValidToLocale(""zh"");
+        // Valid format but lang doesn't exist, should make instance anyway
+        assertValidToLocale(""qq"");
+        // LANG-941: JDK 8 introduced the empty locale as one of the default locales
+        assertValidToLocale("""");
+        assertIllegalArgumentException(() -> LocaleUtils.toLocale(""Us""), ""Should fail if not lowercase"");
+        assertIllegalArgumentException(() -> LocaleUtils.toLocale(""uS""), ""Should fail if not lowercase"");
+        assertIllegalArgumentException(() -> LocaleUtils.toLocale(""u#""), ""Should fail if not lowercase"");
+        assertIllegalArgumentException(() -> LocaleUtils.toLocale(""u""), ""Must be 2 chars if less than 5"");
+        assertIllegalArgumentException(() -> LocaleUtils.toLocale(""uu_U""), ""Must be 2 chars if less than 5"");",assertNull\(,us; fr; de; zh; qq; ; Us; Should fail if not lowercase; uS; Should fail if not lowercase; u#; Should fail if not lowercase; u; Must be 2 chars if less than 5; uu_U; Must be 2 chars if less than 5,941; 8; 2; 5; 2; 5,True,True
+testReplacePattern,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\RegExUtilsTest.java,integer,subtraction,"assertNull(RegExUtils.replacePattern((CharSequence) null, """", """"));
+        assertEquals(""any"", RegExUtils.replacePattern((CharSequence) ""any"", (String) null, """"));
+        assertEquals(""any"", RegExUtils.replacePattern((CharSequence) ""any"", """", null));
+
+        assertEquals(""zzz"", RegExUtils.replacePattern((CharSequence) """", """", ""zzz""));
+        assertEquals(""zzz"", RegExUtils.replacePattern((CharSequence) """", "".*"", ""zzz""));
+        assertEquals("""", RegExUtils.replacePattern((CharSequence) """", "".+"", ""zzz""));
+
+        assertEquals(""z"", RegExUtils.replacePattern((CharSequence) ""<__>\n<__>"", ""<.*>"", ""z""));
+        assertEquals(""z"", RegExUtils.replacePattern((CharSequence) ""<__>\\n<__>"", ""<.*>"", ""z""));
+        assertEquals(""X"", RegExUtils.replacePattern((CharSequence) ""<A>\nxy\n</A>"", ""<A>.*</A>"", ""X""));
+
+        assertEquals(""ABC___123"", RegExUtils.replacePattern((CharSequence) ""ABCabc123"", ""[a-z]"", ""_""));
+        assertEquals(""ABC_123"", RegExUtils.replacePattern((CharSequence) ""ABCabc123"", ""[^A-Z0-9]+"", ""_""));
+        assertEquals(""ABC123"", RegExUtils.replacePattern((CharSequence) ""ABCabc123"", ""[^A-Z0-9]+"", """"));
+        assertEquals(""Lorem_ipsum_dolor_sit"", RegExUtils.replacePattern((CharSequence) ""Lorem ipsum  dolor   sit"", ""( +)([a-z]+)"", ""_$2""));",assertEquals\(; assertNull\(,; ; any; any; ; any; any; ; zzz; ; ; zzz; zzz; ; .*; zzz; ; ; .+; zzz; z; <__>\n<__>; <.*>; z; z; <__>\\n<__>; <.*>; z; X; <A>\nxy\n</A>; <A>.*</A>; X; ABC___123; ABCabc123; [a-z]; _; ABC_123; ABCabc123; [^A-Z0-9]+; _; ABC123; ABCabc123; [^A-Z0-9]+; ; Lorem_ipsum_dolor_sit; Lorem ipsum  dolor   sit; ( +)([a-z]+); _$2,9; 9; 2,True,True
+testReplacePatternDeprecated,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\RegExUtilsTest.java,integer,subtraction,"assertNull(RegExUtils.replacePattern(null, """", """"));
+        assertEquals(""any"", RegExUtils.replacePattern(""any"", (String) null, """"));
+        assertEquals(""any"", RegExUtils.replacePattern(""any"", """", null));
+
+        assertEquals(""zzz"", RegExUtils.replacePattern("""", """", ""zzz""));
+        assertEquals(""zzz"", RegExUtils.replacePattern("""", "".*"", ""zzz""));
+        assertEquals("""", RegExUtils.replacePattern("""", "".+"", ""zzz""));
+
+        assertEquals(""z"", RegExUtils.replacePattern(""<__>\n<__>"", ""<.*>"", ""z""));
+        assertEquals(""z"", RegExUtils.replacePattern(""<__>\\n<__>"", ""<.*>"", ""z""));
+        assertEquals(""X"", RegExUtils.replacePattern(""<A>\nxy\n</A>"", ""<A>.*</A>"", ""X""));
+
+        assertEquals(""ABC___123"", RegExUtils.replacePattern(""ABCabc123"", ""[a-z]"", ""_""));
+        assertEquals(""ABC_123"", RegExUtils.replacePattern(""ABCabc123"", ""[^A-Z0-9]+"", ""_""));
+        assertEquals(""ABC123"", RegExUtils.replacePattern(""ABCabc123"", ""[^A-Z0-9]+"", """"));
+        assertEquals(""Lorem_ipsum_dolor_sit"", RegExUtils.replacePattern(""Lorem ipsum  dolor   sit"", ""( +)([a-z]+)"", ""_$2""));",assertEquals\(; assertNull\(,; ; any; any; ; any; any; ; zzz; ; ; zzz; zzz; ; .*; zzz; ; ; .+; zzz; z; <__>\n<__>; <.*>; z; z; <__>\\n<__>; <.*>; z; X; <A>\nxy\n</A>; <A>.*</A>; X; ABC___123; ABCabc123; [a-z]; _; ABC_123; ABCabc123; [^A-Z0-9]+; _; ABC123; ABCabc123; [^A-Z0-9]+; ; Lorem_ipsum_dolor_sit; Lorem ipsum  dolor   sit; ( +)([a-z]+); _$2,9; 9; 2,True,True
+testHoursOfMonthWithCalendar,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DateUtilsFragmentTest.java,integer,subtraction,"final long testResult = DateUtils.getFragmentInHours(aCalendar, Calendar.MONTH);
+        assertEquals(hours + (days - 1) * DateUtils.MILLIS_PER_DAY / DateUtils.MILLIS_PER_HOUR, testResult);",assertEquals\(,,1,False,True
+testHoursOfMonthWithDate,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DateUtilsFragmentTest.java,integer,subtraction,"final long testResult = DateUtils.getFragmentInHours(aDate, Calendar.MONTH);
+        assertEquals(hours + (days - 1) * DateUtils.MILLIS_PER_DAY / DateUtils.MILLIS_PER_HOUR, testResult);",assertEquals\(,,1,False,True
+testMinutesOfMonthWithCalendar,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DateUtilsFragmentTest.java,integer,subtraction,"final long testResult = DateUtils.getFragmentInMinutes(aCalendar, Calendar.MONTH);
+        assertEquals(minutes + (hours * DateUtils.MILLIS_PER_HOUR + (days - 1) * DateUtils.MILLIS_PER_DAY) / DateUtils.MILLIS_PER_MINUTE, testResult);",assertEquals\(,,1,True,True
+testMinutesOfMonthWithDate,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DateUtilsFragmentTest.java,integer,subtraction,"final long testResult = DateUtils.getFragmentInMinutes(aDate, Calendar.MONTH);
+        assertEquals(minutes + (hours * DateUtils.MILLIS_PER_HOUR + (days - 1) * DateUtils.MILLIS_PER_DAY) / DateUtils.MILLIS_PER_MINUTE, testResult);",assertEquals\(,,1,True,True
+testDeleteWhitespace_String,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsTest.java,integer,subtraction,"assertNull(StringUtils.deleteWhitespace(null));
+        assertEquals("""", StringUtils.deleteWhitespace(""""));
+        assertEquals("""", StringUtils.deleteWhitespace(""  \u000C  \t\t\u001F\n\n \u000B  ""));
+        assertEquals("""", StringUtils.deleteWhitespace(StringUtilsTest.WHITESPACE));
+        assertEquals(StringUtilsTest.NON_WHITESPACE, StringUtils.deleteWhitespace(StringUtilsTest.NON_WHITESPACE));
+        // Note: u-2007 and u-000A both cause problems in the source code
+        // it should ignore 2007 but delete 000A
+        assertEquals(""\u00A0\u202F"", StringUtils.deleteWhitespace(""  \u00A0  \t\t\n\n \u202F  ""));
+        assertEquals(""\u00A0\u202F"", StringUtils.deleteWhitespace(""\u00A0\u202F""));
+        assertEquals(""test"", StringUtils.deleteWhitespace(""\u000Bt  \t\n\u0009e\rs\n\n   \tt""));",assertEquals\(; assertNull\(,; ; ;   \u000C  \t\t\u001F\n\n \u000B  ; ; \u00A0\u202F;   \u00A0  \t\t\n\n \u202F  ; \u00A0\u202F; \u00A0\u202F; test; \u000Bt  \t\n\u0009e\rs\n\n   \tt,2007; 2007,True,True
+testEscapeSurrogatePairs,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsTest.java,integer,subtraction,"assertEquals(""\uD83D\uDE30"", StringEscapeUtils.escapeCsv(""\uD83D\uDE30""));
+        // Examples from https://en.wikipedia.org/wiki/UTF-16
+        assertEquals(""\uD800\uDC00"", StringEscapeUtils.escapeCsv(""\uD800\uDC00""));
+        assertEquals(""\uD834\uDD1E"", StringEscapeUtils.escapeCsv(""\uD834\uDD1E""));
+        assertEquals(""\uDBFF\uDFFD"", StringEscapeUtils.escapeCsv(""\uDBFF\uDFFD""));
+        assertEquals(""\uDBFF\uDFFD"", StringEscapeUtils.escapeHtml3(""\uDBFF\uDFFD""));
+        assertEquals(""\uDBFF\uDFFD"", StringEscapeUtils.escapeHtml4(""\uDBFF\uDFFD""));
+        assertEquals(""\uDBFF\uDFFD"", StringEscapeUtils.escapeXml(""\uDBFF\uDFFD""));",assertEquals\(,\uD83D\uDE30; \uD83D\uDE30; \uD800\uDC00; \uD800\uDC00; \uD834\uDD1E; \uD834\uDD1E; \uDBFF\uDFFD; \uDBFF\uDFFD; \uDBFF\uDFFD; \uDBFF\uDFFD; \uDBFF\uDFFD; \uDBFF\uDFFD; \uDBFF\uDFFD; \uDBFF\uDFFD,16,False,True
+testEscapeSurrogatePairsLang858,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsTest.java,integer,subtraction,"assertEquals(""\\uDBFF\\uDFFD"", StringEscapeUtils.escapeJava(""\uDBFF\uDFFD""));       //fail LANG-858
+        assertEquals(""\\uDBFF\\uDFFD"", StringEscapeUtils.escapeEcmaScript(""\uDBFF\uDFFD"")); //fail LANG-858",assertEquals\(,\\uDBFF\\uDFFD; \uDBFF\uDFFD; \\uDBFF\\uDFFD; \uDBFF\uDFFD,858; 858,False,True
+testGetDigits,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsTest.java,integer,subtraction,"assertNull(StringUtils.getDigits(null));
+        assertEquals("""", StringUtils.getDigits(""""));
+        assertEquals("""", StringUtils.getDigits(""abc""));
+        assertEquals(""1000"", StringUtils.getDigits(""1000$""));
+        assertEquals(""12345"", StringUtils.getDigits(""123password45""));
+        assertEquals(""5417543010"", StringUtils.getDigits(""(541) 754-3010""));
+        assertEquals(""\u0967\u0968\u0969"", StringUtils.getDigits(""\u0967\u0968\u0969""));",assertEquals\(; assertNull\(,; ; ; abc; 1000; 1000$; 12345; 123password45; 5417543010; (541) 754-3010; \u0967\u0968\u0969; \u0967\u0968\u0969,1000; 1000; 12345; 5417543010; 541; 754; 3010,True,True
+testJoin_ArrayCharSeparator,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsTest.java,integer,subtraction,"assertNull(StringUtils.join((Object[]) null, ','));
+        assertEquals(TEXT_LIST_CHAR, StringUtils.join(ARRAY_LIST, SEPARATOR_CHAR));
+        assertEquals("""", StringUtils.join(EMPTY_ARRAY_LIST, SEPARATOR_CHAR));
+        assertEquals("";;foo"", StringUtils.join(MIXED_ARRAY_LIST, SEPARATOR_CHAR));
+        assertEquals(""foo;2"", StringUtils.join(MIXED_TYPE_LIST, SEPARATOR_CHAR));
+
+        assertNull(StringUtils.join((Object[]) null, ',', 0, 1));
+        assertEquals(""/"", StringUtils.join(MIXED_ARRAY_LIST, '/', 0, MIXED_ARRAY_LIST.length - 1));
+        assertEquals(""foo"", StringUtils.join(MIXED_TYPE_LIST, '/', 0, 1));
+        assertEquals(""null"", StringUtils.join(NULL_TO_STRING_LIST, '/', 0, 1));
+        assertEquals(""foo/2"", StringUtils.join(MIXED_TYPE_LIST, '/', 0, 2));
+        assertEquals(""2"", StringUtils.join(MIXED_TYPE_LIST, '/', 1, 2));
+        assertEquals("""", StringUtils.join(MIXED_TYPE_LIST, '/', 2, 1));",assertEquals\(; assertNull\(,; ;;foo; foo;2; /; foo; null; foo/2; 2; ,2; 0; 1; 0; 1; 0; 1; 0; 1; 2; 0; 2; 2; 1; 2; 2; 1,True,True
+testJoin_ArrayString_EmptyDelimiter,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsTest.java,integer,subtraction,"assertNull(StringUtils.join((Object[]) null, null));
+        assertEquals(TEXT_LIST_NOSEP, StringUtils.join(ARRAY_LIST, null));
+        assertEquals(TEXT_LIST_NOSEP, StringUtils.join(ARRAY_LIST, """"));
+
+        assertEquals("""", StringUtils.join(NULL_ARRAY_LIST, null));
+
+        assertEquals("""", StringUtils.join(EMPTY_ARRAY_LIST, null));
+        assertEquals("""", StringUtils.join(EMPTY_ARRAY_LIST, """"));
+
+        assertEquals("""", StringUtils.join(MIXED_ARRAY_LIST, """", 0, MIXED_ARRAY_LIST.length - 1));",assertEquals\(; assertNull\(,; ; ; ; ; ; ,0; 1,True,True
+testRemoveIgnoreCase_String,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsTest.java,integer,subtraction,"// StringUtils.removeIgnoreCase(null, *) = null
+        assertNull(StringUtils.removeIgnoreCase(null, null));
+        assertNull(StringUtils.removeIgnoreCase(null, """"));
+        assertNull(StringUtils.removeIgnoreCase(null, ""a""));
+
+        // StringUtils.removeIgnoreCase("""", *) = """"
+        assertEquals("""", StringUtils.removeIgnoreCase("""", null));
+        assertEquals("""", StringUtils.removeIgnoreCase("""", """"));
+        assertEquals("""", StringUtils.removeIgnoreCase("""", ""a""));
+
+        // StringUtils.removeIgnoreCase(*, null) = *
+        assertNull(StringUtils.removeIgnoreCase(null, null));
+        assertEquals("""", StringUtils.removeIgnoreCase("""", null));
+        assertEquals(""a"", StringUtils.removeIgnoreCase(""a"", null));
+
+        // StringUtils.removeIgnoreCase(*, """") = *
+        assertNull(StringUtils.removeIgnoreCase(null, """"));
+        assertEquals("""", StringUtils.removeIgnoreCase("""", """"));
+        assertEquals(""a"", StringUtils.removeIgnoreCase(""a"", """"));
+
+        // StringUtils.removeIgnoreCase(""queued"", ""ue"") = ""qd""
+        assertEquals(""qd"", StringUtils.removeIgnoreCase(""queued"", ""ue""));
+
+        // StringUtils.removeIgnoreCase(""queued"", ""zz"") = ""queued""
+        assertEquals(""queued"", StringUtils.removeIgnoreCase(""queued"", ""zz""));
+
+        // IgnoreCase
+        // StringUtils.removeIgnoreCase(""quEUed"", ""UE"") = ""qd""
+        assertEquals(""qd"", StringUtils.removeIgnoreCase(""quEUed"", ""UE""));
+
+        // StringUtils.removeIgnoreCase(""queued"", ""zZ"") = ""queued""
+        assertEquals(""queued"", StringUtils.removeIgnoreCase(""queued"", ""zZ""));
+
+        // StringUtils.removeIgnoreCase(""\u0130x"", ""x"") = ""\u0130""
+        assertEquals(""\u0130"", StringUtils.removeIgnoreCase(""\u0130x"", ""x""));
+
+        // LANG-1453
+        StringUtils.removeIgnoreCase(""İa"", ""a"");",assertEquals\(; assertNull\(,; a; ; ; ; ; ; ; ; ; ; a; ; ; a; a; ; ; ; ; ; a; a; ; queued; ue; qd; qd; queued; ue; queued; zz; queued; queued; queued; zz; quEUed; UE; qd; qd; quEUed; UE; queued; zZ; queued; queued; queued; zZ; \u0130x; x; \u0130; \u0130; \u0130x; x; İa; a,1453,True,True
+testReplacePattern_StringStringString,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsTest.java,integer,subtraction,"assertNull(StringUtils.replacePattern(null, """", """"));
+        assertEquals(""any"", StringUtils.replacePattern(""any"", null, """"));
+        assertEquals(""any"", StringUtils.replacePattern(""any"", """", null));
+
+        assertEquals(""zzz"", StringUtils.replacePattern("""", """", ""zzz""));
+        assertEquals(""zzz"", StringUtils.replacePattern("""", "".*"", ""zzz""));
+        assertEquals("""", StringUtils.replacePattern("""", "".+"", ""zzz""));
+
+        assertEquals(""z"", StringUtils.replacePattern(""<__>\n<__>"", ""<.*>"", ""z""));
+        assertEquals(""z"", StringUtils.replacePattern(""<__>\\n<__>"", ""<.*>"", ""z""));
+        assertEquals(""X"", StringUtils.replacePattern(""<A>\nxy\n</A>"", ""<A>.*</A>"", ""X""));
+
+        assertEquals(""ABC___123"", StringUtils.replacePattern(""ABCabc123"", ""[a-z]"", ""_""));
+        assertEquals(""ABC_123"", StringUtils.replacePattern(""ABCabc123"", ""[^A-Z0-9]+"", ""_""));
+        assertEquals(""ABC123"", StringUtils.replacePattern(""ABCabc123"", ""[^A-Z0-9]+"", """"));
+        assertEquals(""Lorem_ipsum_dolor_sit"",
+                     StringUtils.replacePattern(""Lorem ipsum  dolor   sit"", ""( +)([a-z]+)"", ""_$2""));",assertEquals\(; assertNull\(,; ; any; any; ; any; any; ; zzz; ; ; zzz; zzz; ; .*; zzz; ; ; .+; zzz; z; <__>\n<__>; <.*>; z; z; <__>\\n<__>; <.*>; z; X; <A>\nxy\n</A>; <A>.*</A>; X; ABC___123; ABCabc123; [a-z]; _; ABC_123; ABCabc123; [^A-Z0-9]+; _; ABC123; ABCabc123; [^A-Z0-9]+; ; Lorem_ipsum_dolor_sit; Lorem ipsum  dolor   sit; ( +)([a-z]+); _$2,9; 9; 2,True,True
+testUnescapeSurrogatePairs,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsTest.java,integer,subtraction,"assertEquals(""\uD83D\uDE30"", StringEscapeUtils.unescapeCsv(""\uD83D\uDE30""));
+        // Examples from https://en.wikipedia.org/wiki/UTF-16
+        assertEquals(""\uD800\uDC00"", StringEscapeUtils.unescapeCsv(""\uD800\uDC00""));
+        assertEquals(""\uD834\uDD1E"", StringEscapeUtils.unescapeCsv(""\uD834\uDD1E""));
+        assertEquals(""\uDBFF\uDFFD"", StringEscapeUtils.unescapeCsv(""\uDBFF\uDFFD""));
+        assertEquals(""\uDBFF\uDFFD"", StringEscapeUtils.unescapeHtml3(""\uDBFF\uDFFD""));
+        assertEquals(""\uDBFF\uDFFD"", StringEscapeUtils.unescapeHtml4(""\uDBFF\uDFFD""));",assertEquals\(,\uD83D\uDE30; \uD83D\uDE30; \uD800\uDC00; \uD800\uDC00; \uD834\uDD1E; \uD834\uDD1E; \uDBFF\uDFFD; \uDBFF\uDFFD; \uDBFF\uDFFD; \uDBFF\uDFFD; \uDBFF\uDFFD; \uDBFF\uDFFD,16,False,True
+testCollectStrings1Arg,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\stream\LangCollectorsTest.java,integer,subtraction,"assertEquals("""", join1());
+        assertEquals(""1"", join1(""1""));
+        assertEquals(""1-2"", join1(""1"", ""2""));
+        assertEquals(""1-2-3"", join1(""1"", ""2"", ""3""));
+        assertEquals(""1-null-3"", join1(""1"", null, ""3""));",assertEquals\(,; 1; 1; 1-2; 1; 2; 1-2-3; 1; 2; 3; 1-null-3; 1; 3,1; 1; 1; 2; 1; 2; 1; 2; 3; 1; 2; 3; 1; 3; 1; 3,True,True
+testJoinCollectNonStrings1Arg,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\stream\LangCollectorsTest.java,integer,subtraction,"assertEquals("""", join1());
+        assertEquals(""1"", join1(_1L));
+        assertEquals(""1-2"", join1(_1L, _2L));
+        assertEquals(""1-2-3"", join1(_1L, _2L, _3L));
+        assertEquals(""1-null-3"", join1(_1L, null, _3L));
+        assertEquals(""1-2"", join1(new AtomicLong(1), new AtomicLong(2)));
+        assertEquals(""1-2"", join1(new Fixture(1), new Fixture(2)));",assertEquals\(,; 1; 1-2; 1-2-3; 1-null-3; 1-2; 1-2,1; 1; 2; 1; 2; 3; 1; 3; 1; 2; 1; 2; 1; 2; 1; 2,True,True
+testJoinCollectNonStrings3Args,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\stream\LangCollectorsTest.java,integer,subtraction,"assertEquals(""<>"", join3());
+        assertEquals(""<1>"", join3(_1L));
+        assertEquals(""<1-2>"", join3(_1L, _2L));
+        assertEquals(""<1-2-3>"", join3(_1L, _2L, _3L));
+        assertEquals(""<1-null-3>"", join3(_1L, null, _3L));
+        assertEquals(""<1-2>"", join3(new AtomicLong(1), new AtomicLong(2)));
+        assertEquals(""<1-2>"", join3(new Fixture(1), new Fixture(2)));",assertEquals\(,<>; <1>; <1-2>; <1-2-3>; <1-null-3>; <1-2>; <1-2>,1; 1; 2; 1; 2; 3; 1; 3; 1; 2; 1; 2; 1; 2; 1; 2,True,True
+testJoinCollectNonStrings4Args,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\stream\LangCollectorsTest.java,integer,subtraction,"assertEquals(""<>"", join4());
+        assertEquals(""<1>"", join4(_1L));
+        assertEquals(""<1-2>"", join4(_1L, _2L));
+        assertEquals(""<1-2-3>"", join4(_1L, _2L, _3L));
+        assertEquals(""<1-null-3>"", join4(_1L, null, _3L));
+        assertEquals(""<1-NUL-3>"", join4NullToString(_1L, null, _3L));
+        assertEquals(""<1-2>"", join4(new AtomicLong(1), new AtomicLong(2)));
+        assertEquals(""<1-2>"", join4(new Fixture(1), new Fixture(2)));",assertEquals\(,<>; <1>; <1-2>; <1-2-3>; <1-null-3>; <1-NUL-3>; <1-2>; <1-2>,1; 1; 2; 1; 2; 3; 1; 3; 1; 3; 1; 2; 1; 2; 1; 2; 1; 2,True,True
+testJoinCollectStrings3Args,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\stream\LangCollectorsTest.java,integer,subtraction,"assertEquals(""<>"", join3());
+        assertEquals(""<1>"", join3(""1""));
+        assertEquals(""<1-2>"", join3(""1"", ""2""));
+        assertEquals(""<1-2-3>"", join3(""1"", ""2"", ""3""));
+        assertEquals(""<1-null-3>"", join3(""1"", null, ""3""));",assertEquals\(,<>; <1>; 1; <1-2>; 1; 2; <1-2-3>; 1; 2; 3; <1-null-3>; 1; 3,1; 1; 1; 2; 1; 2; 1; 2; 3; 1; 2; 3; 1; 3; 1; 3,True,True
+testJoinCollectStrings4Args,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\stream\LangCollectorsTest.java,integer,subtraction,"assertEquals(""<>"", join4());
+        assertEquals(""<1>"", join4(""1""));
+        assertEquals(""<1-2>"", join4(""1"", ""2""));
+        assertEquals(""<1-2-3>"", join4(""1"", ""2"", ""3""));
+        assertEquals(""<1-null-3>"", join4(""1"", null, ""3""));
+        assertEquals(""<1-NUL-3>"", join4NullToString(""1"", null, ""3""));",assertEquals\(,<>; <1>; 1; <1-2>; 1; 2; <1-2-3>; 1; 2; 3; <1-null-3>; 1; 3; <1-NUL-3>; 1; 3,1; 1; 1; 2; 1; 2; 1; 2; 3; 1; 2; 3; 1; 3; 1; 3; 1; 3; 1; 3,True,True
+testJoiningNonStrings1Arg,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\stream\LangCollectorsTest.java,integer,subtraction,"// Stream.of()
+        assertEquals("""", Stream.of().collect(JOINING_1));
+        assertEquals(""1"", Stream.of(_1L).collect(JOINING_1));
+        assertEquals(""1-2"", Stream.of(_1L, _2L).collect(JOINING_1));
+        assertEquals(""1-2-3"", Stream.of(_1L, _2L, _3L).collect(JOINING_1));
+        assertEquals(""1-null-3"", Stream.of(_1L, null, _3L).collect(JOINING_1));
+        assertEquals(""1-2"", Stream.of(new AtomicLong(1), new AtomicLong(2)).collect(JOINING_1));
+        assertEquals(""1-2"", Stream.of(new Fixture(1), new Fixture(2)).collect(JOINING_1));
+        // Arrays.stream()
+        assertEquals("""", Arrays.stream(new Object[] {",assertEquals\(,; 1; 1-2; 1-2-3; 1-null-3; 1-2; 1-2; ,1; 1; 2; 1; 2; 3; 1; 3; 1; 2; 1; 2; 1; 2; 1; 2,True,True
+testJoiningNonStrings3Args,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\stream\LangCollectorsTest.java,integer,subtraction,"assertEquals(""<>"", Stream.of().collect(JOINING_3));
+        assertEquals(""<1>"", Stream.of(_1L).collect(JOINING_3));
+        assertEquals(""<1-2>"", Stream.of(_1L, _2L).collect(JOINING_3));
+        assertEquals(""<1-2-3>"", Stream.of(_1L, _2L, _3L).collect(JOINING_3));
+        assertEquals(""<1-null-3>"", Stream.of(_1L, null, _3L).collect(JOINING_3));
+        assertEquals(""<1-2>"", Stream.of(new AtomicLong(1), new AtomicLong(2)).collect(JOINING_3));
+        assertEquals(""<1-2>"", Stream.of(new Fixture(1), new Fixture(2)).collect(JOINING_3));",assertEquals\(,<>; <1>; <1-2>; <1-2-3>; <1-null-3>; <1-2>; <1-2>,1; 1; 2; 1; 2; 3; 1; 3; 1; 2; 1; 2; 1; 2; 1; 2,True,True
+testJoiningNonStrings4Args,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\stream\LangCollectorsTest.java,integer,subtraction,"assertEquals(""<>"", Stream.of().collect(JOINING_4));
+        assertEquals(""<1>"", Stream.of(_1L).collect(JOINING_4));
+        assertEquals(""<1-2>"", Stream.of(_1L, _2L).collect(JOINING_4));
+        assertEquals(""<1-2-3>"", Stream.of(_1L, _2L, _3L).collect(JOINING_4));
+        assertEquals(""<1-null-3>"", Stream.of(_1L, null, _3L).collect(JOINING_4));
+        assertEquals(""<1-NUL-3>"", Stream.of(_1L, null, _3L).collect(JOINING_4_NUL));
+        assertEquals(""<1-2>"", Stream.of(new AtomicLong(1), new AtomicLong(2)).collect(JOINING_4));
+        assertEquals(""<1-2>"", Stream.of(new Fixture(1), new Fixture(2)).collect(JOINING_4));",assertEquals\(,<>; <1>; <1-2>; <1-2-3>; <1-null-3>; <1-NUL-3>; <1-2>; <1-2>,1; 1; 2; 1; 2; 3; 1; 3; 1; 3; 1; 2; 1; 2; 1; 2; 1; 2,True,True
+testJoiningStrings1Arg,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\stream\LangCollectorsTest.java,integer,subtraction,"assertEquals("""", Stream.of().collect(JOINING_1));
+        assertEquals(""1"", Stream.of(""1"").collect(JOINING_1));
+        assertEquals(""1-2"", Stream.of(""1"", ""2"").collect(JOINING_1));
+        assertEquals(""1-2-3"", Stream.of(""1"", ""2"", ""3"").collect(JOINING_1));
+        assertEquals(""1-null-3"", Stream.of(""1"", null, ""3"").collect(JOINING_1));",assertEquals\(,; 1; 1; 1-2; 1; 2; 1-2-3; 1; 2; 3; 1-null-3; 1; 3,1; 1; 1; 2; 1; 2; 1; 2; 3; 1; 2; 3; 1; 3; 1; 3,True,True
+testJoiningStrings3Args,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\stream\LangCollectorsTest.java,integer,subtraction,"assertEquals(""<>"", Stream.of().collect(JOINING_3));
+        assertEquals(""<1>"", Stream.of(""1"").collect(JOINING_3));
+        assertEquals(""<1-2>"", Stream.of(""1"", ""2"").collect(JOINING_3));
+        assertEquals(""<1-2-3>"", Stream.of(""1"", ""2"", ""3"").collect(JOINING_3));
+        assertEquals(""<1-null-3>"", Stream.of(""1"", null, ""3"").collect(JOINING_3));",assertEquals\(,<>; <1>; 1; <1-2>; 1; 2; <1-2-3>; 1; 2; 3; <1-null-3>; 1; 3,1; 1; 1; 2; 1; 2; 1; 2; 3; 1; 2; 3; 1; 3; 1; 3,True,True
+testJoiningStrings4Args,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\stream\LangCollectorsTest.java,integer,subtraction,"assertEquals(""<>"", Stream.of().collect(JOINING_4));
+        assertEquals(""<1>"", Stream.of(""1"").collect(JOINING_4));
+        assertEquals(""<1-2>"", Stream.of(""1"", ""2"").collect(JOINING_4));
+        assertEquals(""<1-2-3>"", Stream.of(""1"", ""2"", ""3"").collect(JOINING_4));
+        assertEquals(""<1-null-3>"", Stream.of(""1"", null, ""3"").collect(JOINING_4));
+        assertEquals(""<1-NUL-3>"", Stream.of(""1"", null, ""3"").collect(JOINING_4_NUL));",assertEquals\(,<>; <1>; 1; <1-2>; 1; 2; <1-2-3>; 1; 2; 3; <1-null-3>; 1; 3; <1-NUL-3>; 1; 3,1; 1; 1; 2; 1; 2; 1; 2; 3; 1; 2; 3; 1; 3; 1; 3; 1; 3; 1; 3,True,True
+testFormatPeriodISO,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DurationFormatUtilsTest.java,integer,subtraction,"final TimeZone timeZone = TimeZone.getTimeZone(""GMT-3"");
+        final Calendar base = Calendar.getInstance(timeZone);
+        base.set(1970, Calendar.JANUARY, 1, 0, 0, 0);
+        base.set(Calendar.MILLISECOND, 0);
+
+        final Calendar cal = Calendar.getInstance(timeZone);
+        cal.set(2002, Calendar.FEBRUARY, 23, 9, 11, 12);
+        cal.set(Calendar.MILLISECOND, 1);
+        String text;
+        // repeat a test from testDateTimeISO to compare extended and not extended.
+        text = DateFormatUtils.format(cal, DateFormatUtils.ISO_DATETIME_TIME_ZONE_FORMAT.getPattern(), timeZone);
+        assertEquals(""2002-02-23T09:11:12-03:00"", text);
+        // test fixture is the same as above, but now with extended format.
+        text = DurationFormatUtils.formatPeriod(base.getTime().getTime(), cal.getTime().getTime(),
+                DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN, false, timeZone);
+        assertEquals(""P32Y1M22DT9H11M12.001S"", text);
+        // test fixture from example in https://www.w3.org/TR/xmlschema-2/#duration
+        cal.set(1971, Calendar.FEBRUARY, 3, 10, 30, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        text = DurationFormatUtils.formatPeriod(base.getTime().getTime(), cal.getTime().getTime(),
+                DurationFormatUtils.ISO_EXTENDED_FORMAT_PATTERN, false, timeZone);
+        assertEquals(""P1Y1M2DT10H30M0.000S"", text);
+        // want a way to say 'don't print the seconds in format()' or other fields for that matter:
+        // assertEquals(""P1Y2M3DT10H30M"", text);
+        //
+        // TODO Jacoco shows missing coverage for internal negative days",assertEquals\(,GMT-3; 2002-02-23T09:11:12-03:00; P32Y1M22DT9H11M12.001S; P1Y1M2DT10H30M0.000S; P1Y2M3DT10H30M,3; 1970; 1; 0; 0; 0; 0; 2002; 23; 9; 11; 12; 1; 2002; 02; 11; 12; 03; 00; 2; 1971; 3; 10; 30; 0; 0,True,True
+testNotOpeningUnderThreshold,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\concurrent\EventCountCircuitBreakerTest.java,integer,subtraction,"long startTime = 1000;
+        final EventCountCircuitBreakerTestImpl breaker = new EventCountCircuitBreakerTestImpl(OPENING_THRESHOLD, 1,
+                TimeUnit.SECONDS, CLOSING_THRESHOLD, 1, TimeUnit.SECONDS);
+        for (int i = 0; i < OPENING_THRESHOLD - 1; i++) {
+            assertTrue(breaker.at(startTime).incrementAndCheckState(), ""In open state"");
+            startTime++;",assertTrue\(,In open state,1000; 1; 1; 0; 1,False,True
+testToHashCodeEqualsHashCode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,subtraction,"final HashCodeBuilder hcb = new HashCodeBuilder(17, 37).append(new Object()).append('a');
+        assertEquals(hcb.toHashCode(), hcb.hashCode(),
+            ""hashCode() is no longer returning the same value as toHashCode() - see LANG-520"");",assertEquals\(,hashCode() is no longer returning the same value as toHashCode() - see LANG-520,17; 37; 520,False,True
+testAbbreviateMiddle,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsAbbreviateTest.java,integer,subtraction,"// javadoc examples
+        assertNull(StringUtils.abbreviateMiddle(null, null, 0));
+        assertEquals(""abc"", StringUtils.abbreviateMiddle(""abc"", null, 0));
+        assertEquals(""abc"", StringUtils.abbreviateMiddle(""abc"", ""."", 0));
+        assertEquals(""abc"", StringUtils.abbreviateMiddle(""abc"", ""."", 3));
+        assertEquals(""ab.f"", StringUtils.abbreviateMiddle(""abcdef"", ""."", 4));
+        // JIRA issue (LANG-405) example (slightly different than actual expected result)
+        assertEquals(""A very long text with un...f the text is complete."", StringUtils.abbreviateMiddle(
+                ""A very long text with unimportant stuff in the middle but interesting start and end to see if the text is complete."", ""..."", 50));
+        // Test a much longer text :)
+        final String longText = ""Start text"" + StringUtils.repeat(""x"", 10000) + ""Close text"";
+        assertEquals(""Start text->Close text"", StringUtils.abbreviateMiddle(longText, ""->"", 22));
+        // Test negative length
+        assertEquals(""abc"", StringUtils.abbreviateMiddle(""abc"", ""."", -1));
+        // Test boundaries
+        // Fails to change anything as method ensures first and last char are kept
+        assertEquals(""abc"", StringUtils.abbreviateMiddle(""abc"", ""."", 1));
+        assertEquals(""abc"", StringUtils.abbreviateMiddle(""abc"", ""."", 2));
+        // Test length of n=1
+        assertEquals(""a"", StringUtils.abbreviateMiddle(""a"", ""."", 1));
+        // Test smallest length that can lead to success
+        assertEquals(""a.d"", StringUtils.abbreviateMiddle(""abcd"", ""."", 3));
+        // More from LANG-405
+        assertEquals(""a..f"", StringUtils.abbreviateMiddle(""abcdef"", "".."", 4));
+        assertEquals(""ab.ef"", StringUtils.abbreviateMiddle(""abcdef"", ""."", 5));",assertEquals\(; assertNull\(,abc; abc; abc; abc; .; abc; abc; .; ab.f; abcdef; .; A very long text with un...f the text is complete.; A very long text with unimportant stuff in the middle but interesting start and end to see if the text is complete.; ...; Start text; x; Close text; Start text->Close text; ->; abc; abc; .; abc; abc; .; abc; abc; .; a; a; .; a.d; abcd; .; a..f; abcdef; ..; ab.ef; abcdef; .,0; 0; 0; 3; 4; 405; 50; 10000; 22; 1; 1; 2; 1; 1; 3; 405; 4; 5,True,True
+testGetInstance,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\CharSetTest.java,integer,subtraction,"assertSame(CharSet.EMPTY, CharSet.getInstance((String) null));
+        assertSame(CharSet.EMPTY, CharSet.getInstance(""""));
+        assertSame(CharSet.ASCII_ALPHA, CharSet.getInstance(""a-zA-Z""));
+        assertSame(CharSet.ASCII_ALPHA, CharSet.getInstance(""A-Za-z""));
+        assertSame(CharSet.ASCII_ALPHA_LOWER, CharSet.getInstance(""a-z""));
+        assertSame(CharSet.ASCII_ALPHA_UPPER, CharSet.getInstance(""A-Z""));
+        assertSame(CharSet.ASCII_NUMERIC, CharSet.getInstance(""0-9""));",assertSame\(,; a-zA-Z; A-Za-z; a-z; A-Z; 0-9,0; 9,True,True
+testLang1152,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastDateFormatTest.java,integer,subtraction,"final TimeZone utc = FastTimeZone.getGmtTimeZone();
+        final Date date = new Date(Long.MAX_VALUE);
+
+        String dateAsString = FastDateFormat.getInstance(""yyyy-MM-dd"", utc, Locale.US).format(date);
+        assertEquals(""292278994-08-17"", dateAsString);
+
+        dateAsString = FastDateFormat.getInstance(""dd/MM/yyyy"", utc, Locale.US).format(date);
+        assertEquals(""17/08/292278994"", dateAsString);",assertEquals\(,yyyy-MM-dd; 292278994-08-17; dd/MM/yyyy; 17/08/292278994,292278994; 08; 17; 17; 08; 292278994,True,True
+testStandaloneLongMonthForm,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastDateFormatTest.java,integer,subtraction,"final TimeZone utc = FastTimeZone.getGmtTimeZone();
+        final Instant testInstant = LocalDate.of(1970, 9, 15).atStartOfDay(ZoneId.of(""UTC"")).toInstant();
+        final Date date = Date.from(testInstant);
+
+        String dateAsString = FastDateFormat.getInstance(""yyyy-LLLL-dd"", utc, Locale.GERMAN).format(date);
+        assertEquals(""1970-September-15"", dateAsString);
+
+        dateAsString = FastDateFormat.getInstance(""yyyy-LLLL-dd"", utc, FINNISH).format(date);
+        assertEquals(""1970-syyskuu-15"", dateAsString);
+
+        dateAsString = FastDateFormat.getInstance(""yyyy-LLLL-dd"", utc, HUNGARIAN).format(date);
+        assertEquals(""1970-szeptember-15"", dateAsString);",assertEquals\(,UTC; yyyy-LLLL-dd; 1970-September-15; yyyy-LLLL-dd; 1970-syyskuu-15; yyyy-LLLL-dd; 1970-szeptember-15,1970; 9; 15; 1970; 15; 1970; 15; 1970; 15,False,True
+testStandaloneShortMonthForm,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastDateFormatTest.java,integer,subtraction,"final TimeZone utc = FastTimeZone.getGmtTimeZone();
+        final Instant testInstant = LocalDate.of(1970, 9, 15).atStartOfDay(ZoneId.of(""UTC"")).toInstant();
+        final Date date = Date.from(testInstant);
+
+        String dateAsString = FastDateFormat.getInstance(""yyyy-LLL-dd"", utc, Locale.GERMAN).format(date);
+        assertEquals(""1970-Sep-15"", dateAsString);
+
+        dateAsString = FastDateFormat.getInstance(""yyyy-LLL-dd"", utc, FINNISH).format(date);
+        assertEquals(""1970-syys-15"", dateAsString);
+
+        dateAsString = FastDateFormat.getInstance(""yyyy-LLL-dd"", utc, HUNGARIAN).format(date);
+        assertEquals(""1970-szept.-15"", dateAsString);",assertEquals\(,UTC; yyyy-LLL-dd; 1970-Sep-15; yyyy-LLL-dd; 1970-syys-15; yyyy-LLL-dd; 1970-szept.-15,1970; 9; 15; 1970; 15; 1970; 15; 1970; 15,False,True
+testInputHasWrongCharacters,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastDateParser_MoreOrLessTest.java,integer,subtraction,"final FastDateParser parser = new FastDateParser(""MM-dd-yyy"", TimeZone.getDefault(), Locale.getDefault());
+        final ParsePosition parsePosition = new ParsePosition(0);
+        assertNull(parser.parse(""03/23/1961"", parsePosition));
+        assertEquals(2, parsePosition.getErrorIndex());",assertEquals\(; assertNull\(,MM-dd-yyy; 03/23/1961,0; 03; 23; 1961; 2,True,True
+inducedSubgraph_valueGraph,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,integer,subtraction,"ImmutableSet<Integer> nodeSubset = ImmutableSet.of(N1, N2, N4);
+
+    MutableValueGraph<Integer, String> directedGraph =
+        ValueGraphBuilder.directed().allowsSelfLoops(true).build();
+    directedGraph.putEdgeValue(N1, N2, E12);
+    directedGraph.putEdgeValue(N2, N1, E21);
+    directedGraph.putEdgeValue(N1, N3, E13); // only incident to one node in nodeSubset
+    directedGraph.putEdgeValue(N4, N4, E44);
+    directedGraph.putEdgeValue(5, 6, ""5-6""); // not incident to any node in nodeSubset
+
+    MutableValueGraph<Integer, String> expectedSubgraph =
+        ValueGraphBuilder.directed().allowsSelfLoops(true).build();
+    expectedSubgraph.putEdgeValue(N1, N2, E12);
+    expectedSubgraph.putEdgeValue(N2, N1, E21);
+    expectedSubgraph.putEdgeValue(N4, N4, E44);
+
+    assertThat(inducedSubgraph(directedGraph, nodeSubset)).isEqualTo(expectedSubgraph);",assertThat\(,5-6,5; 6; 5; 6,True,True
+inducedSubgraph_network,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,integer,subtraction,"ImmutableSet<Integer> nodeSubset = ImmutableSet.of(N1, N2, N4);
+
+    MutableNetwork<Integer, String> directedGraph =
+        NetworkBuilder.directed().allowsSelfLoops(true).build();
+    directedGraph.addEdge(N1, N2, E12);
+    directedGraph.addEdge(N2, N1, E21);
+    directedGraph.addEdge(N1, N3, E13); // only incident to one node in nodeSubset
+    directedGraph.addEdge(N4, N4, E44);
+    directedGraph.addEdge(5, 6, ""5-6""); // not incident to any node in nodeSubset
+
+    MutableNetwork<Integer, String> expectedSubgraph =
+        NetworkBuilder.directed().allowsSelfLoops(true).build();
+    expectedSubgraph.addEdge(N1, N2, E12);
+    expectedSubgraph.addEdge(N2, N1, E21);
+    expectedSubgraph.addEdge(N4, N4, E44);
+
+    assertThat(inducedSubgraph(directedGraph, nodeSubset)).isEqualTo(expectedSubgraph);",assertThat\(,5-6,5; 6; 5; 6,True,True
+inducedSubgraph_valueGraph,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,integer,subtraction,"ImmutableSet<Integer> nodeSubset = ImmutableSet.of(N1, N2, N4);
+
+    MutableValueGraph<Integer, String> directedGraph =
+        ValueGraphBuilder.directed().allowsSelfLoops(true).build();
+    directedGraph.putEdgeValue(N1, N2, E12);
+    directedGraph.putEdgeValue(N2, N1, E21);
+    directedGraph.putEdgeValue(N1, N3, E13); // only incident to one node in nodeSubset
+    directedGraph.putEdgeValue(N4, N4, E44);
+    directedGraph.putEdgeValue(5, 6, ""5-6""); // not incident to any node in nodeSubset
+
+    MutableValueGraph<Integer, String> expectedSubgraph =
+        ValueGraphBuilder.directed().allowsSelfLoops(true).build();
+    expectedSubgraph.putEdgeValue(N1, N2, E12);
+    expectedSubgraph.putEdgeValue(N2, N1, E21);
+    expectedSubgraph.putEdgeValue(N4, N4, E44);
+
+    assertThat(inducedSubgraph(directedGraph, nodeSubset)).isEqualTo(expectedSubgraph);",assertThat\(,5-6,5; 6; 5; 6,True,True
+inducedSubgraph_network,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\guava-tests\test\com\google\common\graph\GraphsTest.java,integer,subtraction,"ImmutableSet<Integer> nodeSubset = ImmutableSet.of(N1, N2, N4);
+
+    MutableNetwork<Integer, String> directedGraph =
+        NetworkBuilder.directed().allowsSelfLoops(true).build();
+    directedGraph.addEdge(N1, N2, E12);
+    directedGraph.addEdge(N2, N1, E21);
+    directedGraph.addEdge(N1, N3, E13); // only incident to one node in nodeSubset
+    directedGraph.addEdge(N4, N4, E44);
+    directedGraph.addEdge(5, 6, ""5-6""); // not incident to any node in nodeSubset
+
+    MutableNetwork<Integer, String> expectedSubgraph =
+        NetworkBuilder.directed().allowsSelfLoops(true).build();
+    expectedSubgraph.addEdge(N1, N2, E12);
+    expectedSubgraph.addEdge(N2, N1, E21);
+    expectedSubgraph.addEdge(N4, N4, E44);
+
+    assertThat(inducedSubgraph(directedGraph, nodeSubset)).isEqualTo(expectedSubgraph);",assertThat\(,5-6,5; 6; 5; 6,True,True
+incidentEdges_stableIncidentEdgeOrder_preservesIncidentEdgesOrder_directed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,integer,subtraction,"graph = ValueGraphBuilder.directed().incidentEdgeOrder(ElementOrder.stable()).build();
+    graph.putEdgeValue(2, 1, ""2-1"");
+    graph.putEdgeValue(2, 3, ""2-3"");
+    graph.putEdgeValue(1, 2, ""1-2"");
+
+    assertThat(graph.incidentEdges(2))
+        .containsExactly(
+            EndpointPair.ordered(2, 1), EndpointPair.ordered(2, 3), EndpointPair.ordered(1, 2))
+        .inOrder();",assertThat\(,2-1; 2-3; 1-2,2; 1; 2; 1; 2; 3; 2; 3; 1; 2; 1; 2; 2; 2; 1; 2; 3; 1; 2,True,True
+incidentEdges_stableIncidentEdgeOrder_preservesIncidentEdgesOrder_undirected,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,integer,subtraction,"graph = ValueGraphBuilder.undirected().incidentEdgeOrder(ElementOrder.stable()).build();
+    graph.putEdgeValue(2, 3, ""2-3"");
+    graph.putEdgeValue(2, 1, ""2-1"");
+    graph.putEdgeValue(2, 4, ""2-4"");
+    graph.putEdgeValue(1, 2, ""1-2""); // Duplicate nodes, different value
+
+    assertThat(graph.incidentEdges(2))
+        .containsExactly(
+            EndpointPair.unordered(2, 3),
+            EndpointPair.unordered(1, 2),
+            EndpointPair.unordered(2, 4))
+        .inOrder();",assertThat\(,2-3; 2-1; 2-4; 1-2,2; 3; 2; 3; 2; 1; 2; 1; 2; 4; 2; 4; 1; 2; 1; 2; 2; 2; 3; 1; 2; 2; 4,True,True
+incidentEdges_stableIncidentEdgeOrder_preservesIncidentEdgesOrder_directed,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,integer,subtraction,"graph = ValueGraphBuilder.directed().incidentEdgeOrder(ElementOrder.stable()).build();
+    graph.putEdgeValue(2, 1, ""2-1"");
+    graph.putEdgeValue(2, 3, ""2-3"");
+    graph.putEdgeValue(1, 2, ""1-2"");
+
+    assertThat(graph.incidentEdges(2))
+        .containsExactly(
+            EndpointPair.ordered(2, 1), EndpointPair.ordered(2, 3), EndpointPair.ordered(1, 2))
+        .inOrder();",assertThat\(,2-1; 2-3; 1-2,2; 1; 2; 1; 2; 3; 2; 3; 1; 2; 1; 2; 2; 2; 1; 2; 3; 1; 2,True,True
+incidentEdges_stableIncidentEdgeOrder_preservesIncidentEdgesOrder_undirected,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\ValueGraphTest.java,integer,subtraction,"graph = ValueGraphBuilder.undirected().incidentEdgeOrder(ElementOrder.stable()).build();
+    graph.putEdgeValue(2, 3, ""2-3"");
+    graph.putEdgeValue(2, 1, ""2-1"");
+    graph.putEdgeValue(2, 4, ""2-4"");
+    graph.putEdgeValue(1, 2, ""1-2""); // Duplicate nodes, different value
+
+    assertThat(graph.incidentEdges(2))
+        .containsExactly(
+            EndpointPair.unordered(2, 3),
+            EndpointPair.unordered(1, 2),
+            EndpointPair.unordered(2, 4))
+        .inOrder();",assertThat\(,2-3; 2-1; 2-4; 1-2,2; 3; 2; 3; 2; 1; 2; 1; 2; 4; 2; 4; 1; 2; 1; 2; 2; 2; 3; 1; 2; 2; 4,True,True
+inducedSubgraph_valueGraph,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\guava\android\guava-tests\test\com\google\common\graph\GraphsTest.java,integer,subtraction,"ImmutableSet<Integer> nodeSubset = ImmutableSet.of(N1, N2, N4);
+
+    MutableValueGraph<Integer, String> directedGraph =
+        ValueGraphBuilder.directed().allowsSelfLoops(true).build();
+    directedGraph.putEdgeValue(N1, N2, E12);
+    directedGraph.putEdgeValue(N2, N1, E21);
+    directedGraph.putEdgeValue(N1, N3, E13); // only incident to one node in nodeSubset
+    directedGraph.putEdgeValue(N4, N4, E44);
+    directedGraph.putEdgeValue(5, 6, ""5-6""); // not incident to any node in nodeSubset
+
+    MutableValueGraph<Integer, String> expectedSubgraph =
+        ValueGraphBuilder.directed().allowsSelfLoops(true).build();
+    expectedSubgraph.putEdgeValue(N1, N2, E12);
+    expectedSubgraph.putEdgeValue(N2, N1, E21);
+    expectedSubgraph.putEdgeValue(N4, N4, E44);
+
+    assertThat(inducedSubgraph(directedGraph, nodeSubset)).isEqualTo(expectedSubgraph);",assertThat\(,5-6,5; 6; 5; 6,True,True

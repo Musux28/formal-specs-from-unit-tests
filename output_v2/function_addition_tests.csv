@@ -1,0 +1,904 @@
+method_name,file_path,operation_type,function_tested,method_body,assertions,string_literals,integer_literals,is_edge_case,is_complete
+testGetID,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\GmtTimeZoneTest.java,integer,addition,"assertEquals(""GMT+00:00"", new GmtTimeZone(false, 0, 0).getID());
+        assertEquals(""GMT+01:02"", new GmtTimeZone(false, 1, 2).getID());
+        assertEquals(""GMT+11:22"", new GmtTimeZone(false, 11, 22).getID());
+        assertEquals(""GMT-01:02"", new GmtTimeZone(true, 1, 2).getID());
+        assertEquals(""GMT-11:22"", new GmtTimeZone(true, 11, 22).getID());",assertEquals\(,GMT+00:00; GMT+01:02; GMT+11:22; GMT-01:02; GMT-11:22,00; 00; 0; 0; 01; 02; 1; 2; 11; 22; 11; 22; 01; 02; 1; 2; 11; 22; 11; 22,False,True
+testGetOffset,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\GmtTimeZoneTest.java,integer,addition,"assertEquals(0, new GmtTimeZone(false, 0, 0).getOffset(234304));
+        assertEquals(-(6 * 60 + 30) * 60 * 1000,
+                new GmtTimeZone(true, 6, 30).getOffset(1, 1, 1, 1, 1, 1));",assertEquals\(,,0; 0; 0; 234304; 6; 60; 30; 60; 1000; 6; 30; 1; 1; 1; 1; 1; 1,False,True
+testGmtPrefix,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastTimeZoneTest.java,integer,addition,"assertEquals(HOURS_23, FastTimeZone.getGmtTimeZone(""GMT+23:00"").getRawOffset());
+        assertEquals(-HOURS_23, FastTimeZone.getGmtTimeZone(""GMT-23:00"").getRawOffset());",assertEquals\(,GMT+23:00; GMT-23:00,23; 00; 23; 00,False,True
+testLang916,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DateFormatUtilsTest.java,integer,addition,"final Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(""Europe/Paris""));
+        cal.clear();
+        cal.set(2009, 9, 16, 8, 42, 16);
+
+        // Long.
+        {
+            final String value = DateFormatUtils.format(cal.getTimeInMillis(), DateFormatUtils.ISO_DATETIME_TIME_ZONE_FORMAT.getPattern(), TimeZone.getTimeZone(""Europe/Paris""));
+            assertEquals(""2009-10-16T08:42:16+02:00"", value, ""long"");",assertEquals\(,Europe/Paris; Europe/Paris; 2009-10-16T08:42:16+02:00; long,2009; 9; 16; 8; 42; 16; 2009; 10; 42; 16; 02; 00,False,True
+testCreateNumberFailure_2,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,addition,"assertThrows(NumberFormatException.class, () -> NumberUtils.createNumber(""-1.1E+0-7e00""));",assertThrows\(,-1.1E+0-7e00,1; 0,True,True
+testCreateNumberFailure_3,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,addition,"assertThrows(NumberFormatException.class, () -> NumberUtils.createNumber(""-11E+0-7e00""));",assertThrows\(,-11E+0-7e00,0,True,True
+testCreateNumberFailure_4,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,addition,"assertThrows(NumberFormatException.class, () -> NumberUtils.createNumber(""1eE+00001""));",assertThrows\(,1eE+00001,00001,True,True
+testMaximumByte,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,addition,"final byte low = 123;
+        final byte mid = 123 + 1;
+        final byte high = 123 + 2;
+        assertEquals(high, NumberUtils.max(low, mid, high), ""maximum(byte, byte, byte) 1 failed"");
+        assertEquals(high, NumberUtils.max(mid, low, high), ""maximum(byte, byte, byte) 2 failed"");
+        assertEquals(high, NumberUtils.max(mid, high, low), ""maximum(byte, byte, byte) 3 failed"");
+        assertEquals(high, NumberUtils.max(high, mid, high), ""maximum(byte, byte, byte) 4 failed"");",assertEquals\(,"maximum(byte, byte, byte) 1 failed; maximum(byte, byte, byte) 2 failed; maximum(byte, byte, byte) 3 failed; maximum(byte, byte, byte) 4 failed",123; 123; 1; 123; 2; 1; 2; 3; 4,True,True
+testMaximumDouble,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,addition,"final double low = 12.3;
+        final double mid = 12.3 + 1;
+        final double high = 12.3 + 2;
+        assertEquals(high, NumberUtils.max(low, mid, high), 0.0001);
+        assertEquals(high, NumberUtils.max(mid, low, high), 0.0001);
+        assertEquals(high, NumberUtils.max(mid, high, low), 0.0001);
+        assertEquals(mid, NumberUtils.max(low, mid, low), 0.0001);
+        assertEquals(high, NumberUtils.max(high, mid, high), 0.0001);",assertEquals\(,,12; 3; 12; 3; 1; 12; 3; 2; 0; 0001; 0; 0001; 0; 0001; 0; 0001; 0; 0001,True,True
+testMaximumFloat,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,addition,"final float low = 12.3f;
+        final float mid = 12.3f + 1;
+        final float high = 12.3f + 2;
+        assertEquals(high, NumberUtils.max(low, mid, high), 0.0001f);
+        assertEquals(high, NumberUtils.max(mid, low, high), 0.0001f);
+        assertEquals(high, NumberUtils.max(mid, high, low), 0.0001f);
+        assertEquals(mid, NumberUtils.max(low, mid, low), 0.0001f);
+        assertEquals(high, NumberUtils.max(high, mid, high), 0.0001f);",assertEquals\(,,12; 12; 1; 12; 2; 0; 0; 0; 0; 0,True,True
+testMaximumShort,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,addition,"final short low = 1234;
+        final short mid = 1234 + 1;
+        final short high = 1234 + 2;
+        assertEquals(high, NumberUtils.max(low, mid, high), ""maximum(short, short, short) 1 failed"");
+        assertEquals(high, NumberUtils.max(mid, low, high), ""maximum(short, short, short) 2 failed"");
+        assertEquals(high, NumberUtils.max(mid, high, low), ""maximum(short, short, short) 3 failed"");
+        assertEquals(high, NumberUtils.max(high, mid, high), ""maximum(short, short, short) 4 failed"");",assertEquals\(,"maximum(short, short, short) 1 failed; maximum(short, short, short) 2 failed; maximum(short, short, short) 3 failed; maximum(short, short, short) 4 failed",1234; 1234; 1; 1234; 2; 1; 2; 3; 4,True,True
+testMinimumByte,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,addition,"final byte low = 123;
+        final byte mid = 123 + 1;
+        final byte high = 123 + 2;
+        assertEquals(low, NumberUtils.min(low, mid, high), ""minimum(byte, byte, byte) 1 failed"");
+        assertEquals(low, NumberUtils.min(mid, low, high), ""minimum(byte, byte, byte) 2 failed"");
+        assertEquals(low, NumberUtils.min(mid, high, low), ""minimum(byte, byte, byte) 3 failed"");
+        assertEquals(low, NumberUtils.min(low, mid, low), ""minimum(byte, byte, byte) 4 failed"");",assertEquals\(,"minimum(byte, byte, byte) 1 failed; minimum(byte, byte, byte) 2 failed; minimum(byte, byte, byte) 3 failed; minimum(byte, byte, byte) 4 failed",123; 123; 1; 123; 2; 1; 2; 3; 4,True,True
+testMinimumDouble,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,addition,"final double low = 12.3;
+        final double mid = 12.3 + 1;
+        final double high = 12.3 + 2;
+        assertEquals(low, NumberUtils.min(low, mid, high), 0.0001);
+        assertEquals(low, NumberUtils.min(mid, low, high), 0.0001);
+        assertEquals(low, NumberUtils.min(mid, high, low), 0.0001);
+        assertEquals(low, NumberUtils.min(low, mid, low), 0.0001);
+        assertEquals(mid, NumberUtils.min(high, mid, high), 0.0001);",assertEquals\(,,12; 3; 12; 3; 1; 12; 3; 2; 0; 0001; 0; 0001; 0; 0001; 0; 0001; 0; 0001,True,True
+testMinimumFloat,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,addition,"final float low = 12.3f;
+        final float mid = 12.3f + 1;
+        final float high = 12.3f + 2;
+        assertEquals(low, NumberUtils.min(low, mid, high), 0.0001f);
+        assertEquals(low, NumberUtils.min(mid, low, high), 0.0001f);
+        assertEquals(low, NumberUtils.min(mid, high, low), 0.0001f);
+        assertEquals(low, NumberUtils.min(low, mid, low), 0.0001f);
+        assertEquals(mid, NumberUtils.min(high, mid, high), 0.0001f);",assertEquals\(,,12; 12; 1; 12; 2; 0; 0; 0; 0; 0,True,True
+testMinimumInt,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,addition,"assertEquals(12345, NumberUtils.min(12345, 12345 + 1, 12345 + 2), ""minimum(int, int, int) 1 failed"");
+        assertEquals(12345, NumberUtils.min(12345 + 1, 12345, 12345 + 2), ""minimum(int, int, int) 2 failed"");
+        assertEquals(12345, NumberUtils.min(12345 + 1, 12345 + 2, 12345), ""minimum(int, int, int) 3 failed"");
+        assertEquals(12345, NumberUtils.min(12345 + 1, 12345, 12345), ""minimum(int, int, int) 4 failed"");
+        assertEquals(12345, NumberUtils.min(12345, 12345, 12345), ""minimum(int, int, int) 5 failed"");",assertEquals\(,"minimum(int, int, int) 1 failed; minimum(int, int, int) 2 failed; minimum(int, int, int) 3 failed; minimum(int, int, int) 4 failed; minimum(int, int, int) 5 failed",12345; 12345; 12345; 1; 12345; 2; 1; 12345; 12345; 1; 12345; 12345; 2; 2; 12345; 12345; 1; 12345; 2; 12345; 3; 12345; 12345; 1; 12345; 12345; 4; 12345; 12345; 12345; 12345; 5,True,True
+testMinimumLong,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,addition,"assertEquals(12345L, NumberUtils.min(12345L, 12345L + 1L, 12345L + 2L), ""minimum(long, long, long) 1 failed"");
+        assertEquals(12345L, NumberUtils.min(12345L + 1L, 12345L, 12345 + 2L), ""minimum(long, long, long) 2 failed"");
+        assertEquals(12345L, NumberUtils.min(12345L + 1L, 12345L + 2L, 12345L), ""minimum(long, long, long) 3 failed"");
+        assertEquals(12345L, NumberUtils.min(12345L + 1L, 12345L, 12345L), ""minimum(long, long, long) 4 failed"");
+        assertEquals(12345L, NumberUtils.min(12345L, 12345L, 12345L), ""minimum(long, long, long) 5 failed"");",assertEquals\(,"minimum(long, long, long) 1 failed; minimum(long, long, long) 2 failed; minimum(long, long, long) 3 failed; minimum(long, long, long) 4 failed; minimum(long, long, long) 5 failed",1; 12345; 2; 3; 4; 5,True,True
+testMinimumShort,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,integer,addition,"final short low = 1234;
+        final short mid = 1234 + 1;
+        final short high = 1234 + 2;
+        assertEquals(low, NumberUtils.min(low, mid, high), ""minimum(short, short, short) 1 failed"");
+        assertEquals(low, NumberUtils.min(mid, low, high), ""minimum(short, short, short) 2 failed"");
+        assertEquals(low, NumberUtils.min(mid, high, low), ""minimum(short, short, short) 3 failed"");
+        assertEquals(low, NumberUtils.min(low, mid, low), ""minimum(short, short, short) 4 failed"");",assertEquals\(,"minimum(short, short, short) 1 failed; minimum(short, short, short) 2 failed; minimum(short, short, short) 3 failed; minimum(short, short, short) 4 failed",1234; 1234; 1; 1234; 2; 1; 2; 3; 4,True,True
+testAppendSeparator_char_char,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderAppendInsertTest.java,integer,addition,"final StrBuilder sb = new StrBuilder();
+        final char startSeparator = ':';
+        final char standardSeparator = ',';
+        final String foo = ""foo"";
+        sb.appendSeparator(standardSeparator, startSeparator);  // no effect
+        assertEquals(String.valueOf(startSeparator), sb.toString());
+        sb.append(foo);
+        assertEquals(startSeparator + foo, sb.toString());
+        sb.appendSeparator(standardSeparator, startSeparator);
+        assertEquals(startSeparator + foo + standardSeparator, sb.toString());",assertEquals\(,foo,,False,True
+testAdd,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\FractionTest.java,integer,addition,"Fraction f;
+        Fraction f1;
+        Fraction f2;
+
+        f1 = Fraction.getFraction(3, 5);
+        f2 = Fraction.getFraction(1, 5);
+        f = f1.add(f2);
+        assertEquals(4, f.getNumerator());
+        assertEquals(5, f.getDenominator());
+
+        f1 = Fraction.getFraction(3, 5);
+        f2 = Fraction.getFraction(2, 5);
+        f = f1.add(f2);
+        assertEquals(1, f.getNumerator());
+        assertEquals(1, f.getDenominator());
+
+        f1 = Fraction.getFraction(3, 5);
+        f2 = Fraction.getFraction(3, 5);
+        f = f1.add(f2);
+        assertEquals(6, f.getNumerator());
+        assertEquals(5, f.getDenominator());
+
+        f1 = Fraction.getFraction(3, 5);
+        f2 = Fraction.getFraction(-4, 5);
+        f = f1.add(f2);
+        assertEquals(-1, f.getNumerator());
+        assertEquals(5, f.getDenominator());
+
+        f1 = Fraction.getFraction(Integer.MAX_VALUE - 1, 1);
+        f2 = Fraction.ONE;
+        f = f1.add(f2);
+        assertEquals(Integer.MAX_VALUE, f.getNumerator());
+        assertEquals(1, f.getDenominator());
+
+        f1 = Fraction.getFraction(3, 5);
+        f2 = Fraction.getFraction(1, 2);
+        f = f1.add(f2);
+        assertEquals(11, f.getNumerator());
+        assertEquals(10, f.getDenominator());
+
+        f1 = Fraction.getFraction(3, 8);
+        f2 = Fraction.getFraction(1, 6);
+        f = f1.add(f2);
+        assertEquals(13, f.getNumerator());
+        assertEquals(24, f.getDenominator());
+
+        f1 = Fraction.getFraction(0, 5);
+        f2 = Fraction.getFraction(1, 5);
+        f = f1.add(f2);
+        assertSame(f2, f);
+        f = f2.add(f1);
+        assertSame(f2, f);
+
+        f1 = Fraction.getFraction(-1, 13 * 13 * 2 * 2);
+        f2 = Fraction.getFraction(-2, 13 * 17 * 2);
+        final Fraction fr = f1.add(f2);
+        assertEquals(13 * 13 * 17 * 2 * 2, fr.getDenominator());
+        assertEquals(-17 - 2 * 13 * 2, fr.getNumerator());
+
+        assertNullPointerException(() -> fr.add(null));
+
+        // if this fraction is added naively, it will overflow.
+        // check that it doesn't.
+        f1 = Fraction.getFraction(1, 32768 * 3);
+        f2 = Fraction.getFraction(1, 59049);
+        f = f1.add(f2);
+        assertEquals(52451, f.getNumerator());
+        assertEquals(1934917632, f.getDenominator());
+
+        f1 = Fraction.getFraction(Integer.MIN_VALUE, 3);
+        f2 = Fraction.ONE_THIRD;
+        f = f1.add(f2);
+        assertEquals(Integer.MIN_VALUE + 1, f.getNumerator());
+        assertEquals(3, f.getDenominator());
+
+        f1 = Fraction.getFraction(Integer.MAX_VALUE - 1, 1);
+        f2 = Fraction.ONE;
+        f = f1.add(f2);
+        assertEquals(Integer.MAX_VALUE, f.getNumerator());
+        assertEquals(1, f.getDenominator());
+
+        final Fraction overflower = f;
+        assertThrows(ArithmeticException.class, () -> overflower.add(Fraction.ONE)); // should overflow
+
+        // denominator should not be a multiple of 2 or 3 to trigger overflow
+        assertThrows(ArithmeticException.class, () -> Fraction.getFraction(Integer.MIN_VALUE, 5).add(Fraction.getFraction(-1, 5)));
+
+        final Fraction maxValue = Fraction.getFraction(-Integer.MAX_VALUE, 1);
+        assertThrows(ArithmeticException.class, () -> maxValue.add(maxValue));
+
+        final Fraction negativeMaxValue = Fraction.getFraction(-Integer.MAX_VALUE, 1);
+        assertThrows(ArithmeticException.class, () -> negativeMaxValue.add(negativeMaxValue));
+
+        final Fraction f3 = Fraction.getFraction(3, 327680);
+        final Fraction f4 = Fraction.getFraction(2, 59049);
+        assertThrows(ArithmeticException.class, () -> f3.add(f4)); // should overflow",assertEquals\(; assertThrows\(; assertSame\(,,3; 5; 1; 5; 4; 5; 3; 5; 2; 5; 1; 1; 3; 5; 3; 5; 6; 5; 3; 5; 4; 5; 1; 5; 1; 1; 1; 3; 5; 1; 2; 11; 10; 3; 8; 1; 6; 13; 24; 0; 5; 1; 5; 1; 13; 13; 2; 2; 2; 13; 17; 2; 13; 13; 17; 2; 2; 17; 2; 13; 2; 1; 32768; 3; 1; 59049; 52451; 1934917632; 3; 1; 3; 1; 1; 1; 2; 3; 5; 1; 5; 1; 1; 3; 327680; 2; 59049,True,True
+testFactory_double,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\FractionTest.java,integer,addition,"assertThrows(ArithmeticException.class, () -> Fraction.getFraction(Double.NaN));
+        assertThrows(ArithmeticException.class, () -> Fraction.getFraction(Double.POSITIVE_INFINITY));
+        assertThrows(ArithmeticException.class, () -> Fraction.getFraction(Double.NEGATIVE_INFINITY));
+        assertThrows(ArithmeticException.class, () -> Fraction.getFraction((double) Integer.MAX_VALUE + 1));
+
+        // zero
+        Fraction f = Fraction.getFraction(0.0d);
+        assertEquals(0, f.getNumerator());
+        assertEquals(1, f.getDenominator());
+
+        // one
+        f = Fraction.getFraction(1.0d);
+        assertEquals(1, f.getNumerator());
+        assertEquals(1, f.getDenominator());
+
+        // one half
+        f = Fraction.getFraction(0.5d);
+        assertEquals(1, f.getNumerator());
+        assertEquals(2, f.getDenominator());
+
+        // negative
+        f = Fraction.getFraction(-0.875d);
+        assertEquals(-7, f.getNumerator());
+        assertEquals(8, f.getDenominator());
+
+        // over 1
+        f = Fraction.getFraction(1.25d);
+        assertEquals(5, f.getNumerator());
+        assertEquals(4, f.getDenominator());
+
+        // two thirds
+        f = Fraction.getFraction(0.66666d);
+        assertEquals(2, f.getNumerator());
+        assertEquals(3, f.getDenominator());
+
+        // small
+        f = Fraction.getFraction(1.0d / 10001d);
+        assertEquals(0, f.getNumerator());
+        assertEquals(1, f.getDenominator());
+
+        // normal
+        Fraction f2;
+        for (int i = 1; i <= 100; i++) { // denominator
+            for (int j = 1; j <= i; j++) { // numerator
+                f = Fraction.getFraction((double) j / (double) i);
+
+                f2 = Fraction.getReducedFraction(j, i);
+                assertEquals(f2.getNumerator(), f.getNumerator());
+                assertEquals(f2.getDenominator(), f.getDenominator());",assertEquals\(; assertThrows\(,,1; 0; 0; 1; 1; 1; 1; 0; 1; 2; 0; 7; 8; 1; 1; 5; 4; 0; 2; 3; 1; 0; 1; 1; 100; 1,True,True
+testNegate,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\FractionTest.java,integer,addition,"Fraction f;
+
+        f = Fraction.getFraction(50, 75);
+        f = f.negate();
+        assertEquals(-50, f.getNumerator());
+        assertEquals(75, f.getDenominator());
+
+        f = Fraction.getFraction(-50, 75);
+        f = f.negate();
+        assertEquals(50, f.getNumerator());
+        assertEquals(75, f.getDenominator());
+
+        // large values
+        f = Fraction.getFraction(Integer.MAX_VALUE - 1, Integer.MAX_VALUE);
+        f = f.negate();
+        assertEquals(Integer.MIN_VALUE + 2, f.getNumerator());
+        assertEquals(Integer.MAX_VALUE, f.getDenominator());
+
+        assertThrows(ArithmeticException.class, () -> Fraction.getFraction(Integer.MIN_VALUE, 1).negate());",assertEquals\(; assertThrows\(,,50; 75; 50; 75; 50; 75; 50; 75; 1; 2; 1,True,True
+testSubtract,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\FractionTest.java,integer,addition,"Fraction f;
+        Fraction f1;
+        Fraction f2;
+
+        f1 = Fraction.getFraction(3, 5);
+        f2 = Fraction.getFraction(1, 5);
+        f = f1.subtract(f2);
+        assertEquals(2, f.getNumerator());
+        assertEquals(5, f.getDenominator());
+
+        f1 = Fraction.getFraction(7, 5);
+        f2 = Fraction.getFraction(2, 5);
+        f = f1.subtract(f2);
+        assertEquals(1, f.getNumerator());
+        assertEquals(1, f.getDenominator());
+
+        f1 = Fraction.getFraction(3, 5);
+        f2 = Fraction.getFraction(3, 5);
+        f = f1.subtract(f2);
+        assertEquals(0, f.getNumerator());
+        assertEquals(1, f.getDenominator());
+
+        f1 = Fraction.getFraction(3, 5);
+        f2 = Fraction.getFraction(-4, 5);
+        f = f1.subtract(f2);
+        assertEquals(7, f.getNumerator());
+        assertEquals(5, f.getDenominator());
+
+        f1 = Fraction.getFraction(0, 5);
+        f2 = Fraction.getFraction(4, 5);
+        f = f1.subtract(f2);
+        assertEquals(-4, f.getNumerator());
+        assertEquals(5, f.getDenominator());
+
+        f1 = Fraction.getFraction(0, 5);
+        f2 = Fraction.getFraction(-4, 5);
+        f = f1.subtract(f2);
+        assertEquals(4, f.getNumerator());
+        assertEquals(5, f.getDenominator());
+
+        f1 = Fraction.getFraction(3, 5);
+        f2 = Fraction.getFraction(1, 2);
+        f = f1.subtract(f2);
+        assertEquals(1, f.getNumerator());
+        assertEquals(10, f.getDenominator());
+
+        f1 = Fraction.getFraction(0, 5);
+        f2 = Fraction.getFraction(1, 5);
+        f = f2.subtract(f1);
+        assertSame(f2, f);
+
+        final Fraction fr = f;
+        assertNullPointerException(() -> fr.subtract(null));
+
+        // if this fraction is subtracted naively, it will overflow.
+        // check that it doesn't.
+        f1 = Fraction.getFraction(1, 32768 * 3);
+        f2 = Fraction.getFraction(1, 59049);
+        f = f1.subtract(f2);
+        assertEquals(-13085, f.getNumerator());
+        assertEquals(1934917632, f.getDenominator());
+
+        f1 = Fraction.getFraction(Integer.MIN_VALUE, 3);
+        f2 = Fraction.ONE_THIRD.negate();
+        f = f1.subtract(f2);
+        assertEquals(Integer.MIN_VALUE + 1, f.getNumerator());
+        assertEquals(3, f.getDenominator());
+
+        f1 = Fraction.getFraction(Integer.MAX_VALUE, 1);
+        f2 = Fraction.ONE;
+        f = f1.subtract(f2);
+        assertEquals(Integer.MAX_VALUE - 1, f.getNumerator());
+        assertEquals(1, f.getDenominator());
+
+        // Should overflow
+        assertThrows(ArithmeticException.class, () -> Fraction.getFraction(1, Integer.MAX_VALUE).subtract(Fraction.getFraction(1, Integer.MAX_VALUE - 1)));
+
+        // denominator should not be a multiple of 2 or 3 to trigger overflow
+        assertThrows(ArithmeticException.class, () -> Fraction.getFraction(Integer.MIN_VALUE, 5).subtract(Fraction.getFraction(1, 5)));
+
+        assertThrows(ArithmeticException.class, () -> Fraction.getFraction(Integer.MIN_VALUE, 1).subtract(Fraction.ONE));
+
+        assertThrows(ArithmeticException.class, () -> Fraction.getFraction(Integer.MAX_VALUE, 1).subtract(Fraction.ONE.negate()));
+
+        // Should overflow
+        assertThrows(ArithmeticException.class, () -> Fraction.getFraction(3, 327680).subtract(Fraction.getFraction(2, 59049)));",assertEquals\(; assertThrows\(; assertSame\(,,3; 5; 1; 5; 2; 5; 7; 5; 2; 5; 1; 1; 3; 5; 3; 5; 0; 1; 3; 5; 4; 5; 7; 5; 0; 5; 4; 5; 4; 5; 0; 5; 4; 5; 4; 5; 3; 5; 1; 2; 1; 10; 0; 5; 1; 5; 1; 32768; 3; 1; 59049; 13085; 1934917632; 3; 1; 3; 1; 1; 1; 1; 1; 1; 2; 3; 5; 1; 5; 1; 1; 3; 327680; 2; 59049,True,True
+testIsSameInstant_Cal,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DateUtilsTest.java,integer,addition,"final GregorianCalendar cala = new GregorianCalendar(TimeZone.getTimeZone(""GMT+1""));
+        final GregorianCalendar calb = new GregorianCalendar(TimeZone.getTimeZone(""GMT-1""));
+        cala.set(2004, Calendar.JULY, 9, 13, 45, 0);
+        cala.set(Calendar.MILLISECOND, 0);
+        calb.set(2004, Calendar.JULY, 9, 13, 45, 0);
+        calb.set(Calendar.MILLISECOND, 0);
+        assertFalse(DateUtils.isSameInstant(cala, calb));
+
+        calb.set(2004, Calendar.JULY, 9, 11, 45, 0);
+        assertTrue(DateUtils.isSameInstant(cala, calb));",assertTrue\(; assertFalse\(,GMT+1; GMT-1,1; 1; 2004; 9; 13; 45; 0; 0; 2004; 9; 13; 45; 0; 0; 2004; 9; 11; 45; 0,False,True
+testIsSameLocalTime_Cal,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DateUtilsTest.java,integer,addition,"final GregorianCalendar cala = new GregorianCalendar(TimeZone.getTimeZone(""GMT+1""));
+        final GregorianCalendar calb = new GregorianCalendar(TimeZone.getTimeZone(""GMT-1""));
+        cala.set(2004, Calendar.JULY, 9, 13, 45, 0);
+        cala.set(Calendar.MILLISECOND, 0);
+        calb.set(2004, Calendar.JULY, 9, 13, 45, 0);
+        calb.set(Calendar.MILLISECOND, 0);
+        assertTrue(DateUtils.isSameLocalTime(cala, calb));
+
+        final Calendar calc = Calendar.getInstance();
+        final Calendar cald = Calendar.getInstance();
+        calc.set(2004, Calendar.JULY, 9, 4,  0, 0);
+        cald.set(2004, Calendar.JULY, 9, 16, 0, 0);
+        calc.set(Calendar.MILLISECOND, 0);
+        cald.set(Calendar.MILLISECOND, 0);
+        assertFalse(DateUtils.isSameLocalTime(calc, cald), ""LANG-677"");
+
+        calb.set(2004, Calendar.JULY, 9, 11, 45, 0);
+        assertFalse(DateUtils.isSameLocalTime(cala, calb));",assertTrue\(; assertFalse\(,GMT+1; GMT-1; LANG-677,1; 1; 2004; 9; 13; 45; 0; 0; 2004; 9; 13; 45; 0; 0; 2004; 9; 4; 0; 0; 2004; 9; 16; 0; 0; 0; 0; 677; 2004; 9; 11; 45; 0,False,True
+testLang916,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastDatePrinterTest.java,integer,addition,"final Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(""Europe/Paris""));
+        cal.clear();
+        cal.set(2009, 9, 16, 8, 42, 16);
+
+        // calendar fast.
+        {
+            final String value = FastDateFormat.getInstance(""yyyy-MM-dd'T'HH:mm:ss Z"", TimeZone.getTimeZone(""Europe/Paris"")).format(cal);
+            assertEquals(""2009-10-16T08:42:16 +0200"", value, ""calendar"");",assertEquals\(,Europe/Paris; yyyy-MM-dd'T'HH:mm:ss Z; Europe/Paris; 2009-10-16T08:42:16 +0200; calendar,2009; 9; 16; 8; 42; 16; 2009; 10; 42; 16; 0200,False,True
+testSimpleStreamMap,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StreamsTest.java,integer,addition,"final List<String> input = Arrays.asList(""1"", ""2"", ""3"", ""4"", ""5"", ""6"");
+        final List<Integer> output = Functions.stream(input).map(Integer::valueOf).collect(Collectors.toList());
+        assertEquals(6, output.size());
+        for (int i = 0; i < 6; i++) {
+            assertEquals(i + 1, output.get(i).intValue());",assertEquals\(,1; 2; 3; 4; 5; 6,1; 2; 3; 4; 5; 6; 6; 0; 6; 1,False,True
+testSimpleStreamMap,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\stream\StreamsTest.java,integer,addition,"final List<String> input = Arrays.asList(""1"", ""2"", ""3"", ""4"", ""5"", ""6"");
+        final List<Integer> output = Failable.stream(input).map(Integer::valueOf).collect(Collectors.toList());
+        assertEquals(6, output.size());
+        for (int i = 0; i < 6; i++) {
+            assertEquals(i + 1, output.get(i).intValue());",assertEquals\(,1; 2; 3; 4; 5; 6,1; 2; 3; 4; 5; 6; 6; 0; 6; 1,False,True
+testUnescapeHexCharsHtml,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringEscapeUtilsTest.java,integer,addition,"// Simple easy to grok test
+        assertEquals(""\u0080\u009F"", StringEscapeUtils.unescapeHtml4(""&#x80;&#x9F;""), ""hex number unescape"");
+        assertEquals(""\u0080\u009F"", StringEscapeUtils.unescapeHtml4(""&#X80;&#X9F;""), ""hex number unescape"");
+        // Test all Character values:
+        for (char i = Character.MIN_VALUE; i < Character.MAX_VALUE; i++) {
+            final Character c1 = Character.valueOf(i);
+            final Character c2 = Character.valueOf((char) (i + 1));
+            final String expected = c1.toString() + c2;
+            final String escapedC1 = ""&#x"" + Integer.toHexString(c1.charValue()) + "";"";
+            final String escapedC2 = ""&#x"" + Integer.toHexString(c2.charValue()) + "";"";
+            assertEquals(expected, StringEscapeUtils.unescapeHtml4(escapedC1 + escapedC2), ""hex number unescape index "" + (int) i);",assertEquals\(,\u0080\u009F; &#x80;&#x9F;; hex number unescape; \u0080\u009F; &#X80;&#X9F;; hex number unescape; &#x; ;; &#x; ;; hex number unescape index ,1,True,True
+testMillisecondsOfMonthWithCalendar,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DateUtilsFragmentTest.java,integer,addition,"final long testResult = DateUtils.getFragmentInMilliseconds(aCalendar, Calendar.MONTH);
+        assertEquals(millis + seconds * DateUtils.MILLIS_PER_SECOND + minutes * DateUtils.MILLIS_PER_MINUTE + hours * DateUtils.MILLIS_PER_HOUR
+                + (days - 1) * DateUtils.MILLIS_PER_DAY, testResult);",assertEquals\(,,1,True,True
+testMillisecondsOfMonthWithDate,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DateUtilsFragmentTest.java,integer,addition,"final long testResult = DateUtils.getFragmentInMilliseconds(aDate, Calendar.MONTH);
+        assertEquals(millis + seconds * DateUtils.MILLIS_PER_SECOND + minutes * DateUtils.MILLIS_PER_MINUTE + hours * DateUtils.MILLIS_PER_HOUR
+                + (days - 1) * DateUtils.MILLIS_PER_DAY, testResult);",assertEquals\(,,1,True,True
+testSecondsOfMonthWithCalendar,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DateUtilsFragmentTest.java,integer,addition,"final long testResult = DateUtils.getFragmentInSeconds(aCalendar, Calendar.MONTH);
+        assertEquals(seconds + (minutes * DateUtils.MILLIS_PER_MINUTE + hours * DateUtils.MILLIS_PER_HOUR + (days - 1) * DateUtils.MILLIS_PER_DAY)
+                / DateUtils.MILLIS_PER_SECOND, testResult);",assertEquals\(,,1,True,True
+testSecondsOfMonthWithDate,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DateUtilsFragmentTest.java,integer,addition,"final long testResult = DateUtils.getFragmentInSeconds(aDate, Calendar.MONTH);
+        assertEquals(seconds + (minutes * DateUtils.MILLIS_PER_MINUTE + hours * DateUtils.MILLIS_PER_HOUR + (days - 1) * DateUtils.MILLIS_PER_DAY)
+                / DateUtils.MILLIS_PER_SECOND, testResult);",assertEquals\(,,1,True,True
+testLongToIntRangeFit,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DurationUtilsTest.java,integer,addition,"assertEquals(0, DurationUtils.LONG_TO_INT_RANGE.fit(0L));
+        //
+        assertEquals(Integer.MIN_VALUE, DurationUtils.LONG_TO_INT_RANGE.fit(NumberUtils.LONG_INT_MIN_VALUE));
+        assertEquals(Integer.MIN_VALUE, DurationUtils.LONG_TO_INT_RANGE.fit(NumberUtils.LONG_INT_MIN_VALUE - 1));
+        assertEquals(Integer.MIN_VALUE, DurationUtils.LONG_TO_INT_RANGE.fit(NumberUtils.LONG_INT_MIN_VALUE - 2));
+        assertEquals(Integer.MAX_VALUE, DurationUtils.LONG_TO_INT_RANGE.fit(NumberUtils.LONG_INT_MAX_VALUE));
+        assertEquals(Integer.MAX_VALUE, DurationUtils.LONG_TO_INT_RANGE.fit(NumberUtils.LONG_INT_MAX_VALUE + 1));
+        assertEquals(Integer.MAX_VALUE, DurationUtils.LONG_TO_INT_RANGE.fit(NumberUtils.LONG_INT_MAX_VALUE + 2));
+        //
+        assertEquals(Integer.MIN_VALUE, DurationUtils.LONG_TO_INT_RANGE.fit(Long.MIN_VALUE));
+        assertEquals(Integer.MAX_VALUE, DurationUtils.LONG_TO_INT_RANGE.fit(Long.MAX_VALUE));
+        //
+        assertEquals(Short.MIN_VALUE, DurationUtils.LONG_TO_INT_RANGE.fit((long) Short.MIN_VALUE));
+        assertEquals(Short.MAX_VALUE, DurationUtils.LONG_TO_INT_RANGE.fit((long) Short.MAX_VALUE));",assertEquals\(,,0; 1; 2; 1; 2,True,True
+testToMillisInt,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DurationUtilsTest.java,integer,addition,"assertEquals(0, DurationUtils.toMillisInt(Duration.ZERO));
+        assertEquals(1, DurationUtils.toMillisInt(Duration.ofMillis(1)));
+        //
+        assertEquals(Integer.MIN_VALUE, DurationUtils.toMillisInt(Duration.ofMillis(Integer.MIN_VALUE)));
+        assertEquals(Integer.MAX_VALUE, DurationUtils.toMillisInt(Duration.ofMillis(Integer.MAX_VALUE)));
+        assertEquals(Integer.MAX_VALUE, DurationUtils.toMillisInt(Duration.ofMillis(NumberUtils.LONG_INT_MAX_VALUE + 1)));
+        assertEquals(Integer.MAX_VALUE, DurationUtils.toMillisInt(Duration.ofMillis(NumberUtils.LONG_INT_MAX_VALUE + 2)));
+        assertEquals(Integer.MIN_VALUE, DurationUtils.toMillisInt(Duration.ofMillis(NumberUtils.LONG_INT_MIN_VALUE - 1)));
+        assertEquals(Integer.MIN_VALUE, DurationUtils.toMillisInt(Duration.ofMillis(NumberUtils.LONG_INT_MIN_VALUE - 2)));
+        //
+        assertEquals(Integer.MIN_VALUE, DurationUtils.toMillisInt(Duration.ofNanos(Long.MIN_VALUE)));
+        assertEquals(Integer.MAX_VALUE, DurationUtils.toMillisInt(Duration.ofNanos(Long.MAX_VALUE)));",assertEquals\(,,0; 1; 1; 1; 2; 1; 2,True,True
+testUPlus,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\translate\UnicodeUnescaperTest.java,integer,addition,"final UnicodeUnescaper uu = new UnicodeUnescaper();
+
+        final String input = ""\\u+0047"";
+        assertEquals(""G"", uu.translate(input), ""Failed to unescape Unicode characters with 'u+' notation"");",assertEquals\(,\\u+0047; G; Failed to unescape Unicode characters with 'u+' notation,0047,False,True
+testFormatDuration,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DurationFormatUtilsTest.java,integer,addition,"long duration = 0;
+        assertEquals(""0"", DurationFormatUtils.formatDuration(duration, ""y""));
+        assertEquals(""0"", DurationFormatUtils.formatDuration(duration, ""M""));
+        assertEquals(""0"", DurationFormatUtils.formatDuration(duration, ""d""));
+        assertEquals(""0"", DurationFormatUtils.formatDuration(duration, ""H""));
+        assertEquals(""0"", DurationFormatUtils.formatDuration(duration, ""m""));
+        assertEquals(""0"", DurationFormatUtils.formatDuration(duration, ""s""));
+        assertEquals(""0"", DurationFormatUtils.formatDuration(duration, ""S""));
+        assertEquals(""0000"", DurationFormatUtils.formatDuration(duration, ""SSSS""));
+        assertEquals(""0000"", DurationFormatUtils.formatDuration(duration, ""yyyy""));
+        assertEquals(""0000"", DurationFormatUtils.formatDuration(duration, ""yyMM""));
+
+        duration = 60 * 1000;
+        assertEquals(""0"", DurationFormatUtils.formatDuration(duration, ""y""));
+        assertEquals(""0"", DurationFormatUtils.formatDuration(duration, ""M""));
+        assertEquals(""0"", DurationFormatUtils.formatDuration(duration, ""d""));
+        assertEquals(""0"", DurationFormatUtils.formatDuration(duration, ""H""));
+        assertEquals(""1"", DurationFormatUtils.formatDuration(duration, ""m""));
+        assertEquals(""60"", DurationFormatUtils.formatDuration(duration, ""s""));
+        assertEquals(""60000"", DurationFormatUtils.formatDuration(duration, ""S""));
+        assertEquals(""01:00"", DurationFormatUtils.formatDuration(duration, ""mm:ss""));
+
+        final Calendar base = Calendar.getInstance();
+        base.set(2000, Calendar.JANUARY, 1, 0, 0, 0);
+        base.set(Calendar.MILLISECOND, 0);
+
+        final Calendar cal = Calendar.getInstance();
+        cal.set(2003, Calendar.FEBRUARY, 1, 0, 0, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        duration = cal.getTime().getTime() - base.getTime().getTime(); // duration from 2000-01-01 to cal
+        // don't use 1970 in test as time zones were less reliable in 1970 than now
+        // remember that duration formatting ignores time zones, working on strict hour lengths
+        final int days = 366 + 365 + 365 + 31;
+        assertEquals(""0 0 "" + days, DurationFormatUtils.formatDuration(duration, ""y M d""));",assertEquals\(,0; y; 0; M; 0; d; 0; H; 0; m; 0; s; 0; S; 0000; SSSS; 0000; yyyy; 0000; yyMM; 0; y; 0; M; 0; d; 0; H; 1; m; 60; s; 60000; S; 01:00; mm:ss; 0 0 ; y M d,0; 0; 0; 0; 0; 0; 0; 0; 0000; 0000; 0000; 60; 1000; 0; 0; 0; 0; 1; 60; 60000; 01; 00; 2000; 1; 0; 0; 0; 0; 2003; 1; 0; 0; 0; 0; 2000; 01; 01; 1970; 1970; 366; 365; 365; 31; 0; 0,False,True
+testFormatDurationHMS,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DurationFormatUtilsTest.java,integer,addition,"long time = 0;
+        assertEquals(""00:00:00.000"", DurationFormatUtils.formatDurationHMS(time));
+
+        time = 1;
+        assertEquals(""00:00:00.001"", DurationFormatUtils.formatDurationHMS(time));
+
+        time = 15;
+        assertEquals(""00:00:00.015"", DurationFormatUtils.formatDurationHMS(time));
+
+        time = 165;
+        assertEquals(""00:00:00.165"", DurationFormatUtils.formatDurationHMS(time));
+
+        time = 1675;
+        assertEquals(""00:00:01.675"", DurationFormatUtils.formatDurationHMS(time));
+
+        time = 13465;
+        assertEquals(""00:00:13.465"", DurationFormatUtils.formatDurationHMS(time));
+
+        time = 72789;
+        assertEquals(""00:01:12.789"", DurationFormatUtils.formatDurationHMS(time));
+
+        time = 12789 + 32 * 60000;
+        assertEquals(""00:32:12.789"", DurationFormatUtils.formatDurationHMS(time));
+
+        time = 12789 + 62 * 60000;
+        assertEquals(""01:02:12.789"", DurationFormatUtils.formatDurationHMS(time));",assertEquals\(,00:00:00.000; 00:00:00.001; 00:00:00.015; 00:00:00.165; 00:00:01.675; 00:00:13.465; 00:01:12.789; 00:32:12.789; 01:02:12.789,0; 00; 00; 00; 000; 1; 00; 00; 00; 001; 15; 00; 00; 00; 015; 165; 00; 00; 00; 165; 1675; 00; 00; 01; 675; 13465; 00; 00; 13; 465; 72789; 00; 01; 12; 789; 12789; 32; 60000; 00; 32; 12; 789; 12789; 62; 60000; 01; 02; 12; 789,False,True
+testFormatDurationPluralWords,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DurationFormatUtilsTest.java,integer,addition,"final long oneSecond = 1000;
+        final long oneMinute = oneSecond * 60;
+        final long oneHour = oneMinute * 60;
+        final long oneDay = oneHour * 24;
+        String text;
+
+        text = DurationFormatUtils.formatDurationWords(oneSecond, false, false);
+        assertEquals(""0 days 0 hours 0 minutes 1 second"", text);
+        text = DurationFormatUtils.formatDurationWords(oneSecond * 2, false, false);
+        assertEquals(""0 days 0 hours 0 minutes 2 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(oneSecond * 11, false, false);
+        assertEquals(""0 days 0 hours 0 minutes 11 seconds"", text);
+
+        text = DurationFormatUtils.formatDurationWords(oneMinute, false, false);
+        assertEquals(""0 days 0 hours 1 minute 0 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(oneMinute * 2, false, false);
+        assertEquals(""0 days 0 hours 2 minutes 0 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(oneMinute * 11, false, false);
+        assertEquals(""0 days 0 hours 11 minutes 0 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(oneMinute + oneSecond, false, false);
+        assertEquals(""0 days 0 hours 1 minute 1 second"", text);
+
+        text = DurationFormatUtils.formatDurationWords(oneHour, false, false);
+        assertEquals(""0 days 1 hour 0 minutes 0 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(oneHour * 2, false, false);
+        assertEquals(""0 days 2 hours 0 minutes 0 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(oneHour * 11, false, false);
+        assertEquals(""0 days 11 hours 0 minutes 0 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(oneHour + oneMinute + oneSecond, false, false);
+        assertEquals(""0 days 1 hour 1 minute 1 second"", text);
+
+        text = DurationFormatUtils.formatDurationWords(oneDay, false, false);
+        assertEquals(""1 day 0 hours 0 minutes 0 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(oneDay * 2, false, false);
+        assertEquals(""2 days 0 hours 0 minutes 0 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(oneDay * 11, false, false);
+        assertEquals(""11 days 0 hours 0 minutes 0 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(oneDay + oneHour + oneMinute + oneSecond, false, false);
+        assertEquals(""1 day 1 hour 1 minute 1 second"", text);",assertEquals\(,0 days 0 hours 0 minutes 1 second; 0 days 0 hours 0 minutes 2 seconds; 0 days 0 hours 0 minutes 11 seconds; 0 days 0 hours 1 minute 0 seconds; 0 days 0 hours 2 minutes 0 seconds; 0 days 0 hours 11 minutes 0 seconds; 0 days 0 hours 1 minute 1 second; 0 days 1 hour 0 minutes 0 seconds; 0 days 2 hours 0 minutes 0 seconds; 0 days 11 hours 0 minutes 0 seconds; 0 days 1 hour 1 minute 1 second; 1 day 0 hours 0 minutes 0 seconds; 2 days 0 hours 0 minutes 0 seconds; 11 days 0 hours 0 minutes 0 seconds; 1 day 1 hour 1 minute 1 second,1000; 60; 60; 24; 0; 0; 0; 1; 2; 0; 0; 0; 2; 11; 0; 0; 0; 11; 0; 0; 1; 0; 2; 0; 0; 2; 0; 11; 0; 0; 11; 0; 0; 0; 1; 1; 0; 1; 0; 0; 2; 0; 2; 0; 0; 11; 0; 11; 0; 0; 0; 1; 1; 1; 1; 0; 0; 0; 2; 2; 0; 0; 0; 11; 11; 0; 0; 0; 1; 1; 1; 1,True,True
+testFormatDurationWords,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DurationFormatUtilsTest.java,integer,addition,"String text;
+
+        text = DurationFormatUtils.formatDurationWords(50 * 1000, true, false);
+        assertEquals(""50 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(65 * 1000, true, false);
+        assertEquals(""1 minute 5 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(120 * 1000, true, false);
+        assertEquals(""2 minutes 0 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(121 * 1000, true, false);
+        assertEquals(""2 minutes 1 second"", text);
+        text = DurationFormatUtils.formatDurationWords(72 * 60 * 1000, true, false);
+        assertEquals(""1 hour 12 minutes 0 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(24 * 60 * 60 * 1000, true, false);
+        assertEquals(""1 day 0 hours 0 minutes 0 seconds"", text);
+
+        text = DurationFormatUtils.formatDurationWords(50 * 1000, true, true);
+        assertEquals(""50 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(65 * 1000, true, true);
+        assertEquals(""1 minute 5 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(120 * 1000, true, true);
+        assertEquals(""2 minutes"", text);
+        text = DurationFormatUtils.formatDurationWords(121 * 1000, true, true);
+        assertEquals(""2 minutes 1 second"", text);
+        text = DurationFormatUtils.formatDurationWords(72 * 60 * 1000, true, true);
+        assertEquals(""1 hour 12 minutes"", text);
+        text = DurationFormatUtils.formatDurationWords(24 * 60 * 60 * 1000, true, true);
+        assertEquals(""1 day"", text);
+
+        text = DurationFormatUtils.formatDurationWords(50 * 1000, false, true);
+        assertEquals(""0 days 0 hours 0 minutes 50 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(65 * 1000, false, true);
+        assertEquals(""0 days 0 hours 1 minute 5 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(120 * 1000, false, true);
+        assertEquals(""0 days 0 hours 2 minutes"", text);
+        text = DurationFormatUtils.formatDurationWords(121 * 1000, false, true);
+        assertEquals(""0 days 0 hours 2 minutes 1 second"", text);
+        text = DurationFormatUtils.formatDurationWords(72 * 60 * 1000, false, true);
+        assertEquals(""0 days 1 hour 12 minutes"", text);
+        text = DurationFormatUtils.formatDurationWords(24 * 60 * 60 * 1000, false, true);
+        assertEquals(""1 day"", text);
+
+        text = DurationFormatUtils.formatDurationWords(50 * 1000, false, false);
+        assertEquals(""0 days 0 hours 0 minutes 50 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(65 * 1000, false, false);
+        assertEquals(""0 days 0 hours 1 minute 5 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(120 * 1000, false, false);
+        assertEquals(""0 days 0 hours 2 minutes 0 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(121 * 1000, false, false);
+        assertEquals(""0 days 0 hours 2 minutes 1 second"", text);
+        text = DurationFormatUtils.formatDurationWords(72 * 60 * 1000, false, false);
+        assertEquals(""0 days 1 hour 12 minutes 0 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(24 * 60 * 60 * 1000 + 72 * 60 * 1000, false, false);
+        assertEquals(""1 day 1 hour 12 minutes 0 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(2 * 24 * 60 * 60 * 1000 + 72 * 60 * 1000, false, false);
+        assertEquals(""2 days 1 hour 12 minutes 0 seconds"", text);
+        for (int i = 2; i < 31; i++) {
+            text = DurationFormatUtils.formatDurationWords(i * 24 * 60 * 60 * 1000L, false, false);
+            assertEquals(i + "" days 0 hours 0 minutes 0 seconds"", text);",assertEquals\(,50 seconds; 1 minute 5 seconds; 2 minutes 0 seconds; 2 minutes 1 second; 1 hour 12 minutes 0 seconds; 1 day 0 hours 0 minutes 0 seconds; 50 seconds; 1 minute 5 seconds; 2 minutes; 2 minutes 1 second; 1 hour 12 minutes; 1 day; 0 days 0 hours 0 minutes 50 seconds; 0 days 0 hours 1 minute 5 seconds; 0 days 0 hours 2 minutes; 0 days 0 hours 2 minutes 1 second; 0 days 1 hour 12 minutes; 1 day; 0 days 0 hours 0 minutes 50 seconds; 0 days 0 hours 1 minute 5 seconds; 0 days 0 hours 2 minutes 0 seconds; 0 days 0 hours 2 minutes 1 second; 0 days 1 hour 12 minutes 0 seconds; 1 day 1 hour 12 minutes 0 seconds; 2 days 1 hour 12 minutes 0 seconds;  days 0 hours 0 minutes 0 seconds,50; 1000; 50; 65; 1000; 1; 5; 120; 1000; 2; 0; 121; 1000; 2; 1; 72; 60; 1000; 1; 12; 0; 24; 60; 60; 1000; 1; 0; 0; 0; 50; 1000; 50; 65; 1000; 1; 5; 120; 1000; 2; 121; 1000; 2; 1; 72; 60; 1000; 1; 12; 24; 60; 60; 1000; 1; 50; 1000; 0; 0; 0; 50; 65; 1000; 0; 0; 1; 5; 120; 1000; 0; 0; 2; 121; 1000; 0; 0; 2; 1; 72; 60; 1000; 0; 1; 12; 24; 60; 60; 1000; 1; 50; 1000; 0; 0; 0; 50; 65; 1000; 0; 0; 1; 5; 120; 1000; 0; 0; 2; 0; 121; 1000; 0; 0; 2; 1; 72; 60; 1000; 0; 1; 12; 0; 24; 60; 60; 1000; 72; 60; 1000; 1; 1; 12; 0; 2; 24; 60; 60; 1000; 72; 60; 1000; 2; 1; 12; 0; 2; 31; 24; 60; 60; 0; 0; 0,True,True
+testFormatPeriod,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\DurationFormatUtilsTest.java,integer,addition,"final Calendar cal1970 = Calendar.getInstance();
+        cal1970.set(1970, Calendar.JANUARY, 1, 0, 0, 0);
+        cal1970.set(Calendar.MILLISECOND, 0);
+        final long time1970 = cal1970.getTime().getTime();
+
+        assertEquals(""0"", DurationFormatUtils.formatPeriod(time1970, time1970, ""y""));
+        assertEquals(""0"", DurationFormatUtils.formatPeriod(time1970, time1970, ""M""));
+        assertEquals(""0"", DurationFormatUtils.formatPeriod(time1970, time1970, ""d""));
+        assertEquals(""0"", DurationFormatUtils.formatPeriod(time1970, time1970, ""H""));
+        assertEquals(""0"", DurationFormatUtils.formatPeriod(time1970, time1970, ""m""));
+        assertEquals(""0"", DurationFormatUtils.formatPeriod(time1970, time1970, ""s""));
+        assertEquals(""0"", DurationFormatUtils.formatPeriod(time1970, time1970, ""S""));
+        assertEquals(""0000"", DurationFormatUtils.formatPeriod(time1970, time1970, ""SSSS""));
+        assertEquals(""0000"", DurationFormatUtils.formatPeriod(time1970, time1970, ""yyyy""));
+        assertEquals(""0000"", DurationFormatUtils.formatPeriod(time1970, time1970, ""yyMM""));
+
+        long time = time1970 + 60 * 1000;
+        assertEquals(""0"", DurationFormatUtils.formatPeriod(time1970, time, ""y""));
+        assertEquals(""0"", DurationFormatUtils.formatPeriod(time1970, time, ""M""));
+        assertEquals(""0"", DurationFormatUtils.formatPeriod(time1970, time, ""d""));
+        assertEquals(""0"", DurationFormatUtils.formatPeriod(time1970, time, ""H""));
+        assertEquals(""1"", DurationFormatUtils.formatPeriod(time1970, time, ""m""));
+        assertEquals(""60"", DurationFormatUtils.formatPeriod(time1970, time, ""s""));
+        assertEquals(""60000"", DurationFormatUtils.formatPeriod(time1970, time, ""S""));
+        assertEquals(""01:00"", DurationFormatUtils.formatPeriod(time1970, time, ""mm:ss""));
+
+        final Calendar cal = Calendar.getInstance();
+        cal.set(1973, Calendar.JULY, 1, 0, 0, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        time = cal.getTime().getTime();
+        assertEquals(""36"", DurationFormatUtils.formatPeriod(time1970, time, ""yM""));
+        assertEquals(""3 years 6 months"", DurationFormatUtils.formatPeriod(time1970, time, ""y' years 'M' months'""));
+        assertEquals(""03/06"", DurationFormatUtils.formatPeriod(time1970, time, ""yy/MM""));
+
+        cal.set(1973, Calendar.NOVEMBER, 1, 0, 0, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        time = cal.getTime().getTime();
+        assertEquals(""310"", DurationFormatUtils.formatPeriod(time1970, time, ""yM""));
+        assertEquals(""3 years 10 months"", DurationFormatUtils.formatPeriod(time1970, time, ""y' years 'M' months'""));
+        assertEquals(""03/10"", DurationFormatUtils.formatPeriod(time1970, time, ""yy/MM""));
+
+        cal.set(1974, Calendar.JANUARY, 1, 0, 0, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        time = cal.getTime().getTime();
+        assertEquals(""40"", DurationFormatUtils.formatPeriod(time1970, time, ""yM""));
+        assertEquals(""4 years 0 months"", DurationFormatUtils.formatPeriod(time1970, time, ""y' ''years' M 'months'""));
+        assertEquals(""4 years 0 months"", DurationFormatUtils.formatPeriod(time1970, time, ""y' years 'M' months'""));
+        assertEquals(""4years 0months"", DurationFormatUtils.formatPeriod(time1970, time, ""y'years 'M'months'""));
+        assertEquals(""04/00"", DurationFormatUtils.formatPeriod(time1970, time, ""yy/MM""));
+        assertEquals(""48"", DurationFormatUtils.formatPeriod(time1970, time, ""M""));
+        assertEquals(""48"", DurationFormatUtils.formatPeriod(time1970, time, ""MM""));
+        assertEquals(""048"", DurationFormatUtils.formatPeriod(time1970, time, ""MMM""));
+        // no date in result
+        assertEquals(""hello"", DurationFormatUtils.formatPeriod(time1970, time, ""'hello'""));
+        assertEquals(""helloworld"", DurationFormatUtils.formatPeriod(time1970, time, ""'hello''world'""));",assertEquals\(,0; y; 0; M; 0; d; 0; H; 0; m; 0; s; 0; S; 0000; SSSS; 0000; yyyy; 0000; yyMM; 0; y; 0; M; 0; d; 0; H; 1; m; 60; s; 60000; S; 01:00; mm:ss; 36; yM; 3 years 6 months; y' years 'M' months'; 03/06; yy/MM; 310; yM; 3 years 10 months; y' years 'M' months'; 03/10; yy/MM; 40; yM; 4 years 0 months; y' ''years' M 'months'; 4 years 0 months; y' years 'M' months'; 4years 0months; y'years 'M'months'; 04/00; yy/MM; 48; M; 48; MM; 048; MMM; hello; 'hello'; helloworld; 'hello''world',1970; 1; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0000; 0000; 0000; 60; 1000; 0; 0; 0; 0; 1; 60; 60000; 01; 00; 1973; 1; 0; 0; 0; 0; 36; 3; 6; 03; 06; 1973; 1; 0; 0; 0; 0; 310; 3; 10; 03; 10; 1974; 1; 0; 0; 0; 0; 40; 4; 0; 4; 0; 04; 00; 48; 48; 048,False,True
+testClosingWhenThresholdReached,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\concurrent\EventCountCircuitBreakerTest.java,integer,addition,"final EventCountCircuitBreakerTestImpl breaker = new EventCountCircuitBreakerTestImpl(OPENING_THRESHOLD,
+                10, TimeUnit.SECONDS, CLOSING_THRESHOLD, 1, TimeUnit.SECONDS);
+        breaker.open();
+        breaker.at(1000).incrementAndCheckState();
+        assertFalse(breaker.at(2000).checkState(), ""Already closed"");
+        assertFalse(breaker.at(NANO_FACTOR).checkState(), ""Closed at interval end"");
+        assertTrue(breaker.at(NANO_FACTOR + 1).checkState(), ""Not closed after interval end"");
+        assertTrue(breaker.isClosed(), ""Not closed at end"");",assertTrue\(; assertFalse\(,Already closed; Closed at interval end; Not closed after interval end; Not closed at end,10; 1; 1000; 2000; 1,False,True
+testOpeningWhenThresholdReachedThroughBatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\concurrent\EventCountCircuitBreakerTest.java,integer,addition,"final long timeIncrement = NANO_FACTOR / OPENING_THRESHOLD - 1;
+        final EventCountCircuitBreakerTestImpl breaker = new EventCountCircuitBreakerTestImpl(OPENING_THRESHOLD, 1,
+            TimeUnit.SECONDS, CLOSING_THRESHOLD, 1, TimeUnit.SECONDS);
+        final long startTime = timeIncrement * (OPENING_THRESHOLD + 1);
+        final boolean open = !breaker.at(startTime).incrementAndCheckState(OPENING_THRESHOLD + 1);
+        assertTrue(open, ""Not open"");
+        assertFalse(breaker.isClosed(), ""Closed"");",assertTrue\(; assertFalse\(,Not open; Closed,1; 1; 1; 1; 1,False,True
+testOpenStartsNewCheckInterval,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\concurrent\EventCountCircuitBreakerTest.java,integer,addition,"final EventCountCircuitBreakerTestImpl breaker = new EventCountCircuitBreakerTestImpl(OPENING_THRESHOLD, 2,
+                TimeUnit.SECONDS, CLOSING_THRESHOLD, 1, TimeUnit.SECONDS);
+        breaker.at(NANO_FACTOR - 1000).open();
+        assertTrue(breaker.isOpen(), ""Not open"");
+        assertFalse(breaker.at(NANO_FACTOR + 100).checkState(), ""Already closed"");",assertTrue\(; assertFalse\(,Not open; Already closed,2; 1; 1000; 100,False,True
+testBoolean,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"assertEquals(17 * 37 + 0, new HashCodeBuilder(17, 37).append(true).toHashCode());
+        assertEquals(17 * 37 + 1, new HashCodeBuilder(17, 37).append(false).toHashCode());",assertEquals\(,,17; 37; 0; 17; 37; 17; 37; 1; 17; 37,False,True
+testBooleanArray,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"assertEquals(17 * 37, new HashCodeBuilder(17, 37).append((boolean[]) null).toHashCode());
+        final boolean[] obj = new boolean[2];
+        assertEquals((17 * 37 + 1) * 37 + 1, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[0] = true;
+        assertEquals((17 * 37 + 0) * 37 + 1, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[1] = false;
+        assertEquals((17 * 37 + 0) * 37 + 1, new HashCodeBuilder(17, 37).append(obj).toHashCode());",assertEquals\(,,17; 37; 17; 37; 2; 17; 37; 1; 37; 1; 17; 37; 0; 17; 37; 0; 37; 1; 17; 37; 1; 17; 37; 0; 37; 1; 17; 37,True,True
+testBooleanArrayAsObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"final boolean[] obj = new boolean[2];
+        assertEquals((17 * 37 + 1) * 37 + 1, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());
+        obj[0] = true;
+        assertEquals((17 * 37 + 0) * 37 + 1, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());
+        obj[1] = false;
+        assertEquals((17 * 37 + 0) * 37 + 1, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());",assertEquals\(,,2; 17; 37; 1; 37; 1; 17; 37; 0; 17; 37; 0; 37; 1; 17; 37; 1; 17; 37; 0; 37; 1; 17; 37,False,True
+testBooleanMultiArray,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"final boolean[][] obj = new boolean[2][];
+        assertEquals(17 * 37 * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[0] = new boolean[0];
+        assertEquals(17 * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[0] = new boolean[1];
+        assertEquals((17 * 37 + 1) * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[0] = new boolean[2];
+        assertEquals(((17 * 37 + 1) * 37 + 1) * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[0][0] = true;
+        assertEquals(((17 * 37 + 0) * 37 + 1) * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[1] = new boolean[1];
+        assertEquals(((17 * 37 + 0) * 37 + 1) * 37 + 1, new HashCodeBuilder(17, 37).append(obj).toHashCode());",assertEquals\(,,2; 17; 37; 37; 17; 37; 0; 0; 17; 37; 17; 37; 0; 1; 17; 37; 1; 37; 17; 37; 0; 2; 17; 37; 1; 37; 1; 37; 17; 37; 0; 0; 17; 37; 0; 37; 1; 37; 17; 37; 1; 1; 17; 37; 0; 37; 1; 37; 1; 17; 37,False,True
+testByte,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"assertEquals(17 * 37, new HashCodeBuilder(17, 37).append((byte) 0).toHashCode());
+        assertEquals(17 * 37 + 123, new HashCodeBuilder(17, 37).append((byte) 123).toHashCode());",assertEquals\(,,17; 37; 17; 37; 0; 17; 37; 123; 17; 37; 123,False,True
+testByteArray,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"assertEquals(17 * 37, new HashCodeBuilder(17, 37).append((byte[]) null).toHashCode());
+        final byte[] obj = new byte[2];
+        assertEquals(17 * 37 * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[0] = (byte) 5;
+        assertEquals((17 * 37 + 5) * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[1] = (byte) 6;
+        assertEquals((17 * 37 + 5) * 37 + 6, new HashCodeBuilder(17, 37).append(obj).toHashCode());",assertEquals\(,,17; 37; 17; 37; 2; 17; 37; 37; 17; 37; 0; 5; 17; 37; 5; 37; 17; 37; 1; 6; 17; 37; 5; 37; 6; 17; 37,True,True
+testByteArrayAsObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"final byte[] obj = new byte[2];
+        assertEquals(17 * 37 * 37, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());
+        obj[0] = (byte) 5;
+        assertEquals((17 * 37 + 5) * 37, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());
+        obj[1] = (byte) 6;
+        assertEquals((17 * 37 + 5) * 37 + 6, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());",assertEquals\(,,2; 17; 37; 37; 17; 37; 0; 5; 17; 37; 5; 37; 17; 37; 1; 6; 17; 37; 5; 37; 6; 17; 37,False,True
+testChar,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"assertEquals(17 * 37, new HashCodeBuilder(17, 37).append((char) 0).toHashCode());
+        assertEquals(17 * 37 + 1234, new HashCodeBuilder(17, 37).append((char) 1234).toHashCode());",assertEquals\(,,17; 37; 17; 37; 0; 17; 37; 1234; 17; 37; 1234,False,True
+testCharArray,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"assertEquals(17 * 37, new HashCodeBuilder(17, 37).append((char[]) null).toHashCode());
+        final char[] obj = new char[2];
+        assertEquals(17 * 37 * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[0] = (char) 5;
+        assertEquals((17 * 37 + 5) * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[1] = (char) 6;
+        assertEquals((17 * 37 + 5) * 37 + 6, new HashCodeBuilder(17, 37).append(obj).toHashCode());",assertEquals\(,,17; 37; 17; 37; 2; 17; 37; 37; 17; 37; 0; 5; 17; 37; 5; 37; 17; 37; 1; 6; 17; 37; 5; 37; 6; 17; 37,True,True
+testCharArrayAsObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"final char[] obj = new char[2];
+        assertEquals(17 * 37 * 37, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());
+        obj[0] = (char) 5;
+        assertEquals((17 * 37 + 5) * 37, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());
+        obj[1] = (char) 6;
+        assertEquals((17 * 37 + 5) * 37 + 6, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());",assertEquals\(,,2; 17; 37; 37; 17; 37; 0; 5; 17; 37; 5; 37; 17; 37; 1; 6; 17; 37; 5; 37; 6; 17; 37,False,True
+testDoubleArray,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"assertEquals(17 * 37, new HashCodeBuilder(17, 37).append((double[]) null).toHashCode());
+        final double[] obj = new double[2];
+        assertEquals(17 * 37 * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[0] = 5.4d;
+        final long l1 = Double.doubleToLongBits(5.4d);
+        final int h1 = (int) (l1 ^ l1 >> 32);
+        assertEquals((17 * 37 + h1) * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[1] = 6.3d;
+        final long l2 = Double.doubleToLongBits(6.3d);
+        final int h2 = (int) (l2 ^ l2 >> 32);
+        assertEquals((17 * 37 + h1) * 37 + h2, new HashCodeBuilder(17, 37).append(obj).toHashCode());",assertEquals\(,,17; 37; 17; 37; 2; 17; 37; 37; 17; 37; 0; 5; 5; 32; 17; 37; 37; 17; 37; 1; 6; 6; 32; 17; 37; 37; 17; 37,True,True
+testDoubleArrayAsObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"final double[] obj = new double[2];
+        assertEquals(17 * 37 * 37, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());
+        obj[0] = 5.4d;
+        final long l1 = Double.doubleToLongBits(5.4d);
+        final int h1 = (int) (l1 ^ l1 >> 32);
+        assertEquals((17 * 37 + h1) * 37, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());
+        obj[1] = 6.3d;
+        final long l2 = Double.doubleToLongBits(6.3d);
+        final int h2 = (int) (l2 ^ l2 >> 32);
+        assertEquals((17 * 37 + h1) * 37 + h2, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());",assertEquals\(,,2; 17; 37; 37; 17; 37; 0; 5; 5; 32; 17; 37; 37; 17; 37; 1; 6; 6; 32; 17; 37; 37; 17; 37,False,True
+testFloat,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"assertEquals(17 * 37, new HashCodeBuilder(17, 37).append(0f).toHashCode());
+        final float f = 1234.89f;
+        final int i = Float.floatToIntBits(f);
+        assertEquals(17 * 37 + i, new HashCodeBuilder(17, 37).append(f).toHashCode());",assertEquals\(,,17; 37; 17; 37; 1234; 17; 37; 17; 37,False,True
+testFloatArray,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"assertEquals(17 * 37, new HashCodeBuilder(17, 37).append((float[]) null).toHashCode());
+        final float[] obj = new float[2];
+        assertEquals(17 * 37 * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[0] = 5.4f;
+        final int h1 = Float.floatToIntBits(5.4f);
+        assertEquals((17 * 37 + h1) * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[1] = 6.3f;
+        final int h2 = Float.floatToIntBits(6.3f);
+        assertEquals((17 * 37 + h1) * 37 + h2, new HashCodeBuilder(17, 37).append(obj).toHashCode());",assertEquals\(,,17; 37; 17; 37; 2; 17; 37; 37; 17; 37; 0; 5; 5; 17; 37; 37; 17; 37; 1; 6; 6; 17; 37; 37; 17; 37,True,True
+testFloatArrayAsObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"final float[] obj = new float[2];
+        assertEquals(17 * 37 * 37, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());
+        obj[0] = 5.4f;
+        final int h1 = Float.floatToIntBits(5.4f);
+        assertEquals((17 * 37 + h1) * 37, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());
+        obj[1] = 6.3f;
+        final int h2 = Float.floatToIntBits(6.3f);
+        assertEquals((17 * 37 + h1) * 37 + h2, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());",assertEquals\(,,2; 17; 37; 37; 17; 37; 0; 5; 5; 17; 37; 37; 17; 37; 1; 6; 6; 17; 37; 37; 17; 37,False,True
+testInt,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"assertEquals(17 * 37, new HashCodeBuilder(17, 37).append(0).toHashCode());
+        assertEquals(17 * 37 + 123456, new HashCodeBuilder(17, 37).append(123456).toHashCode());",assertEquals\(,,17; 37; 17; 37; 0; 17; 37; 123456; 17; 37; 123456,False,True
+testIntArray,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"assertEquals(17 * 37, new HashCodeBuilder(17, 37).append((int[]) null).toHashCode());
+        final int[] obj = new int[2];
+        assertEquals(17 * 37 * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[0] = 5;
+        assertEquals((17 * 37 + 5) * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[1] = 6;
+        assertEquals((17 * 37 + 5) * 37 + 6, new HashCodeBuilder(17, 37).append(obj).toHashCode());",assertEquals\(,,17; 37; 17; 37; 2; 17; 37; 37; 17; 37; 0; 5; 17; 37; 5; 37; 17; 37; 1; 6; 17; 37; 5; 37; 6; 17; 37,True,True
+testIntArrayAsObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"final int[] obj = new int[2];
+        assertEquals(17 * 37 * 37, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());
+        obj[0] = 5;
+        assertEquals((17 * 37 + 5) * 37, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());
+        obj[1] = 6;
+        assertEquals((17 * 37 + 5) * 37 + 6, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());",assertEquals\(,,2; 17; 37; 37; 17; 37; 0; 5; 17; 37; 5; 37; 17; 37; 1; 6; 17; 37; 5; 37; 6; 17; 37,False,True
+testLongArray,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"assertEquals(17 * 37, new HashCodeBuilder(17, 37).append((long[]) null).toHashCode());
+        final long[] obj = new long[2];
+        assertEquals(17 * 37 * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[0] = 5L;
+        final int h1 = (int) (5L ^ 5L >> 32);
+        assertEquals((17 * 37 + h1) * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[1] = 6L;
+        final int h2 = (int) (6L ^ 6L >> 32);
+        assertEquals((17 * 37 + h1) * 37 + h2, new HashCodeBuilder(17, 37).append(obj).toHashCode());",assertEquals\(,,17; 37; 17; 37; 2; 17; 37; 37; 17; 37; 0; 32; 17; 37; 37; 17; 37; 1; 32; 17; 37; 37; 17; 37,True,True
+testLongArrayAsObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"final long[] obj = new long[2];
+        assertEquals(17 * 37 * 37, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());
+        obj[0] = 5L;
+        final int h1 = (int) (5L ^ 5L >> 32);
+        assertEquals((17 * 37 + h1) * 37, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());
+        obj[1] = 6L;
+        final int h2 = (int) (6L ^ 6L >> 32);
+        assertEquals((17 * 37 + h1) * 37 + h2, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());",assertEquals\(,,2; 17; 37; 37; 17; 37; 0; 32; 17; 37; 37; 17; 37; 1; 32; 17; 37; 37; 17; 37,False,True
+testObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"Object obj = null;
+        assertEquals(17 * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj = new Object();
+        assertEquals(17 * 37 + obj.hashCode(), new HashCodeBuilder(17, 37).append(obj).toHashCode());",assertEquals\(,,17; 37; 17; 37; 17; 37; 17; 37,True,True
+testObjectArray,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"assertEquals(17 * 37, new HashCodeBuilder(17, 37).append((Object[]) null).toHashCode());
+        final Object[] obj = new Object[2];
+        assertEquals(17 * 37 * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[0] = new Object();
+        assertEquals((17 * 37 + obj[0].hashCode()) * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[1] = new Object();
+        assertEquals((17 * 37 + obj[0].hashCode()) * 37 + obj[1].hashCode(), new HashCodeBuilder(17, 37).append(obj)
+                .toHashCode());",assertEquals\(,,17; 37; 17; 37; 2; 17; 37; 37; 17; 37; 0; 17; 37; 0; 37; 17; 37; 1; 17; 37; 0; 37; 1; 17; 37,True,True
+testObjectArrayAsObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"final Object[] obj = new Object[2];
+        assertEquals(17 * 37 * 37, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());
+        obj[0] = new Object();
+        assertEquals((17 * 37 + obj[0].hashCode()) * 37, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());
+        obj[1] = new Object();
+        assertEquals((17 * 37 + obj[0].hashCode()) * 37 + obj[1].hashCode(), new HashCodeBuilder(17, 37).append(
+                (Object) obj).toHashCode());",assertEquals\(,,2; 17; 37; 37; 17; 37; 0; 17; 37; 0; 37; 17; 37; 1; 17; 37; 0; 37; 1; 17; 37,False,True
+testObjectBuild,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"Object obj = null;
+        assertEquals(17 * 37, new HashCodeBuilder(17, 37).append(obj).build().intValue());
+        obj = new Object();
+        assertEquals(17 * 37 + obj.hashCode(), new HashCodeBuilder(17, 37).append(obj).build().intValue());",assertEquals\(,,17; 37; 17; 37; 17; 37; 17; 37,True,True
+testReflectionHashCode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"assertEquals(17 * 37, HashCodeBuilder.reflectionHashCode(new TestObject(0)));
+        assertEquals(17 * 37 + 123456, HashCodeBuilder.reflectionHashCode(new TestObject(123456)));",assertEquals\(,,17; 37; 0; 17; 37; 123456; 123456,False,True
+testReflectionHashCodeExcludeFields,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"final TestObjectWithMultipleFields x = new TestObjectWithMultipleFields(1, 2, 3);
+
+        assertEquals(((17 * 37 + 1) * 37 + 3) * 37 + 2, HashCodeBuilder.reflectionHashCode(x));
+
+        assertEquals(((17 * 37 + 1) * 37 + 3) * 37 + 2, HashCodeBuilder.reflectionHashCode(x, (String[]) null));
+        assertEquals(((17 * 37 + 1) * 37 + 3) * 37 + 2, HashCodeBuilder.reflectionHashCode(x));
+        assertEquals(((17 * 37 + 1) * 37 + 3) * 37 + 2, HashCodeBuilder.reflectionHashCode(x, ""xxx""));
+
+        assertEquals((17 * 37 + 1) * 37 + 3, HashCodeBuilder.reflectionHashCode(x, ""two""));
+        assertEquals((17 * 37 + 1) * 37 + 2, HashCodeBuilder.reflectionHashCode(x, ""three""));
+
+        assertEquals(17 * 37 + 1, HashCodeBuilder.reflectionHashCode(x, ""two"", ""three""));
+
+        assertEquals(17, HashCodeBuilder.reflectionHashCode(x, ""one"", ""two"", ""three""));
+        assertEquals(17, HashCodeBuilder.reflectionHashCode(x, ""one"", ""two"", ""three"", ""xxx""));",assertEquals\(,xxx; two; three; two; three; one; two; three; one; two; three; xxx,1; 2; 3; 17; 37; 1; 37; 3; 37; 2; 17; 37; 1; 37; 3; 37; 2; 17; 37; 1; 37; 3; 37; 2; 17; 37; 1; 37; 3; 37; 2; 17; 37; 1; 37; 3; 17; 37; 1; 37; 2; 17; 37; 1; 17; 17,True,True
+testReflectionHierarchyHashCode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"assertEquals(17 * 37 * 37, HashCodeBuilder.reflectionHashCode(new TestSubObject(0, 0, 0)));
+        assertEquals(17 * 37 * 37 * 37, HashCodeBuilder.reflectionHashCode(new TestSubObject(0, 0, 0), true));
+        assertEquals((17 * 37 + 7890) * 37 + 123456, HashCodeBuilder.reflectionHashCode(new TestSubObject(123456, 7890,
+                0)));
+        assertEquals(((17 * 37 + 7890) * 37 + 0) * 37 + 123456, HashCodeBuilder.reflectionHashCode(new TestSubObject(
+                123456, 7890, 0), true));",assertEquals\(,,17; 37; 37; 0; 0; 0; 17; 37; 37; 37; 0; 0; 0; 17; 37; 7890; 37; 123456; 123456; 7890; 0; 17; 37; 7890; 37; 0; 37; 123456; 123456; 7890; 0,False,True
+testShort,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"assertEquals(17 * 37, new HashCodeBuilder(17, 37).append((short) 0).toHashCode());
+        assertEquals(17 * 37 + 12345, new HashCodeBuilder(17, 37).append((short) 12345).toHashCode());",assertEquals\(,,17; 37; 17; 37; 0; 17; 37; 12345; 17; 37; 12345,False,True
+testShortArray,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"assertEquals(17 * 37, new HashCodeBuilder(17, 37).append((short[]) null).toHashCode());
+        final short[] obj = new short[2];
+        assertEquals(17 * 37 * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[0] = (short) 5;
+        assertEquals((17 * 37 + 5) * 37, new HashCodeBuilder(17, 37).append(obj).toHashCode());
+        obj[1] = (short) 6;
+        assertEquals((17 * 37 + 5) * 37 + 6, new HashCodeBuilder(17, 37).append(obj).toHashCode());",assertEquals\(,,17; 37; 17; 37; 2; 17; 37; 37; 17; 37; 0; 5; 17; 37; 5; 37; 17; 37; 1; 6; 17; 37; 5; 37; 6; 17; 37,True,True
+testShortArrayAsObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"final short[] obj = new short[2];
+        assertEquals(17 * 37 * 37, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());
+        obj[0] = (short) 5;
+        assertEquals((17 * 37 + 5) * 37, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());
+        obj[1] = (short) 6;
+        assertEquals((17 * 37 + 5) * 37 + 6, new HashCodeBuilder(17, 37).append((Object) obj).toHashCode());",assertEquals\(,,2; 17; 37; 37; 17; 37; 0; 5; 17; 37; 5; 37; 17; 37; 1; 6; 17; 37; 5; 37; 6; 17; 37,False,True
+testSuper,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"final Object obj = new Object();
+        assertEquals(17 * 37 + 19 * 41 + obj.hashCode(), new HashCodeBuilder(17, 37).appendSuper(
+                new HashCodeBuilder(19, 41).append(obj).toHashCode()).toHashCode());",assertEquals\(,,17; 37; 19; 41; 17; 37; 19; 41,False,True
+testToHashCodeExclude,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\HashCodeBuilderTest.java,integer,addition,"final TestObjectHashCodeExclude one = new TestObjectHashCodeExclude(1, 2);
+        final TestObjectHashCodeExclude2 two = new TestObjectHashCodeExclude2(1, 2);
+        assertEquals(17 * 37 + 2, HashCodeBuilder.reflectionHashCode(one));
+        assertEquals(17, HashCodeBuilder.reflectionHashCode(two));",assertEquals\(,,1; 2; 1; 2; 17; 37; 2; 17,False,True
+testNewThreadNoPriority,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\concurrent\BasicThreadFactoryTest.java,integer,addition,"final ThreadFactory wrapped = EasyMock.createMock(ThreadFactory.class);
+        final Runnable r = EasyMock.createMock(Runnable.class);
+        final int orgPriority = Thread.NORM_PRIORITY + 1;
+        final Thread t = new Thread();
+        t.setPriority(orgPriority);
+        EasyMock.expect(wrapped.newThread(r)).andReturn(t);
+        EasyMock.replay(wrapped, r);
+        final BasicThreadFactory factory = builder.wrappedFactory(wrapped).build();
+        assertSame(t, factory.newThread(r), ""Wrong thread"");
+        assertEquals(orgPriority, t.getPriority(), ""Wrong priority"");
+        EasyMock.verify(wrapped, r);",assertEquals\(; assertSame\(; expect\(; verify\(,Wrong thread; Wrong priority,1,False,True
+testNewThreadPriority,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\concurrent\BasicThreadFactoryTest.java,integer,addition,"final ThreadFactory wrapped = EasyMock.createMock(ThreadFactory.class);
+        final Runnable r = EasyMock.createMock(Runnable.class);
+        final Thread t = new Thread();
+        EasyMock.expect(wrapped.newThread(r)).andReturn(t);
+        EasyMock.replay(wrapped, r);
+        final int priority = Thread.NORM_PRIORITY + 1;
+        final BasicThreadFactory factory = builder.wrappedFactory(wrapped).priority(
+                priority).build();
+        assertSame(t, factory.newThread(r), ""Wrong thread"");
+        assertEquals(priority, t.getPriority(), ""Wrong priority"");
+        EasyMock.verify(wrapped, r);",assertEquals\(; assertSame\(; expect\(; verify\(,Wrong thread; Wrong priority,1,False,True

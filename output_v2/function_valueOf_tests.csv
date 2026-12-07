@@ -1,0 +1,768 @@
+method_name,file_path,operation_type,function_tested,method_body,assertions,string_literals,integer_literals,is_edge_case,is_complete
+testBindFilteredEventsToMethod,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\event\EventUtilsTest.java,string,valueOf,"final MultipleEventSource src = new MultipleEventSource();
+        final EventCounter counter = new EventCounter();
+        EventUtils.bindEventsToMethod(counter, ""eventOccurred"", src, MultipleEventListener.class, ""event1"");
+        assertEquals(0, counter.getCount());
+        src.listeners.fire().event1(new PropertyChangeEvent(new Date(), ""Day"", Integer.valueOf(0), Integer.valueOf(1)));
+        assertEquals(1, counter.getCount());
+        src.listeners.fire().event2(new PropertyChangeEvent(new Date(), ""Day"", Integer.valueOf(1), Integer.valueOf(2)));
+        assertEquals(1, counter.getCount());",assertEquals\(,eventOccurred; event1; Day; Day,0; 0; 1; 1; 1; 2; 1,False,True
+testArray,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\SimpleToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(""<size=0>"", new ToStringBuilder(base).append(""a"", (Object) new Integer[0], false).toString());
+        assertEquals(""{",assertEquals\(,<size=0>; a,3; 4; 0; 0,False,True
+testCollection,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\SimpleToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(""<size=0>"", new ToStringBuilder(base).append(""a"", Collections.emptyList(), false).toString());
+        assertEquals(""[]"", new ToStringBuilder(base).append(""a"", Collections.emptyList(), true).toString());
+        assertEquals(""<size=1>"", new ToStringBuilder(base).append(""a"", Collections.singletonList(i3), false).toString());
+        assertEquals(""[3]"", new ToStringBuilder(base).append(""a"", Collections.singletonList(i3), true).toString());
+        assertEquals(""<size=2>"", new ToStringBuilder(base).append(""a"", Arrays.asList(i3, i4), false).toString());
+        assertEquals(""[3, 4]"", new ToStringBuilder(base).append(""a"", Arrays.asList(i3, i4), true).toString());",assertEquals\(,"<size=0>; a; []; a; <size=1>; a; [3]; a; <size=2>; a; [3, 4]; a",3; 4; 0; 1; 3; 2; 3; 4,True,True
+testObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\SimpleToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(""<null>"", new ToStringBuilder(base).append((Object) null).toString());
+        assertEquals(""3"", new ToStringBuilder(base).append(i3).toString());
+        assertEquals(""<null>"", new ToStringBuilder(base).append(""a"", (Object) null).toString());
+        assertEquals(""3"", new ToStringBuilder(base).append(""a"", i3).toString());
+        assertEquals(""3,4"", new ToStringBuilder(base).append(""a"", i3).append(""b"", i4).toString());
+        assertEquals(""<Integer>"", new ToStringBuilder(base).append(""a"", i3, false).toString());",assertEquals\(,"<null>; 3; <null>; a; 3; a; 3,4; a; b; <Integer>; a",3; 4; 3; 3; 3; 4,True,True
+testNullExceptionPassing,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\ContextedRuntimeExceptionTest.java,string,valueOf,"exceptionContext = new ContextedRuntimeException(TEST_MESSAGE_2, new Exception(TEST_MESSAGE), null)
+        .addContextValue(""test1"", null)
+        .addContextValue(""test2"", ""some value"")
+        .addContextValue(""test Date"", new Date())
+        .addContextValue(""test Nbr"", Integer.valueOf(5))
+        .addContextValue(""test Poorly written obj"", new ObjectWithFaultyToString());
+
+        final String message = exceptionContext.getMessage();
+        assertNotNull(message);",assertNotNull\(,test1; test2; some value; test Date; test Nbr; test Poorly written obj,5,True,True
+testNullExceptionPassing,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\ContextedExceptionTest.java,string,valueOf,"exceptionContext = new ContextedException(TEST_MESSAGE_2, new Exception(TEST_MESSAGE), null)
+        .addContextValue(""test1"", null)
+        .addContextValue(""test2"", ""some value"")
+        .addContextValue(""test Date"", new Date())
+        .addContextValue(""test Nbr"", Integer.valueOf(5))
+        .addContextValue(""test Poorly written obj"", new ObjectWithFaultyToString());
+
+        final String message = exceptionContext.getMessage();
+        assertNotNull(message);",assertNotNull\(,test1; test2; some value; test Date; test Nbr; test Poorly written obj,5,True,True
+testObjectBuild,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\CompareToBuilderTest.java,string,valueOf,"final TestObject o1 = new TestObject(4);
+        final TestObject o2 = new TestObject(4);
+        assertEquals(Integer.valueOf(0), new CompareToBuilder().append(o1, o1).build());
+        assertEquals(Integer.valueOf(0), new CompareToBuilder().append(o1, o2).build());
+        o2.setA(5);
+        assertTrue(new CompareToBuilder().append(o1, o2).build().intValue() < 0);
+        assertTrue(new CompareToBuilder().append(o2, o1).build().intValue() > 0);
+
+        assertTrue(new CompareToBuilder().append(o1, null).build().intValue() > 0);
+        assertEquals(Integer.valueOf(0), new CompareToBuilder().append((Object) null, null).build());
+        assertTrue(new CompareToBuilder().append(null, o1).build().intValue() < 0);",assertEquals\(; assertTrue\(,,4; 4; 0; 0; 5; 0; 0; 0; 0; 0,True,True
+TestLang747,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,string,valueOf,"assertEquals(Integer.valueOf(0x8000), NumberUtils.createNumber(""0x8000""));
+        assertEquals(Integer.valueOf(0x80000), NumberUtils.createNumber(""0x80000""));
+        assertEquals(Integer.valueOf(0x800000), NumberUtils.createNumber(""0x800000""));
+        assertEquals(Integer.valueOf(0x8000000), NumberUtils.createNumber(""0x8000000""));
+        assertEquals(Integer.valueOf(0x7FFFFFFF), NumberUtils.createNumber(""0x7FFFFFFF""));
+        assertEquals(Long.valueOf(0x80000000L), NumberUtils.createNumber(""0x80000000""));
+        assertEquals(Long.valueOf(0xFFFFFFFFL), NumberUtils.createNumber(""0xFFFFFFFF""));
+
+        // Leading zero tests
+        assertEquals(Integer.valueOf(0x8000000), NumberUtils.createNumber(""0x08000000""));
+        assertEquals(Integer.valueOf(0x7FFFFFFF), NumberUtils.createNumber(""0x007FFFFFFF""));
+        assertEquals(Long.valueOf(0x80000000L), NumberUtils.createNumber(""0x080000000""));
+        assertEquals(Long.valueOf(0xFFFFFFFFL), NumberUtils.createNumber(""0x00FFFFFFFF""));
+
+        assertEquals(Long.valueOf(0x800000000L), NumberUtils.createNumber(""0x800000000""));
+        assertEquals(Long.valueOf(0x8000000000L), NumberUtils.createNumber(""0x8000000000""));
+        assertEquals(Long.valueOf(0x80000000000L), NumberUtils.createNumber(""0x80000000000""));
+        assertEquals(Long.valueOf(0x800000000000L), NumberUtils.createNumber(""0x800000000000""));
+        assertEquals(Long.valueOf(0x8000000000000L), NumberUtils.createNumber(""0x8000000000000""));
+        assertEquals(Long.valueOf(0x80000000000000L), NumberUtils.createNumber(""0x80000000000000""));
+        assertEquals(Long.valueOf(0x800000000000000L), NumberUtils.createNumber(""0x800000000000000""));
+        assertEquals(Long.valueOf(0x7FFFFFFFFFFFFFFFL), NumberUtils.createNumber(""0x7FFFFFFFFFFFFFFF""));
+        // Cannot use a hex constant such as 0x8000000000000000L here as that is interpreted as a negative long
+        assertEquals(new BigInteger(""8000000000000000"", 16), NumberUtils.createNumber(""0x8000000000000000""));
+        assertEquals(new BigInteger(""FFFFFFFFFFFFFFFF"", 16), NumberUtils.createNumber(""0xFFFFFFFFFFFFFFFF""));
+
+        // Leading zero tests
+        assertEquals(Long.valueOf(0x80000000000000L), NumberUtils.createNumber(""0x00080000000000000""));
+        assertEquals(Long.valueOf(0x800000000000000L), NumberUtils.createNumber(""0x0800000000000000""));
+        assertEquals(Long.valueOf(0x7FFFFFFFFFFFFFFFL), NumberUtils.createNumber(""0x07FFFFFFFFFFFFFFF""));
+        // Cannot use a hex constant such as 0x8000000000000000L here as that is interpreted as a negative long
+        assertEquals(new BigInteger(""8000000000000000"", 16), NumberUtils.createNumber(""0x00008000000000000000""));
+        assertEquals(new BigInteger(""FFFFFFFFFFFFFFFF"", 16), NumberUtils.createNumber(""0x0FFFFFFFFFFFFFFFF""));",assertEquals\(,0x8000; 0x80000; 0x800000; 0x8000000; 0x7FFFFFFF; 0x80000000; 0xFFFFFFFF; 0x08000000; 0x007FFFFFFF; 0x080000000; 0x00FFFFFFFF; 0x800000000; 0x8000000000; 0x80000000000; 0x800000000000; 0x8000000000000; 0x80000000000000; 0x800000000000000; 0x7FFFFFFFFFFFFFFF; 8000000000000000; 0x8000000000000000; FFFFFFFFFFFFFFFF; 0xFFFFFFFFFFFFFFFF; 0x00080000000000000; 0x0800000000000000; 0x07FFFFFFFFFFFFFFF; 8000000000000000; 0x00008000000000000000; FFFFFFFFFFFFFFFF; 0x0FFFFFFFFFFFFFFFF,8000000000000000; 16; 16; 8000000000000000; 16; 16,True,True
+testCreateInteger,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,string,valueOf,"assertEquals(Integer.valueOf(""12345""), NumberUtils.createInteger(""12345""), ""createInteger(String) failed"");
+        assertNull(NumberUtils.createInteger(null), ""createInteger(null) failed"");
+        testCreateIntegerFailure("""");
+        testCreateIntegerFailure("" "");
+        testCreateIntegerFailure(""\b\t\n\f\r"");
+        // Funky whitespaces
+        testCreateIntegerFailure(""\u00A0\uFEFF\u000B\u000C\u001C\u001D\u001E\u001F"");
+        // LANG-1645
+        assertEquals(Integer.decode(""+0xF""), NumberUtils.createInteger(""+0xF""));",assertEquals\(; assertNull\(,12345; 12345; createInteger(String) failed; createInteger(null) failed; ;  ; \b\t\n\f\r; \u00A0\uFEFF\u000B\u000C\u001C\u001D\u001E\u001F; +0xF; +0xF,12345; 12345; 1645,True,True
+testCreateNumber,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,string,valueOf,"// a lot of things can go wrong
+        assertEquals(Float.valueOf(""1234.5""), NumberUtils.createNumber(""1234.5""), ""createNumber(String) 1 failed"");
+        assertEquals(Integer.valueOf(""12345""), NumberUtils.createNumber(""12345""), ""createNumber(String) 2 failed"");
+        assertEquals(Double.valueOf(""1234.5""), NumberUtils.createNumber(""1234.5D""), ""createNumber(String) 3 failed"");
+        assertEquals(Double.valueOf(""1234.5""), NumberUtils.createNumber(""1234.5d""), ""createNumber(String) 3 failed"");
+        assertEquals(Float.valueOf(""1234.5""), NumberUtils.createNumber(""1234.5F""), ""createNumber(String) 4 failed"");
+        assertEquals(Float.valueOf(""1234.5""), NumberUtils.createNumber(""1234.5f""), ""createNumber(String) 4 failed"");
+        assertEquals(Long.valueOf(Integer.MAX_VALUE + 1L), NumberUtils.createNumber("""" + (Integer.MAX_VALUE + 1L)),
+            ""createNumber(String) 5 failed"");
+        assertEquals(Long.valueOf(12345), NumberUtils.createNumber(""12345L""), ""createNumber(String) 6 failed"");
+        assertEquals(Long.valueOf(12345), NumberUtils.createNumber(""12345l""), ""createNumber(String) 6 failed"");
+        assertEquals(Float.valueOf(""-1234.5""), NumberUtils.createNumber(""-1234.5""), ""createNumber(String) 7 failed"");
+        assertEquals(Integer.valueOf(""-12345""), NumberUtils.createNumber(""-12345""), ""createNumber(String) 8 failed"");
+        assertEquals(0xFADE, NumberUtils.createNumber(""0xFADE"").intValue(), ""createNumber(String) 9a failed"");
+        assertEquals(0xFADE, NumberUtils.createNumber(""0Xfade"").intValue(), ""createNumber(String) 9b failed"");
+        assertEquals(-0xFADE, NumberUtils.createNumber(""-0xFADE"").intValue(), ""createNumber(String) 10a failed"");
+        assertEquals(-0xFADE, NumberUtils.createNumber(""-0Xfade"").intValue(), ""createNumber(String) 10b failed"");
+        assertEquals(Double.valueOf(""1.1E200""), NumberUtils.createNumber(""1.1E200""), ""createNumber(String) 11 failed"");
+        assertEquals(Float.valueOf(""1.1E20""), NumberUtils.createNumber(""1.1E20""), ""createNumber(String) 12 failed"");
+        assertEquals(Double.valueOf(""-1.1E200""), NumberUtils.createNumber(""-1.1E200""),
+            ""createNumber(String) 13 failed"");
+        assertEquals(Double.valueOf(""1.1E-200""), NumberUtils.createNumber(""1.1E-200""),
+            ""createNumber(String) 14 failed"");
+        assertNull(NumberUtils.createNumber(null), ""createNumber(null) failed"");
+        assertEquals(new BigInteger(""12345678901234567890""), NumberUtils.createNumber(""12345678901234567890L""),
+            ""createNumber(String) failed"");
+
+        assertEquals(new BigDecimal(""1.1E-700""), NumberUtils.createNumber(""1.1E-700F""),
+            ""createNumber(String) 15 failed"");
+
+        assertEquals(Long.valueOf(""10"" + Integer.MAX_VALUE), NumberUtils.createNumber(""10"" + Integer.MAX_VALUE + ""L""),
+            ""createNumber(String) 16 failed"");
+        assertEquals(Long.valueOf(""10"" + Integer.MAX_VALUE), NumberUtils.createNumber(""10"" + Integer.MAX_VALUE),
+            ""createNumber(String) 17 failed"");
+        assertEquals(new BigInteger(""10"" + Long.MAX_VALUE), NumberUtils.createNumber(""10"" + Long.MAX_VALUE),
+            ""createNumber(String) 18 failed"");
+
+        // LANG-521
+        assertEquals(Float.valueOf(""2.""), NumberUtils.createNumber(""2.""), ""createNumber(String) LANG-521 failed"");
+
+        // LANG-638
+        assertFalse(checkCreateNumber(""1eE""), ""createNumber(String) succeeded"");
+
+        // LANG-693
+        assertEquals(Double.valueOf(Double.MAX_VALUE), NumberUtils.createNumber("""" + Double.MAX_VALUE),
+            ""createNumber(String) LANG-693 failed"");
+
+        // LANG-822
+        // ensure that the underlying negative number would create a BigDecimal
+        final Number bigNum = NumberUtils.createNumber(""-1.1E-700F"");
+        assertNotNull(bigNum);
+        assertEquals(BigDecimal.class, bigNum.getClass());
+
+        // LANG-1018
+        assertEquals(Double.valueOf(""-160952.54""), NumberUtils.createNumber(""-160952.54""),
+            ""createNumber(String) LANG-1018 failed"");
+        // LANG-1187
+        assertEquals(Double.valueOf(""6264583.33""), NumberUtils.createNumber(""6264583.33""),
+            ""createNumber(String) LANG-1187 failed"");
+        // LANG-1215
+        assertEquals(Double.valueOf(""193343.82""), NumberUtils.createNumber(""193343.82""),
+            ""createNumber(String) LANG-1215 failed"");
+        // LANG-1060
+        assertEquals(Double.valueOf(""001234.5678""), NumberUtils.createNumber(""001234.5678""),
+            ""createNumber(String) LANG-1060a failed"");
+        assertEquals(Double.valueOf(""+001234.5678""), NumberUtils.createNumber(""+001234.5678""),
+            ""createNumber(String) LANG-1060b failed"");
+        assertEquals(Double.valueOf(""-001234.5678""), NumberUtils.createNumber(""-001234.5678""),
+            ""createNumber(String) LANG-1060c failed"");
+        assertEquals(Double.valueOf(""0000.00000""), NumberUtils.createNumber(""0000.00000d""),
+            ""createNumber(String) LANG-1060d failed"");
+        assertEquals(Float.valueOf(""001234.56""), NumberUtils.createNumber(""001234.56""),
+            ""createNumber(String) LANG-1060e failed"");
+        assertEquals(Float.valueOf(""+001234.56""), NumberUtils.createNumber(""+001234.56""),
+            ""createNumber(String) LANG-1060f failed"");
+        assertEquals(Float.valueOf(""-001234.56""), NumberUtils.createNumber(""-001234.56""),
+            ""createNumber(String) LANG-1060g failed"");
+        assertEquals(Float.valueOf(""0000.10""), NumberUtils.createNumber(""0000.10""),
+            ""createNumber(String) LANG-1060h failed"");
+        assertEquals(Float.valueOf(""001.1E20""), NumberUtils.createNumber(""001.1E20""),
+            ""createNumber(String) LANG-1060i failed"");
+        assertEquals(Float.valueOf(""+001.1E20""), NumberUtils.createNumber(""+001.1E20""),
+            ""createNumber(String) LANG-1060j failed"");
+        assertEquals(Float.valueOf(""-001.1E20""), NumberUtils.createNumber(""-001.1E20""),
+            ""createNumber(String) LANG-1060k failed"");
+        assertEquals(Double.valueOf(""001.1E200""), NumberUtils.createNumber(""001.1E200""),
+            ""createNumber(String) LANG-1060l failed"");
+        assertEquals(Double.valueOf(""+001.1E200""), NumberUtils.createNumber(""+001.1E200""),
+            ""createNumber(String) LANG-1060m failed"");
+        assertEquals(Double.valueOf(""-001.1E200""), NumberUtils.createNumber(""-001.1E200""),
+            ""createNumber(String) LANG-1060n failed"");
+        // LANG-1645
+        assertEquals(Integer.decode(""+0xF""), NumberUtils.createNumber(""+0xF""),
+            ""createNumber(String) LANG-1645a failed"");
+        assertEquals(Long.decode(""+0xFFFFFFFF""), NumberUtils.createNumber(""+0xFFFFFFFF""),
+            ""createNumber(String) LANG-1645b failed"");
+        assertEquals(new BigInteger(""+FFFFFFFFFFFFFFFF"", 16), NumberUtils.createNumber(""+0xFFFFFFFFFFFFFFFF""),
+            ""createNumber(String) LANG-1645c failed"");",assertEquals\(; assertFalse\(; assertNull\(; assertNotNull\(,1234.5; 1234.5; createNumber(String) 1 failed; 12345; 12345; createNumber(String) 2 failed; 1234.5; 1234.5D; createNumber(String) 3 failed; 1234.5; 1234.5d; createNumber(String) 3 failed; 1234.5; 1234.5F; createNumber(String) 4 failed; 1234.5; 1234.5f; createNumber(String) 4 failed; ; createNumber(String) 5 failed; 12345L; createNumber(String) 6 failed; 12345l; createNumber(String) 6 failed; -1234.5; -1234.5; createNumber(String) 7 failed; -12345; -12345; createNumber(String) 8 failed; 0xFADE; createNumber(String) 9a failed; 0Xfade; createNumber(String) 9b failed; -0xFADE; createNumber(String) 10a failed; -0Xfade; createNumber(String) 10b failed; 1.1E200; 1.1E200; createNumber(String) 11 failed; 1.1E20; 1.1E20; createNumber(String) 12 failed; -1.1E200; -1.1E200; createNumber(String) 13 failed; 1.1E-200; 1.1E-200; createNumber(String) 14 failed; createNumber(null) failed; 12345678901234567890; 12345678901234567890L; createNumber(String) failed; 1.1E-700; 1.1E-700F; createNumber(String) 15 failed; 10; 10; L; createNumber(String) 16 failed; 10; 10; createNumber(String) 17 failed; 10; 10; createNumber(String) 18 failed; 2.; 2.; createNumber(String) LANG-521 failed; 1eE; createNumber(String) succeeded; ; createNumber(String) LANG-693 failed; -1.1E-700F; -160952.54; -160952.54; createNumber(String) LANG-1018 failed; 6264583.33; 6264583.33; createNumber(String) LANG-1187 failed; 193343.82; 193343.82; createNumber(String) LANG-1215 failed; 001234.5678; 001234.5678; createNumber(String) LANG-1060a failed; +001234.5678; +001234.5678; createNumber(String) LANG-1060b failed; -001234.5678; -001234.5678; createNumber(String) LANG-1060c failed; 0000.00000; 0000.00000d; createNumber(String) LANG-1060d failed; 001234.56; 001234.56; createNumber(String) LANG-1060e failed; +001234.56; +001234.56; createNumber(String) LANG-1060f failed; -001234.56; -001234.56; createNumber(String) LANG-1060g failed; 0000.10; 0000.10; createNumber(String) LANG-1060h failed; 001.1E20; 001.1E20; createNumber(String) LANG-1060i failed; +001.1E20; +001.1E20; createNumber(String) LANG-1060j failed; -001.1E20; -001.1E20; createNumber(String) LANG-1060k failed; 001.1E200; 001.1E200; createNumber(String) LANG-1060l failed; +001.1E200; +001.1E200; createNumber(String) LANG-1060m failed; -001.1E200; -001.1E200; createNumber(String) LANG-1060n failed; +0xF; +0xF; createNumber(String) LANG-1645a failed; +0xFFFFFFFF; +0xFFFFFFFF; createNumber(String) LANG-1645b failed; +FFFFFFFFFFFFFFFF; +0xFFFFFFFFFFFFFFFF; createNumber(String) LANG-1645c failed,1234; 5; 1234; 5; 1; 12345; 12345; 2; 1234; 5; 1234; 3; 1234; 5; 1234; 3; 1234; 5; 1234; 4; 1234; 5; 1234; 4; 5; 12345; 6; 12345; 6; 1234; 5; 1234; 5; 7; 12345; 12345; 8; 1; 1; 11; 1; 1; 12; 1; 1; 13; 1; 200; 1; 200; 14; 12345678901234567890; 1; 700; 1; 15; 10; 10; 16; 10; 10; 17; 10; 10; 18; 521; 2; 2; 521; 638; 693; 693; 822; 1; 1018; 160952; 54; 160952; 54; 1018; 1187; 6264583; 33; 6264583; 33; 1187; 1215; 193343; 82; 193343; 82; 1215; 1060; 001234; 5678; 001234; 5678; 001234; 5678; 001234; 5678; 001234; 5678; 001234; 5678; 0000; 00000; 0000; 001234; 56; 001234; 56; 001234; 56; 001234; 56; 001234; 56; 001234; 56; 0000; 10; 0000; 10; 001; 001; 001; 001; 001; 001; 001; 001; 001; 001; 001; 001; 1645; 16,True,True
+testCreateNumberMagnitude,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,string,valueOf,"// Test Float.MAX_VALUE, and same with +1 in final digit to check conversion changes to next Number type
+        assertEquals(Float.valueOf(Float.MAX_VALUE), NumberUtils.createNumber(""3.4028235e+38""));
+        assertEquals(Double.valueOf(3.4028236e+38), NumberUtils.createNumber(""3.4028236e+38""));
+
+        // Test Double.MAX_VALUE
+        assertEquals(Double.valueOf(Double.MAX_VALUE), NumberUtils.createNumber(""1.7976931348623157e+308""));
+        // Test with +2 in final digit (+1 does not cause roll-over to BigDecimal)
+        assertEquals(new BigDecimal(""1.7976931348623159e+308""), NumberUtils.createNumber(""1.7976931348623159e+308""));
+
+        // Requested type is parsed as zero but the value is not zero
+        final Double nonZero1 = Double.valueOf((double) Float.MIN_VALUE / 2);
+        assertEquals(nonZero1, NumberUtils.createNumber(nonZero1.toString()));
+        assertEquals(nonZero1, NumberUtils.createNumber(nonZero1 + ""F""));
+        // Smallest double is 4.9e-324.
+        // Test a number with zero before and/or after the decimal place to hit edge cases.
+        final BigDecimal nonZero2 = new BigDecimal(""4.9e-325"");
+        assertEquals(nonZero2, NumberUtils.createNumber(""4.9e-325""));
+        assertEquals(nonZero2, NumberUtils.createNumber(""4.9e-325D""));
+        final BigDecimal nonZero3 = new BigDecimal(""1e-325"");
+        assertEquals(nonZero3, NumberUtils.createNumber(""1e-325""));
+        assertEquals(nonZero3, NumberUtils.createNumber(""1e-325D""));
+        final BigDecimal nonZero4 = new BigDecimal(""0.1e-325"");
+        assertEquals(nonZero4, NumberUtils.createNumber(""0.1e-325""));
+        assertEquals(nonZero4, NumberUtils.createNumber(""0.1e-325D""));
+
+        assertEquals(Integer.valueOf(0x12345678), NumberUtils.createNumber(""0x12345678""));
+        assertEquals(Long.valueOf(0x123456789L), NumberUtils.createNumber(""0x123456789""));
+
+        assertEquals(Long.valueOf(0x7fffffffffffffffL), NumberUtils.createNumber(""0x7fffffffffffffff""));
+        // Does not appear to be a way to create a literal BigInteger of this magnitude
+        assertEquals(new BigInteger(""7fffffffffffffff0"", 16), NumberUtils.createNumber(""0x7fffffffffffffff0""));
+
+        assertEquals(Long.valueOf(0x7fffffffffffffffL), NumberUtils.createNumber(""#7fffffffffffffff""));
+        assertEquals(new BigInteger(""7fffffffffffffff0"", 16), NumberUtils.createNumber(""#7fffffffffffffff0""));
+
+        assertEquals(Integer.valueOf(017777777777), NumberUtils.createNumber(""017777777777"")); // 31 bits
+        assertEquals(Long.valueOf(037777777777L), NumberUtils.createNumber(""037777777777"")); // 32 bits
+
+        // 63 bits
+        assertEquals(Long.valueOf(0777777777777777777777L), NumberUtils.createNumber(""0777777777777777777777""));
+        // 64 bits
+        assertEquals(new BigInteger(""1777777777777777777777"", 8), NumberUtils.createNumber(""01777777777777777777777""));",assertEquals\(,3.4028235e+38; 3.4028236e+38; 1.7976931348623157e+308; 1.7976931348623159e+308; 1.7976931348623159e+308; F; 4.9e-325; 4.9e-325; 4.9e-325D; 1e-325; 1e-325; 1e-325D; 0.1e-325; 0.1e-325; 0.1e-325D; 0x12345678; 0x123456789; 0x7fffffffffffffff; 7fffffffffffffff0; 0x7fffffffffffffff0; #7fffffffffffffff; 7fffffffffffffff0; #7fffffffffffffff0; 017777777777; 037777777777; 0777777777777777777777; 1777777777777777777777; 01777777777777777777777,1; 3; 38; 3; 38; 3; 38; 1; 308; 2; 1; 1; 308; 1; 308; 2; 4; 324; 4; 325; 4; 325; 4; 325; 325; 0; 325; 0; 325; 0; 16; 16; 017777777777; 017777777777; 31; 037777777777; 32; 63; 0777777777777777777777; 64; 1777777777777777777777; 8; 01777777777777777777777,True,True
+testCreateNumberZero,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,string,valueOf,"// Handle integers
+        assertEquals(Integer.valueOf(0), NumberUtils.createNumber(""0""));
+        assertEquals(Integer.valueOf(0), NumberUtils.createNumber(""-0""));
+        assertEquals(Long.valueOf(0), NumberUtils.createNumber(""0L""));
+        assertEquals(Long.valueOf(0), NumberUtils.createNumber(""-0L""));
+
+        // Handle floating-point with optional leading sign, trailing exponent (eX)
+        // and format specifier (F or D).
+        // This should allow: 0. ; .0 ; 0.0 ; 0 (if exponent or format specifier is present)
+
+        // Exponent does not matter for zero
+        final int[] exponents = {-2345, 0, 13",assertEquals\(,0; -0; 0L; -0L,0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 2345; 0; 13,True,True
+TestLang747,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,string,valueOf,"assertEquals(Integer.valueOf(0x8000), NumberUtils.createNumber(""0x8000""));
+        assertEquals(Integer.valueOf(0x80000), NumberUtils.createNumber(""0x80000""));
+        assertEquals(Integer.valueOf(0x800000), NumberUtils.createNumber(""0x800000""));
+        assertEquals(Integer.valueOf(0x8000000), NumberUtils.createNumber(""0x8000000""));
+        assertEquals(Integer.valueOf(0x7FFFFFFF), NumberUtils.createNumber(""0x7FFFFFFF""));
+        assertEquals(Long.valueOf(0x80000000L), NumberUtils.createNumber(""0x80000000""));
+        assertEquals(Long.valueOf(0xFFFFFFFFL), NumberUtils.createNumber(""0xFFFFFFFF""));
+
+        // Leading zero tests
+        assertEquals(Integer.valueOf(0x8000000), NumberUtils.createNumber(""0x08000000""));
+        assertEquals(Integer.valueOf(0x7FFFFFFF), NumberUtils.createNumber(""0x007FFFFFFF""));
+        assertEquals(Long.valueOf(0x80000000L), NumberUtils.createNumber(""0x080000000""));
+        assertEquals(Long.valueOf(0xFFFFFFFFL), NumberUtils.createNumber(""0x00FFFFFFFF""));
+
+        assertEquals(Long.valueOf(0x800000000L), NumberUtils.createNumber(""0x800000000""));
+        assertEquals(Long.valueOf(0x8000000000L), NumberUtils.createNumber(""0x8000000000""));
+        assertEquals(Long.valueOf(0x80000000000L), NumberUtils.createNumber(""0x80000000000""));
+        assertEquals(Long.valueOf(0x800000000000L), NumberUtils.createNumber(""0x800000000000""));
+        assertEquals(Long.valueOf(0x8000000000000L), NumberUtils.createNumber(""0x8000000000000""));
+        assertEquals(Long.valueOf(0x80000000000000L), NumberUtils.createNumber(""0x80000000000000""));
+        assertEquals(Long.valueOf(0x800000000000000L), NumberUtils.createNumber(""0x800000000000000""));
+        assertEquals(Long.valueOf(0x7FFFFFFFFFFFFFFFL), NumberUtils.createNumber(""0x7FFFFFFFFFFFFFFF""));
+        // Cannot use a hex constant such as 0x8000000000000000L here as that is interpreted as a negative long
+        assertEquals(new BigInteger(""8000000000000000"", 16), NumberUtils.createNumber(""0x8000000000000000""));
+        assertEquals(new BigInteger(""FFFFFFFFFFFFFFFF"", 16), NumberUtils.createNumber(""0xFFFFFFFFFFFFFFFF""));
+
+        // Leading zero tests
+        assertEquals(Long.valueOf(0x80000000000000L), NumberUtils.createNumber(""0x00080000000000000""));
+        assertEquals(Long.valueOf(0x800000000000000L), NumberUtils.createNumber(""0x0800000000000000""));
+        assertEquals(Long.valueOf(0x7FFFFFFFFFFFFFFFL), NumberUtils.createNumber(""0x07FFFFFFFFFFFFFFF""));
+        // Cannot use a hex constant such as 0x8000000000000000L here as that is interpreted as a negative long
+        assertEquals(new BigInteger(""8000000000000000"", 16), NumberUtils.createNumber(""0x00008000000000000000""));
+        assertEquals(new BigInteger(""FFFFFFFFFFFFFFFF"", 16), NumberUtils.createNumber(""0x0FFFFFFFFFFFFFFFF""));",assertEquals\(,0x8000; 0x80000; 0x800000; 0x8000000; 0x7FFFFFFF; 0x80000000; 0xFFFFFFFF; 0x08000000; 0x007FFFFFFF; 0x080000000; 0x00FFFFFFFF; 0x800000000; 0x8000000000; 0x80000000000; 0x800000000000; 0x8000000000000; 0x80000000000000; 0x800000000000000; 0x7FFFFFFFFFFFFFFF; 8000000000000000; 0x8000000000000000; FFFFFFFFFFFFFFFF; 0xFFFFFFFFFFFFFFFF; 0x00080000000000000; 0x0800000000000000; 0x07FFFFFFFFFFFFFFF; 8000000000000000; 0x00008000000000000000; FFFFFFFFFFFFFFFF; 0x0FFFFFFFFFFFFFFFF,8000000000000000; 16; 16; 8000000000000000; 16; 16,True,True
+testAppendln_Object,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderAppendInsertTest.java,string,valueOf,"final StrBuilder sb = new StrBuilder();
+        sb.appendln((Object) null);
+        assertEquals("""" + SEP, sb.toString());
+
+        sb.appendln(FOO);
+        assertEquals(SEP + ""foo"" + SEP, sb.toString());
+
+        sb.appendln(Integer.valueOf(6));
+        assertEquals(SEP + ""foo"" + SEP + ""6"" + SEP, sb.toString());",assertEquals\(,; foo; foo; 6,6; 6,True,True
+testObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\JsonToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertThrows(UnsupportedOperationException.class, () -> new ToStringBuilder(base).append((Object) null).toString());
+        assertThrows(UnsupportedOperationException.class, () -> new ToStringBuilder(base).append(i3).toString());
+        assertEquals(""{\""a\"":null",assertEquals\(; assertThrows\(,{\,3; 4,True,True
+testEquals,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\FractionTest.java,string,valueOf,"Fraction f1;
+        Fraction f2;
+
+        f1 = Fraction.getFraction(3, 5);
+        assertNotEquals(null, f1);
+        assertNotEquals(f1, new Object());
+        assertNotEquals(f1, Integer.valueOf(6));
+
+        f1 = Fraction.getFraction(3, 5);
+        f2 = Fraction.getFraction(2, 5);
+        assertNotEquals(f1, f2);
+        assertEquals(f1, f1);
+        assertEquals(f2, f2);
+
+        f2 = Fraction.getFraction(3, 5);
+        assertEquals(f1, f2);
+
+        f2 = Fraction.getFraction(6, 10);
+        assertNotEquals(f1, f2);",assertEquals\(,,3; 5; 6; 3; 5; 2; 5; 3; 5; 6; 10,True,True
+testMapLookup,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrLookupTest.java,string,valueOf,"final Map<String, Object> map = new HashMap<>();
+        map.put(""key"", ""value"");
+        map.put(""number"", Integer.valueOf(2));
+        assertEquals(""value"", StrLookup.mapLookup(map).lookup(""key""));
+        assertEquals(""2"", StrLookup.mapLookup(map).lookup(""number""));
+        assertNull(StrLookup.mapLookup(map).lookup(null));
+        assertNull(StrLookup.mapLookup(map).lookup(""""));
+        assertNull(StrLookup.mapLookup(map).lookup(""other""));",assertEquals\(; assertNull\(,key; value; number; value; key; 2; number; ; other,2; 2,True,True
+testInt,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\DiffBuilderTest.java,string,valueOf,"final TypeTestClass class1 = new TypeTestClass();
+        final TypeTestClass class2 = new TypeTestClass();
+        class2.intField = 42;
+        final DiffResult<TypeTestClass> list = class1.diff(class2);
+        assertEquals(1, list.getNumberOfDiffs());
+        final Diff<?> diff = list.getDiffs().get(0);
+        assertEquals(Integer.valueOf(class1.intField), diff.getLeft());
+        assertEquals(Integer.valueOf(class2.intField), diff.getRight());",assertEquals\(,,42; 1; 0,False,True
+testObjectsNotSameButEqual,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\DiffBuilderTest.java,string,valueOf,"final TypeTestClass left = new TypeTestClass();
+        left.objectField = Integer.valueOf(1000);
+        final TypeTestClass right = new TypeTestClass();
+        right.objectField = Integer.valueOf(1000);
+        assertNotSame(left.objectField, right.objectField);
+        assertEquals(left.objectField, right.objectField);
+
+        final DiffResult<TypeTestClass> list = left.diff(right);
+        assertEquals(0, list.getNumberOfDiffs());",assertEquals\(; assertNotSame\(,,1000; 1000; 0,False,True
+testAddAndGetValueObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\mutable\MutableIntTest.java,string,valueOf,"final MutableInt mutableInteger = new MutableInt(0);
+        final int result = mutableInteger.addAndGet(Integer.valueOf(1));
+
+        assertEquals(1, result);
+        assertEquals(1, mutableInteger.intValue());",assertEquals\(,,0; 1; 1; 1,False,True
+testAddValueObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\mutable\MutableIntTest.java,string,valueOf,"final MutableInt mutNum = new MutableInt(1);
+        mutNum.add(Integer.valueOf(1));
+
+        assertEquals(2, mutNum.intValue());
+        assertEquals(2L, mutNum.longValue());",assertEquals\(,,1; 1; 2,False,True
+testConstructors,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\mutable\MutableIntTest.java,string,valueOf,"assertEquals(0, new MutableInt().intValue());
+
+        assertEquals(1, new MutableInt(1).intValue());
+
+        assertEquals(2, new MutableInt(Integer.valueOf(2)).intValue());
+        assertEquals(3, new MutableInt(new MutableLong(3)).intValue());
+
+        assertEquals(2, new MutableInt(""2"").intValue());",assertEquals\(,2,0; 1; 1; 2; 2; 3; 3; 2; 2,False,True
+testGetAndAddValueObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\mutable\MutableIntTest.java,string,valueOf,"final MutableInt mutableInteger = new MutableInt(0);
+        final int result = mutableInteger.getAndAdd(Integer.valueOf(1));
+
+        assertEquals(0, result);
+        assertEquals(1, mutableInteger.intValue());",assertEquals\(,,0; 1; 0; 1,False,True
+testGetSet,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\mutable\MutableIntTest.java,string,valueOf,"final MutableInt mutNum = new MutableInt(0);
+        assertEquals(0, new MutableInt().intValue());
+        assertEquals(Integer.valueOf(0), new MutableInt().get());
+        assertEquals(Integer.valueOf(0), new MutableInt().getValue());
+
+        mutNum.setValue(1);
+        assertEquals(1, mutNum.intValue());
+        assertEquals(Integer.valueOf(1), mutNum.get());
+        assertEquals(Integer.valueOf(1), mutNum.getValue());
+
+        mutNum.setValue(Integer.valueOf(2));
+        assertEquals(2, mutNum.intValue());
+        assertEquals(Integer.valueOf(2), mutNum.get());
+        assertEquals(Integer.valueOf(2), mutNum.getValue());
+
+        mutNum.setValue(new MutableLong(3));
+        assertEquals(3, mutNum.intValue());
+        assertEquals(Integer.valueOf(3), mutNum.get());
+        assertEquals(Integer.valueOf(3), mutNum.getValue());",assertEquals\(,,0; 0; 0; 0; 1; 1; 1; 1; 2; 2; 2; 2; 3; 3; 3; 3,False,True
+testHashCode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\mutable\MutableIntTest.java,string,valueOf,"final MutableInt mutNumA = new MutableInt(0);
+        final MutableInt mutNumB = new MutableInt(0);
+        final MutableInt mutNumC = new MutableInt(1);
+
+        assertEquals(mutNumA.hashCode(), mutNumA.hashCode());
+        assertEquals(mutNumA.hashCode(), mutNumB.hashCode());
+        assertNotEquals(mutNumA.hashCode(), mutNumC.hashCode());
+        assertEquals(mutNumA.hashCode(), Integer.valueOf(0).hashCode());",assertEquals\(,,0; 0; 1; 0,False,True
+testSubtractValueObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\mutable\MutableIntTest.java,string,valueOf,"final MutableInt mutNum = new MutableInt(1);
+        mutNum.subtract(Integer.valueOf(1));
+
+        assertEquals(0, mutNum.intValue());
+        assertEquals(0L, mutNum.longValue());",assertEquals\(,,1; 1; 0,False,True
+testToInteger,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\mutable\MutableIntTest.java,string,valueOf,"assertEquals(Integer.valueOf(0), new MutableInt(0).toInteger());
+        assertEquals(Integer.valueOf(123), new MutableInt(123).toInteger());",assertEquals\(,,0; 0; 123; 123,False,True
+testSimpleStreamForEach,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StreamsTest.java,string,valueOf,"final List<String> input = Arrays.asList(""1"", ""2"", ""3"", ""4"", ""5"", ""6"");
+        final List<Integer> output = new ArrayList<>();
+        Functions.stream(input).forEach(s -> output.add(Integer.valueOf(s)));
+        assertEquals(6, output.size());
+        for (int i = 0; i < 6; i++) {
+            assertEquals(i + 1, output.get(i).intValue());",assertEquals\(,1; 2; 3; 4; 5; 6,1; 2; 3; 4; 5; 6; 6; 0; 6; 1,False,True
+testArray,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\NoClassNameToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(""[a=<size=0>]"", new ToStringBuilder(base).append(""a"", (Object) new Integer[0], false).toString());
+        assertEquals(""[a={",assertEquals\(,[a=<size=0>]; a,3; 4; 0; 0,False,True
+testCollection,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\NoClassNameToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(""[a=<size=0>]"", new ToStringBuilder(base).append(""a"", Collections.emptyList(), false).toString());
+        assertEquals(""[a=[]]"", new ToStringBuilder(base).append(""a"", Collections.emptyList(), true).toString());
+        assertEquals(""[a=<size=1>]"", new ToStringBuilder(base).append(""a"", Collections.singletonList(i3), false).toString());
+        assertEquals(""[a=[3]]"", new ToStringBuilder(base).append(""a"", Collections.singletonList(i3), true).toString());
+        assertEquals(""[a=<size=2>]"", new ToStringBuilder(base).append(""a"", Arrays.asList(i3, i4), false).toString());
+        assertEquals(""[a=[3, 4]]"", new ToStringBuilder(base).append(""a"", Arrays.asList(i3, i4), true).toString());",assertEquals\(,"[a=<size=0>]; a; [a=[]]; a; [a=<size=1>]; a; [a=[3]]; a; [a=<size=2>]; a; [a=[3, 4]]; a",3; 4; 0; 1; 3; 2; 3; 4,True,True
+testObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\NoClassNameToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(""[<null>]"", new ToStringBuilder(base).append((Object) null).toString());
+        assertEquals(""[3]"", new ToStringBuilder(base).append(i3).toString());
+        assertEquals(""[a=<null>]"", new ToStringBuilder(base).append(""a"", (Object) null).toString());
+        assertEquals(""[a=3]"", new ToStringBuilder(base).append(""a"", i3).toString());
+        assertEquals(""[a=3,b=4]"", new ToStringBuilder(base).append(""a"", i3).append(""b"", i4).toString());
+        assertEquals(""[a=<Integer>]"", new ToStringBuilder(base).append(""a"", i3, false).toString());",assertEquals\(,"[<null>]; [3]; [a=<null>]; a; [a=3]; a; [a=3,b=4]; a; b; [a=<Integer>]; a",3; 4; 3; 3; 3; 4,True,True
+testArray,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\DefaultToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(baseStr + ""[a=<size=0>]"", new ToStringBuilder(base).append(""a"", (Object) new Integer[0], false).toString());
+        assertEquals(baseStr + ""[a={",assertEquals\(,[a=<size=0>]; a,3; 4; 0; 0,False,True
+testCollection,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\DefaultToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(baseStr + ""[a=<size=0>]"", new ToStringBuilder(base).append(""a"", Collections.emptyList(), false).toString());
+        assertEquals(baseStr + ""[a=[]]"", new ToStringBuilder(base).append(""a"", Collections.emptyList(), true).toString());
+        assertEquals(baseStr + ""[a=<size=1>]"", new ToStringBuilder(base).append(""a"", Collections.singletonList(i3), false).toString());
+        assertEquals(baseStr + ""[a=[3]]"", new ToStringBuilder(base).append(""a"", Collections.singletonList(i3), true).toString());
+        assertEquals(baseStr + ""[a=<size=2>]"", new ToStringBuilder(base).append(""a"", Arrays.asList(i3, i4), false).toString());
+        assertEquals(baseStr + ""[a=[3, 4]]"", new ToStringBuilder(base).append(""a"", Arrays.asList(i3, i4), true).toString());",assertEquals\(,"[a=<size=0>]; a; [a=[]]; a; [a=<size=1>]; a; [a=[3]]; a; [a=<size=2>]; a; [a=[3, 4]]; a",3; 4; 0; 1; 3; 2; 3; 4,True,True
+testObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\DefaultToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(baseStr + ""[<null>]"", new ToStringBuilder(base).append((Object) null).toString());
+        assertEquals(baseStr + ""[3]"", new ToStringBuilder(base).append(i3).toString());
+        assertEquals(baseStr + ""[a=<null>]"", new ToStringBuilder(base).append(""a"", (Object) null).toString());
+        assertEquals(baseStr + ""[a=3]"", new ToStringBuilder(base).append(""a"", i3).toString());
+        assertEquals(baseStr + ""[a=3,b=4]"", new ToStringBuilder(base).append(""a"", i3).append(""b"", i4).toString());
+        assertEquals(baseStr + ""[a=<Integer>]"", new ToStringBuilder(base).append(""a"", i3, false).toString());",assertEquals\(,"[<null>]; [3]; [a=<null>]; a; [a=3]; a; [a=3,b=4]; a; b; [a=<Integer>]; a",3; 4; 3; 3; 3; 4,True,True
+testConstructors,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\mutable\MutableObjectTest.java,string,valueOf,"assertNull(new MutableObject<String>().get());
+
+        final Integer i = Integer.valueOf(6);
+        assertSame(i, new MutableObject<>(i).get());
+        assertSame(""HI"", new MutableObject<>(""HI"").get());
+        assertSame(null, new MutableObject<>(null).get());",assertNull\(; assertSame\(,HI; HI,6,True,True
+testSimpleStreamForEach,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\stream\StreamsTest.java,string,valueOf,"final List<String> input = Arrays.asList(""1"", ""2"", ""3"", ""4"", ""5"", ""6"");
+        final List<Integer> output = new ArrayList<>();
+        Failable.stream(input).forEach(s -> output.add(Integer.valueOf(s)));
+        assertEquals(6, output.size());
+        for (int i = 0; i < 6; i++) {
+            assertEquals(i + 1, output.get(i).intValue());",assertEquals\(,1; 2; 3; 4; 5; 6,1; 2; 3; 4; 5; 6; 6; 0; 6; 1,False,True
+testArrayCreationWithDifferentTypes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,valueOf,"final Number[] array = ArrayUtils.<Number>toArray(Integer.valueOf(42), Double.valueOf(Math.PI));
+        assertEquals(2, array.length);
+        assertEquals(Integer.valueOf(42), array[0]);
+        assertEquals(Double.valueOf(Math.PI), array[1]);",assertEquals\(,,42; 2; 42; 0; 1,False,True
+testToObject_int,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,valueOf,"final int[] b = null;
+        assertArrayEquals(null, ArrayUtils.toObject(b));
+        assertSame(ArrayUtils.EMPTY_INTEGER_OBJECT_ARRAY, ArrayUtils.toObject(new int[0]));
+        assertArrayEquals(new Integer[] { Integer.valueOf(Integer.MIN_VALUE), Integer.valueOf(Integer.MAX_VALUE), Integer.valueOf(9999999)",assertArrayEquals\(; assertSame\(,,0; 9999999,True,True
+testBigInteger,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\EqualsBuilderTest.java,string,valueOf,"final BigInteger o1 = BigInteger.valueOf(1);
+        final BigInteger o2 = BigInteger.valueOf(2);
+        assertTrue(new EqualsBuilder().append(o1, o1).isEquals());
+        assertFalse(new EqualsBuilder().append(o1, o2).isEquals());
+        assertFalse(new EqualsBuilder().append(o1, o2).append(o1, o1).isEquals());
+        assertFalse(new EqualsBuilder().append(o1, Double.NaN).isEquals());
+        assertTrue(new EqualsBuilder().append(Double.NaN, Double.NaN).isEquals());
+        assertTrue(new EqualsBuilder().append(Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY).isEquals());",assertTrue\(; assertFalse\(,,1; 2,False,True
+testObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\RecursiveToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        final ArrayList<Object> emptyList = new ArrayList<>();
+
+        assertEquals(baseStr + ""[<null>]"", new ToStringBuilder(base).append((Object) null).toString());
+        assertEquals(baseStr + ""[3]"", new ToStringBuilder(base).append(i3).toString());
+        assertEquals(baseStr + ""[a=<null>]"", new ToStringBuilder(base).append(""a"", (Object) null).toString());
+        assertEquals(baseStr + ""[a=3]"", new ToStringBuilder(base).append(""a"", i3).toString());
+        assertEquals(baseStr + ""[a=3,b=4]"", new ToStringBuilder(base).append(""a"", i3).append(""b"", i4).toString());
+        assertEquals(baseStr + ""[a=<Integer>]"", new ToStringBuilder(base).append(""a"", i3, false).toString());
+        assertEquals(baseStr + ""[a=<size=0>]"", new ToStringBuilder(base).append(""a"", emptyList, false).toString());
+        assertEquals(baseStr + ""[a=java.util.ArrayList@"" + Integer.toHexString(System.identityHashCode(emptyList)) + ""{",assertEquals\(,"[<null>]; [3]; [a=<null>]; a; [a=3]; a; [a=3,b=4]; a; b; [a=<Integer>]; a; [a=<size=0>]; a; [a=java.util.ArrayList@",3; 4; 3; 3; 3; 4; 0,True,True
+testCompare,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ObjectUtilsTest.java,string,valueOf,"final Integer one = Integer.valueOf(1);
+        final Integer two = Integer.valueOf(2);
+        final Integer nullValue = null;
+
+        assertEquals(0, ObjectUtils.compare(nullValue, nullValue), ""Null Null false"");
+        assertEquals(0, ObjectUtils.compare(nullValue, nullValue, true), ""Null Null true"");
+
+        assertEquals(-1, ObjectUtils.compare(nullValue, one), ""Null one false"");
+        assertEquals(1, ObjectUtils.compare(nullValue, one, true), ""Null one true"");
+
+        assertEquals(1, ObjectUtils.compare(one, nullValue), ""one Null false"");
+        assertEquals(-1, ObjectUtils.compare(one, nullValue, true), ""one Null true"");
+
+        assertEquals(-1, ObjectUtils.compare(one, two), ""one two false"");
+        assertEquals(-1, ObjectUtils.compare(one, two, true), ""one two true"");",assertEquals\(,Null Null false; Null Null true; Null one false; Null one true; one Null false; one Null true; one two false; one two true,1; 2; 0; 0; 1; 1; 1; 1; 1; 1,True,True
+testHashCodeHex,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ObjectUtilsTest.java,string,valueOf,"final Integer i = Integer.valueOf(90);
+        assertEquals(Integer.toHexString(Objects.hashCode(i)), ObjectUtils.hashCodeHex(i));
+        final Integer zero = Integer.valueOf(0);
+        assertEquals(Integer.toHexString(Objects.hashCode(zero)), ObjectUtils.hashCodeHex(zero));
+        assertEquals(Integer.toHexString(Objects.hashCode(null)), ObjectUtils.hashCodeHex(null));",assertEquals\(,,90; 0,True,True
+testIdentityHashCodeHex,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ObjectUtilsTest.java,string,valueOf,"final Integer i = Integer.valueOf(90);
+        assertEquals(Integer.toHexString(System.identityHashCode(i)), ObjectUtils.identityHashCodeHex(i));
+        final Integer zero = Integer.valueOf(0);
+        assertEquals(Integer.toHexString(System.identityHashCode(zero)), ObjectUtils.identityHashCodeHex(zero));
+        assertEquals(Integer.toHexString(System.identityHashCode(null)), ObjectUtils.identityHashCodeHex(null));",assertEquals\(,,90; 0,True,True
+testIdentityToStringInteger,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ObjectUtilsTest.java,string,valueOf,"final Integer i = Integer.valueOf(90);
+        final String expected = ""java.lang.Integer@"" + Integer.toHexString(System.identityHashCode(i));
+
+        assertEquals(expected, ObjectUtils.identityToString(i));",assertEquals\(,java.lang.Integer@,90,False,True
+testIdentityToStringStrBuilder,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ObjectUtilsTest.java,string,valueOf,"final Integer i = Integer.valueOf(102);
+        final String expected = ""java.lang.Integer@"" + Integer.toHexString(System.identityHashCode(i));
+        final StrBuilder builder = new StrBuilder();
+        ObjectUtils.identityToString(builder, i);
+        assertEquals(expected, builder.toString());
+        assertNullPointerException(() -> ObjectUtils.identityToString((StrBuilder) null, ""tmp""));
+        assertNullPointerException(() -> ObjectUtils.identityToString(new StrBuilder(), null));",assertEquals\(,java.lang.Integer@; tmp,102,True,True
+testIdentityToStringStringBuffer,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ObjectUtilsTest.java,string,valueOf,"final Integer i = Integer.valueOf(45);
+        final String expected = ""java.lang.Integer@"" + Integer.toHexString(System.identityHashCode(i));
+        final StringBuffer buffer = new StringBuffer();
+        ObjectUtils.identityToString(buffer, i);
+        assertEquals(expected, buffer.toString());
+        assertNullPointerException(() -> ObjectUtils.identityToString((StringBuffer) null, ""tmp""));
+        assertNullPointerException(() -> ObjectUtils.identityToString(new StringBuffer(), null));",assertEquals\(,java.lang.Integer@; tmp,45,True,True
+testIdentityToStringStringBuilder,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ObjectUtilsTest.java,string,valueOf,"final Integer i = Integer.valueOf(90);
+        final String expected = ""java.lang.Integer@"" + Integer.toHexString(System.identityHashCode(i));
+
+        final StringBuilder builder = new StringBuilder();
+        ObjectUtils.identityToString(builder, i);
+        assertEquals(expected, builder.toString());",assertEquals\(,java.lang.Integer@,90,False,True
+testIdentityToStringStringBuilderInUse,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ObjectUtilsTest.java,string,valueOf,"final Integer i = Integer.valueOf(90);
+        final String expected = ""ABC = java.lang.Integer@"" + Integer.toHexString(System.identityHashCode(i));
+        final StringBuilder builder = new StringBuilder(""ABC = "");
+        ObjectUtils.identityToString(builder, i);
+        assertEquals(expected, builder.toString());",assertEquals\(,ABC = java.lang.Integer@; ABC = ,90,False,True
+testMedian,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ObjectUtilsTest.java,string,valueOf,"assertEquals(""foo"", ObjectUtils.median(""foo""));
+        assertEquals(""bar"", ObjectUtils.median(""foo"", ""bar""));
+        assertEquals(""baz"", ObjectUtils.median(""foo"", ""bar"", ""baz""));
+        assertEquals(""baz"", ObjectUtils.median(""foo"", ""bar"", ""baz"", ""blah""));
+        assertEquals(""blah"", ObjectUtils.median(""foo"", ""bar"", ""baz"", ""blah"", ""wah""));
+        assertEquals(Integer.valueOf(5),
+            ObjectUtils.median(Integer.valueOf(1), Integer.valueOf(5), Integer.valueOf(10)));
+        assertEquals(
+            Integer.valueOf(7),
+            ObjectUtils.median(Integer.valueOf(5), Integer.valueOf(6), Integer.valueOf(7), Integer.valueOf(8),
+                Integer.valueOf(9)));
+        assertEquals(Integer.valueOf(6),
+            ObjectUtils.median(Integer.valueOf(5), Integer.valueOf(6), Integer.valueOf(7), Integer.valueOf(8)));",assertEquals\(,foo; foo; bar; foo; bar; baz; foo; bar; baz; baz; foo; bar; baz; blah; blah; foo; bar; baz; blah; wah,5; 1; 5; 10; 7; 5; 6; 7; 8; 9; 6; 5; 6; 7; 8,False,True
+testMode,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ObjectUtilsTest.java,string,valueOf,"assertNull(ObjectUtils.mode((Object[]) null));
+        assertNull(ObjectUtils.mode());
+        assertNull(ObjectUtils.mode(""foo"", ""bar"", ""baz""));
+        assertNull(ObjectUtils.mode(""foo"", ""bar"", ""baz"", ""foo"", ""bar""));
+        assertEquals(""foo"", ObjectUtils.mode(""foo"", ""bar"", ""baz"", ""foo""));
+        assertEquals(Integer.valueOf(9),
+            ObjectUtils.mode(""foo"", ""bar"", ""baz"", Integer.valueOf(9), Integer.valueOf(10), Integer.valueOf(9)));",assertEquals\(; assertNull\(,foo; bar; baz; foo; bar; baz; foo; bar; foo; foo; bar; baz; foo; foo; bar; baz,9; 9; 10; 9,True,True
+testArray,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\StandardToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(baseStr + ""[a=%SIZE=0%]"", new ToStringBuilder(base).append(""a"", (Object) new Integer[0], false).toString());
+        assertEquals(baseStr + ""[a=[]]"", new ToStringBuilder(base).append(""a"", (Object) new Integer[0], true).toString());
+        assertEquals(baseStr + ""[a=%SIZE=1%]"", new ToStringBuilder(base).append(""a"", (Object) new Integer[] {i3",assertEquals\(,[a=%SIZE=0%]; a; [a=[]]; a; [a=%SIZE=1%]; a,3; 4; 0; 0; 0; 1,False,True
+testCollection,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\StandardToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(baseStr + ""[a=%SIZE=0%]"", new ToStringBuilder(base).append(""a"", Collections.emptyList(), false).toString());
+        assertEquals(baseStr + ""[a=[]]"", new ToStringBuilder(base).append(""a"", Collections.emptyList(), true).toString());
+        assertEquals(baseStr + ""[a=%SIZE=1%]"", new ToStringBuilder(base).append(""a"", Collections.singletonList(i3), false).toString());
+        assertEquals(baseStr + ""[a=[3]]"", new ToStringBuilder(base).append(""a"", Collections.singletonList(i3), true).toString());
+        assertEquals(baseStr + ""[a=%SIZE=2%]"", new ToStringBuilder(base).append(""a"", Arrays.asList(i3, i4), false).toString());
+        assertEquals(baseStr + ""[a=[3, 4]]"", new ToStringBuilder(base).append(""a"", Arrays.asList(i3, i4), true).toString());",assertEquals\(,"[a=%SIZE=0%]; a; [a=[]]; a; [a=%SIZE=1%]; a; [a=[3]]; a; [a=%SIZE=2%]; a; [a=[3, 4]]; a",3; 4; 0; 1; 3; 2; 3; 4,True,True
+testObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\StandardToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(baseStr + ""[%NULL%]"", new ToStringBuilder(base).append((Object) null).toString());
+        assertEquals(baseStr + ""[3]"", new ToStringBuilder(base).append(i3).toString());
+        assertEquals(baseStr + ""[a=%NULL%]"", new ToStringBuilder(base).append(""a"", (Object) null).toString());
+        assertEquals(baseStr + ""[a=3]"", new ToStringBuilder(base).append(""a"", i3).toString());
+        assertEquals(baseStr + ""[a=3,b=4]"", new ToStringBuilder(base).append(""a"", i3).append(""b"", i4).toString());
+        assertEquals(baseStr + ""[a=%Integer%]"", new ToStringBuilder(base).append(""a"", i3, false).toString());",assertEquals\(,"[%NULL%]; [3]; [a=%NULL%]; a; [a=3]; a; [a=3,b=4]; a; b; [a=%Integer%]; a",3; 4; 3; 3; 3; 4,True,True
+test_toBoolean_Integer_Integer_Integer,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\BooleanUtilsTest.java,string,valueOf,"final Integer six = Integer.valueOf(6);
+        final Integer seven = Integer.valueOf(7);
+
+        assertTrue(BooleanUtils.toBoolean(null, null, seven));
+        assertFalse(BooleanUtils.toBoolean(null, six, null));
+
+        assertTrue(BooleanUtils.toBoolean(Integer.valueOf(6), six, seven));
+        assertFalse(BooleanUtils.toBoolean(Integer.valueOf(7), six, seven));",assertTrue\(; assertFalse\(,,6; 7; 6; 7,True,True
+test_toBoolean_Integer_Integer_Integer_noMatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\BooleanUtilsTest.java,string,valueOf,"assertIllegalArgumentException(
+                () -> BooleanUtils.toBoolean(Integer.valueOf(8), Integer.valueOf(6), Integer.valueOf(7)));",,,8; 6; 7,True,True
+test_toBoolean_Integer_Integer_Integer_nullValue,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\BooleanUtilsTest.java,string,valueOf,"assertIllegalArgumentException(
+                () -> BooleanUtils.toBoolean(null, Integer.valueOf(6), Integer.valueOf(7)));",,,6; 7,True,True
+test_toBooleanObject_Integer,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\BooleanUtilsTest.java,string,valueOf,"assertEquals(Boolean.TRUE, BooleanUtils.toBooleanObject(Integer.valueOf(1)));
+        assertEquals(Boolean.TRUE, BooleanUtils.toBooleanObject(Integer.valueOf(-1)));
+        assertEquals(Boolean.FALSE, BooleanUtils.toBooleanObject(Integer.valueOf(0)));
+        assertNull(BooleanUtils.toBooleanObject((Integer) null));",assertEquals\(; assertNull\(,,1; 1; 0,True,True
+test_toBooleanObject_Integer_Integer_Integer_Integer,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\BooleanUtilsTest.java,string,valueOf,"final Integer six = Integer.valueOf(6);
+        final Integer seven = Integer.valueOf(7);
+        final Integer eight = Integer.valueOf(8);
+
+        assertSame(Boolean.TRUE, BooleanUtils.toBooleanObject(null, null, seven, eight));
+        assertSame(Boolean.FALSE, BooleanUtils.toBooleanObject(null, six, null, eight));
+        assertSame(null, BooleanUtils.toBooleanObject(null, six, seven, null));
+
+        assertEquals(Boolean.TRUE, BooleanUtils.toBooleanObject(Integer.valueOf(6), six, seven, eight));
+        assertEquals(Boolean.FALSE, BooleanUtils.toBooleanObject(Integer.valueOf(7), six, seven, eight));
+        assertNull(BooleanUtils.toBooleanObject(Integer.valueOf(8), six, seven, eight));",assertEquals\(; assertNull\(; assertSame\(,,6; 7; 8; 6; 7; 8,True,True
+test_toBooleanObject_Integer_Integer_Integer_Integer_noMatch,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\BooleanUtilsTest.java,string,valueOf,"assertIllegalArgumentException(
+                () -> BooleanUtils.toBooleanObject(Integer.valueOf(9), Integer.valueOf(6), Integer.valueOf(7), Integer.valueOf(8)));",,,9; 6; 7; 8,True,True
+test_toBooleanObject_Integer_Integer_Integer_Integer_nullValue,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\BooleanUtilsTest.java,string,valueOf,"assertIllegalArgumentException(
+                () -> BooleanUtils.toBooleanObject(null, Integer.valueOf(6), Integer.valueOf(7), Integer.valueOf(8)));",,,6; 7; 8,True,True
+test_toIntegerObject_boolean,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\BooleanUtilsTest.java,string,valueOf,"assertEquals(Integer.valueOf(1), BooleanUtils.toIntegerObject(true));
+        assertEquals(Integer.valueOf(0), BooleanUtils.toIntegerObject(false));",assertEquals\(,,1; 0,False,True
+test_toIntegerObject_Boolean,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\BooleanUtilsTest.java,string,valueOf,"assertEquals(Integer.valueOf(1), BooleanUtils.toIntegerObject(Boolean.TRUE));
+        assertEquals(Integer.valueOf(0), BooleanUtils.toIntegerObject(Boolean.FALSE));
+        assertNull(BooleanUtils.toIntegerObject(null));",assertEquals\(; assertNull\(,,1; 0,True,True
+test_toIntegerObject_boolean_Integer_Integer,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\BooleanUtilsTest.java,string,valueOf,"final Integer six = Integer.valueOf(6);
+        final Integer seven = Integer.valueOf(7);
+        assertEquals(six, BooleanUtils.toIntegerObject(true, six, seven));
+        assertEquals(seven, BooleanUtils.toIntegerObject(false, six, seven));",assertEquals\(,,6; 7,False,True
+test_toIntegerObject_Boolean_Integer_Integer_Integer,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\BooleanUtilsTest.java,string,valueOf,"final Integer six = Integer.valueOf(6);
+        final Integer seven = Integer.valueOf(7);
+        final Integer eight = Integer.valueOf(8);
+        assertEquals(six, BooleanUtils.toIntegerObject(Boolean.TRUE, six, seven, eight));
+        assertEquals(seven, BooleanUtils.toIntegerObject(Boolean.FALSE, six, seven, eight));
+        assertEquals(eight, BooleanUtils.toIntegerObject(null, six, seven, eight));
+        assertNull(BooleanUtils.toIntegerObject(null, six, seven, null));",assertEquals\(; assertNull\(,,6; 7; 8,True,True
+testBigIntegerDifference,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\ReflectionDiffBuilderTest.java,string,valueOf,"final TypeTestClass firstObject = new TypeTestClass();
+        firstObject.bigInteger = BigInteger.valueOf(100);
+        final TypeTestClass secondObject = new TypeTestClass();
+
+        final DiffResult<TypeTestClass> list = firstObject.diff(secondObject);
+        assertEquals(1, list.getNumberOfDiffs());",assertEquals\(,,100; 1,False,True
+testAddValueObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\mutable\MutableByteTest.java,string,valueOf,"final MutableByte mutNum = new MutableByte((byte) 1);
+        mutNum.add(Integer.valueOf(1));
+
+        assertEquals((byte) 2, mutNum.byteValue());",assertEquals\(,,1; 1; 2,False,True
+testSubtractValueObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\mutable\MutableByteTest.java,string,valueOf,"final MutableByte mutNum = new MutableByte((byte) 1);
+        mutNum.subtract(Integer.valueOf(1));
+
+        assertEquals((byte) 0, mutNum.byteValue());",assertEquals\(,,1; 1; 0,False,True
+test_setUpToClass_invalid,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\ToStringBuilderTest.java,string,valueOf,"final Integer val = Integer.valueOf(5);
+        final ReflectionToStringBuilder test = new ReflectionToStringBuilder(val);
+        assertIllegalArgumentException(() -> test.setUpToClass(String.class));
+        test.toString();",,,5,True,True
+testObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\ToStringBuilderTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(baseStr + ""[<null>]"", new ToStringBuilder(base).append((Object) null).toString());
+        assertEquals(baseStr + ""[3]"", new ToStringBuilder(base).append(i3).toString());
+        assertEquals(baseStr + ""[a=<null>]"", new ToStringBuilder(base).append(""a"", (Object) null).toString());
+        assertEquals(baseStr + ""[a=3]"", new ToStringBuilder(base).append(""a"", i3).toString());
+        assertEquals(baseStr + ""[a=3,b=4]"", new ToStringBuilder(base).append(""a"", i3).append(""b"", i4).toString());
+        assertEquals(baseStr + ""[a=<Integer>]"", new ToStringBuilder(base).append(""a"", i3, false).toString());
+        assertEquals(baseStr + ""[a=<size=0>]"", new ToStringBuilder(base).append(""a"", new ArrayList<>(), false).toString());
+        assertEquals(baseStr + ""[a=[]]"", new ToStringBuilder(base).append(""a"", new ArrayList<>(), true).toString());
+        assertEquals(baseStr + ""[a=<size=0>]"", new ToStringBuilder(base).append(""a"", new HashMap<>(), false).toString());
+        assertEquals(baseStr + ""[a={",assertEquals\(,"[<null>]; [3]; [a=<null>]; a; [a=3]; a; [a=3,b=4]; a; b; [a=<Integer>]; a; [a=<size=0>]; a; [a=[]]; a; [a=<size=0>]; a",3; 4; 3; 3; 3; 4; 0; 0,True,True
+testObjectBuild,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\ToStringBuilderTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(baseStr + ""[<null>]"", new ToStringBuilder(base).append((Object) null).build());
+        assertEquals(baseStr + ""[3]"", new ToStringBuilder(base).append(i3).build());
+        assertEquals(baseStr + ""[a=<null>]"", new ToStringBuilder(base).append(""a"", (Object) null).build());
+        assertEquals(baseStr + ""[a=3]"", new ToStringBuilder(base).append(""a"", i3).build());
+        assertEquals(baseStr + ""[a=3,b=4]"", new ToStringBuilder(base).append(""a"", i3).append(""b"", i4).build());
+        assertEquals(baseStr + ""[a=<Integer>]"", new ToStringBuilder(base).append(""a"", i3, false).build());
+        assertEquals(baseStr + ""[a=<size=0>]"", new ToStringBuilder(base).append(""a"", new ArrayList<>(), false).build());
+        assertEquals(baseStr + ""[a=[]]"", new ToStringBuilder(base).append(""a"", new ArrayList<>(), true).build());
+        assertEquals(baseStr + ""[a=<size=0>]"", new ToStringBuilder(base).append(""a"", new HashMap<>(), false).build());
+        assertEquals(baseStr + ""[a={",assertEquals\(,"[<null>]; [3]; [a=<null>]; a; [a=3]; a; [a=3,b=4]; a; b; [a=<Integer>]; a; [a=<size=0>]; a; [a=[]]; a; [a=<size=0>]; a",3; 4; 3; 3; 3; 4; 0; 0,True,True
+testArray,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\MultiLineToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(baseStr + ""["" + System.lineSeparator() + ""  a=<size=0>"" + System.lineSeparator() + ""]"", new ToStringBuilder(base).append(""a"", (Object) new Integer[0], false).toString());
+        assertEquals(baseStr + ""["" + System.lineSeparator() + ""  a={",assertEquals\(,[;   a=<size=0>; ]; a; [,3; 4; 0; 0,False,True
+testCollection,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\MultiLineToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(baseStr + ""["" + System.lineSeparator() + ""  a=<size=0>"" + System.lineSeparator() + ""]"", new ToStringBuilder(base).append(""a"", Collections.emptyList(), false).toString());
+        assertEquals(baseStr + ""["" + System.lineSeparator() + ""  a=[]"" + System.lineSeparator() + ""]"", new ToStringBuilder(base).append(""a"", Collections.emptyList(), true).toString());
+        assertEquals(baseStr + ""["" + System.lineSeparator() + ""  a=<size=1>"" + System.lineSeparator() + ""]"", new ToStringBuilder(base).append(""a"", Collections.singletonList(i3), false).toString());
+        assertEquals(baseStr + ""["" + System.lineSeparator() + ""  a=[3]"" + System.lineSeparator() + ""]"", new ToStringBuilder(base).append(""a"", Collections.singletonList(i3), true).toString());
+        assertEquals(baseStr + ""["" + System.lineSeparator() + ""  a=<size=2>"" + System.lineSeparator() + ""]"", new ToStringBuilder(base).append(""a"", Arrays.asList(i3, i4), false).toString());
+        assertEquals(baseStr + ""["" + System.lineSeparator() + ""  a=[3, 4]"" + System.lineSeparator() + ""]"", new ToStringBuilder(base).append(""a"", Arrays.asList(i3, i4), true).toString());",assertEquals\(,"[;   a=<size=0>; ]; a; [;   a=[]; ]; a; [;   a=<size=1>; ]; a; [;   a=[3]; ]; a; [;   a=<size=2>; ]; a; [;   a=[3, 4]; ]; a",3; 4; 0; 1; 3; 2; 3; 4,True,True
+testObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\MultiLineToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(baseStr + ""["" + System.lineSeparator() + ""  <null>"" + System.lineSeparator() + ""]"", new ToStringBuilder(base).append((Object) null).toString());
+        assertEquals(baseStr + ""["" + System.lineSeparator() + ""  3"" + System.lineSeparator() + ""]"", new ToStringBuilder(base).append(i3).toString());
+        assertEquals(baseStr + ""["" + System.lineSeparator() + ""  a=<null>"" + System.lineSeparator() + ""]"", new ToStringBuilder(base).append(""a"", (Object) null).toString());
+        assertEquals(baseStr + ""["" + System.lineSeparator() + ""  a=3"" + System.lineSeparator() + ""]"", new ToStringBuilder(base).append(""a"", i3).toString());
+        assertEquals(baseStr + ""["" + System.lineSeparator() + ""  a=3"" + System.lineSeparator() + ""  b=4"" + System.lineSeparator() + ""]"", new ToStringBuilder(base).append(""a"", i3).append(""b"", i4).toString());
+        assertEquals(baseStr + ""["" + System.lineSeparator() + ""  a=<Integer>"" + System.lineSeparator() + ""]"", new ToStringBuilder(base).append(""a"", i3, false).toString());",assertEquals\(,[;   <null>; ]; [;   3; ]; [;   a=<null>; ]; a; [;   a=3; ]; a; [;   a=3;   b=4; ]; a; b; [;   a=<Integer>; ]; a,3; 4; 3; 3; 3; 4,True,True
+testMax,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\compare\ComparableUtilsTest.java,string,valueOf,"assertEquals(Instant.MAX, ComparableUtils.max(Instant.MAX, Instant.MAX));
+        assertEquals(Instant.MIN, ComparableUtils.max(Instant.MIN, Instant.MIN));
+        assertEquals(Instant.MAX, ComparableUtils.max(Instant.MIN, Instant.MAX));
+        assertEquals(Instant.MAX, ComparableUtils.max(Instant.MAX, Instant.MIN));
+        //
+        assertEquals(Integer.MIN_VALUE, ComparableUtils.max(Integer.valueOf(Integer.MIN_VALUE), Integer.valueOf(Integer.MIN_VALUE)));
+        assertEquals(Integer.MAX_VALUE, ComparableUtils.max(Integer.valueOf(Integer.MAX_VALUE), Integer.valueOf(Integer.MAX_VALUE)));
+        assertEquals(Integer.MAX_VALUE, ComparableUtils.max(Integer.valueOf(Integer.MIN_VALUE), Integer.valueOf(Integer.MAX_VALUE)));
+        assertEquals(Integer.MAX_VALUE, ComparableUtils.max(Integer.valueOf(Integer.MAX_VALUE), Integer.valueOf(Integer.MIN_VALUE)));
+        //
+        assertEquals(Instant.MAX, ComparableUtils.max(null, Instant.MAX));
+        assertEquals(Instant.MAX, ComparableUtils.max(Instant.MAX, null));",assertEquals\(,,,True,True
+testMin,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\compare\ComparableUtilsTest.java,string,valueOf,"assertEquals(Instant.MAX, ComparableUtils.min(Instant.MAX, Instant.MAX));
+        assertEquals(Instant.MIN, ComparableUtils.min(Instant.MIN, Instant.MIN));
+        assertEquals(Instant.MIN, ComparableUtils.min(Instant.MIN, Instant.MAX));
+        assertEquals(Instant.MIN, ComparableUtils.min(Instant.MAX, Instant.MIN));
+        //
+        assertEquals(Integer.MIN_VALUE, ComparableUtils.min(Integer.valueOf(Integer.MIN_VALUE), Integer.valueOf(Integer.MIN_VALUE)));
+        assertEquals(Integer.MAX_VALUE, ComparableUtils.min(Integer.valueOf(Integer.MAX_VALUE), Integer.valueOf(Integer.MAX_VALUE)));
+        assertEquals(Integer.MIN_VALUE, ComparableUtils.min(Integer.valueOf(Integer.MIN_VALUE), Integer.valueOf(Integer.MAX_VALUE)));
+        assertEquals(Integer.MIN_VALUE, ComparableUtils.min(Integer.valueOf(Integer.MAX_VALUE), Integer.valueOf(Integer.MIN_VALUE)));
+        //
+        assertEquals(Instant.MAX, ComparableUtils.min(null, Instant.MAX));
+        assertEquals(Instant.MAX, ComparableUtils.min(Instant.MAX, null));",assertEquals\(,,,True,True
+testBasic,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\tuple\ImmutableTripleTest.java,string,valueOf,"final ImmutableTriple<Integer, String, Boolean> triple = new ImmutableTriple<>(0, ""foo"", Boolean.TRUE);
+        assertEquals(0, triple.left.intValue());
+        assertEquals(0, triple.getLeft().intValue());
+        assertEquals(""foo"", triple.middle);
+        assertEquals(""foo"", triple.getMiddle());
+        assertEquals(Boolean.TRUE, triple.right);
+        assertEquals(Boolean.TRUE, triple.getRight());
+        final ImmutableTriple<Object, String, Integer> triple2 = new ImmutableTriple<>(null, ""bar"", 42);
+        assertNull(triple2.left);
+        assertNull(triple2.getLeft());
+        assertEquals(""bar"", triple2.middle);
+        assertEquals(""bar"", triple2.getMiddle());
+        assertEquals(Integer.valueOf(42), triple2.right);
+        assertEquals(Integer.valueOf(42), triple2.getRight());",assertEquals\(; assertNull\(,foo; foo; foo; bar; bar; bar,0; 0; 0; 42; 42; 42,True,True
+testArray,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\NoFieldNamesToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(baseStr + ""[<size=0>]"", new ToStringBuilder(base).append(""a"", (Object) new Integer[0], false).toString());
+        assertEquals(baseStr + ""[{",assertEquals\(,[<size=0>]; a,3; 4; 0; 0,False,True
+testCollection,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\NoFieldNamesToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(baseStr + ""[<size=0>]"", new ToStringBuilder(base).append(""a"", Collections.emptyList(), false).toString());
+        assertEquals(baseStr + ""[[]]"", new ToStringBuilder(base).append(""a"", Collections.emptyList(), true).toString());
+        assertEquals(baseStr + ""[<size=1>]"", new ToStringBuilder(base).append(""a"", Collections.singletonList(i3), false).toString());
+        assertEquals(baseStr + ""[[3]]"", new ToStringBuilder(base).append(""a"", Collections.singletonList(i3), true).toString());
+        assertEquals(baseStr + ""[<size=2>]"", new ToStringBuilder(base).append(""a"", Arrays.asList(i3, i4), false).toString());
+        assertEquals(baseStr + ""[[3, 4]]"", new ToStringBuilder(base).append(""a"", Arrays.asList(i3, i4), true).toString());",assertEquals\(,"[<size=0>]; a; [[]]; a; [<size=1>]; a; [[3]]; a; [<size=2>]; a; [[3, 4]]; a",3; 4; 0; 1; 3; 2; 3; 4,True,True
+testObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\NoFieldNamesToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(baseStr + ""[<null>]"", new ToStringBuilder(base).append((Object) null).toString());
+        assertEquals(baseStr + ""[3]"", new ToStringBuilder(base).append(i3).toString());
+        assertEquals(baseStr + ""[<null>]"", new ToStringBuilder(base).append(""a"", (Object) null).toString());
+        assertEquals(baseStr + ""[3]"", new ToStringBuilder(base).append(""a"", i3).toString());
+        assertEquals(baseStr + ""[3,4]"", new ToStringBuilder(base).append(""a"", i3).append(""b"", i4).toString());
+        assertEquals(baseStr + ""[<Integer>]"", new ToStringBuilder(base).append(""a"", i3, false).toString());",assertEquals\(,"[<null>]; [3]; [<null>]; a; [3]; a; [3,4]; a; b; [<Integer>]; a",3; 4; 3; 3; 3; 4,True,True
+testArray,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\ShortPrefixToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(baseStr + ""[a=<size=0>]"", new ToStringBuilder(base).append(""a"", (Object) new Integer[0], false).toString());
+        assertEquals(baseStr + ""[a={",assertEquals\(,[a=<size=0>]; a,3; 4; 0; 0,False,True
+testCollection,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\ShortPrefixToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(baseStr + ""[a=<size=0>]"", new ToStringBuilder(base).append(""a"", Collections.emptyList(), false).toString());
+        assertEquals(baseStr + ""[a=[]]"", new ToStringBuilder(base).append(""a"", Collections.emptyList(), true).toString());
+        assertEquals(baseStr + ""[a=<size=1>]"", new ToStringBuilder(base).append(""a"", Collections.singletonList(i3), false).toString());
+        assertEquals(baseStr + ""[a=[3]]"", new ToStringBuilder(base).append(""a"", Collections.singletonList(i3), true).toString());
+        assertEquals(baseStr + ""[a=<size=2>]"", new ToStringBuilder(base).append(""a"", Arrays.asList(i3, i4), false).toString());
+        assertEquals(baseStr + ""[a=[3, 4]]"", new ToStringBuilder(base).append(""a"", Arrays.asList(i3, i4), true).toString());",assertEquals\(,"[a=<size=0>]; a; [a=[]]; a; [a=<size=1>]; a; [a=[3]]; a; [a=<size=2>]; a; [a=[3, 4]]; a",3; 4; 0; 1; 3; 2; 3; 4,True,True
+testObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\ShortPrefixToStringStyleTest.java,string,valueOf,"final Integer i3 = Integer.valueOf(3);
+        final Integer i4 = Integer.valueOf(4);
+        assertEquals(baseStr + ""[<null>]"", new ToStringBuilder(base).append((Object) null).toString());
+        assertEquals(baseStr + ""[3]"", new ToStringBuilder(base).append(i3).toString());
+        assertEquals(baseStr + ""[a=<null>]"", new ToStringBuilder(base).append(""a"", (Object) null).toString());
+        assertEquals(baseStr + ""[a=3]"", new ToStringBuilder(base).append(""a"", i3).toString());
+        assertEquals(baseStr + ""[a=3,b=4]"", new ToStringBuilder(base).append(""a"", i3).append(""b"", i4).toString());
+        assertEquals(baseStr + ""[a=<Integer>]"", new ToStringBuilder(base).append(""a"", i3, false).toString());",assertEquals\(,"[<null>]; [3]; [a=<null>]; a; [a=3]; a; [a=3,b=4]; a; b; [a=<Integer>]; a",3; 4; 3; 3; 3; 4,True,True

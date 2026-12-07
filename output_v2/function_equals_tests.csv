@@ -1,0 +1,174 @@
+method_name,file_path,operation_type,function_tested,method_body,assertions,string_literals,integer_literals,is_edge_case,is_complete
+test_LANG_1698,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\reflect\TypeUtilsTest.java,string,equals,"final ParameterizedType comparing = (ParameterizedType) Arrays.stream(Comparator.class.getDeclaredMethods())
+                .filter(k -> k.getName().equals(""comparing"")).findFirst()
+                .orElse(Comparator.class.getDeclaredMethods()[0]).getGenericParameterTypes()[0];
+        final String typeName = TypeUtils
+                .parameterize((Class<?>) comparing.getRawType(), comparing.getActualTypeArguments()).getTypeName();
+        assertEquals(""java.util.function.Function<? super T, ? extends U>"", typeName);",assertEquals\(,"comparing; java.util.function.Function<? super T, ? extends U>",0; 0,False,True
+testUnboundedWildcardType,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\reflect\TypeUtilsTest.java,string,equals,"final WildcardType unbounded = TypeUtils.wildcardType().withLowerBounds((Type) null).withUpperBounds().build();
+        assertTrue(TypeUtils.equals(TypeUtils.WILDCARD_ALL, unbounded));
+        assertArrayEquals(new Type[] { Object.class",assertTrue\(; assertArrayEquals\(,,,True,True
+testWrap,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\reflect\TypeUtilsTest.java,string,equals,"final Type t = getClass().getTypeParameters()[0];
+        assertTrue(TypeUtils.equals(t, TypeUtils.wrap(t).getType()));
+        assertEquals(String.class, TypeUtils.wrap(String.class).getType());",assertEquals\(; assertTrue\(,,0,False,True
+test_LANG_1131_EqualsWithNullStrBuilder,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,equals,"final StrBuilder sb = new StrBuilder();
+        final StrBuilder other = null;
+        assertFalse(sb.equals(other));",assertFalse\(,,,True,True
+testEquals,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,equals,"final StrBuilder sb1 = new StrBuilder();
+        final StrBuilder sb2 = new StrBuilder();
+        assertTrue(sb1.equals(sb2));
+        assertTrue(sb1.equals(sb1));
+        assertTrue(sb2.equals(sb2));
+        assertEquals(sb1, sb2);
+
+        sb1.append(""abc"");
+        assertFalse(sb1.equals(sb2));
+        assertNotEquals(sb1, sb2);
+
+        sb2.append(""ABC"");
+        assertFalse(sb1.equals(sb2));
+        assertNotEquals(sb1, sb2);
+
+        sb2.clear().append(""abc"");
+        assertTrue(sb1.equals(sb2));
+        assertEquals(sb1, sb2);
+
+        assertNotEquals(sb1, Integer.valueOf(1));
+        assertNotEquals(""abc"", sb1);",assertEquals\(; assertTrue\(; assertFalse\(,abc; ABC; abc; abc,1,False,True
+testToScaledBigDecimalFloat,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\math\NumberUtilsTest.java,string,equals,"assertEquals(NumberUtils.toScaledBigDecimal(Float.valueOf(123.456f)), BigDecimal.valueOf(123.46),
+            ""toScaledBigDecimal(Float) 1 failed"");
+        // Test RoundingMode.HALF_EVEN default rounding.
+        assertEquals(NumberUtils.toScaledBigDecimal(Float.valueOf(23.515f)), BigDecimal.valueOf(23.51),
+            ""toScaledBigDecimal(Float) 2 failed"");
+        // Note. NumberUtils.toScaledBigDecimal(Float.valueOf(23.515f)).equals(BigDecimal.valueOf(23.51))
+        // because of roundoff error. It is ok.
+        assertEquals(NumberUtils.toScaledBigDecimal(Float.valueOf(23.525f)), BigDecimal.valueOf(23.52),
+            ""toScaledBigDecimal(Float) 3 failed"");
+        assertEquals(""2352.00"",
+            NumberUtils.toScaledBigDecimal(Float.valueOf(23.525f)).multiply(BigDecimal.valueOf(100)).toString(),
+            ""toScaledBigDecimal(Float) 4 failed"");
+        assertEquals(NumberUtils.toScaledBigDecimal((Float) null), BigDecimal.ZERO,
+            ""toScaledBigDecimal(Float) 5 failed"");",assertEquals\(,toScaledBigDecimal(Float) 1 failed; toScaledBigDecimal(Float) 2 failed; toScaledBigDecimal(Float) 3 failed; 2352.00; toScaledBigDecimal(Float) 4 failed; toScaledBigDecimal(Float) 5 failed,123; 123; 46; 1; 23; 23; 51; 2; 23; 23; 51; 23; 23; 52; 3; 2352; 00; 23; 100; 4; 5,True,True
+testEquals,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\mutable\MutableObjectTest.java,string,equals,"final MutableObject<String> mutNumA = new MutableObject<>(""ALPHA"");
+        final MutableObject<String> mutNumB = new MutableObject<>(""ALPHA"");
+        final MutableObject<String> mutNumC = new MutableObject<>(""BETA"");
+        final MutableObject<String> mutNumNull1 = new MutableObject<>(null);
+        final MutableObject<String> mutNumNull2 = new MutableObject<>(null);
+        assertFalse(mutNumA.equals(null));
+        assertEquals(mutNumA, mutNumA);
+        assertEquals(mutNumA, mutNumB);
+        assertEquals(mutNumB, mutNumA);
+        assertEquals(mutNumB, mutNumB);
+        assertNotEquals(mutNumA, mutNumC);
+        assertNotEquals(mutNumB, mutNumC);
+        assertEquals(mutNumC, mutNumC);
+        assertNotEquals(mutNumA, mutNumNull1);
+        assertEquals(mutNumNull1, mutNumNull1);
+        assertEquals(mutNumNull1, mutNumNull2);
+        assertEquals(mutNumNull2, mutNumNull1);
+
+        assertNotEquals(null, mutNumA);
+        assertNotEquals(mutNumA, new Object());
+        assertNotEquals(""0"", mutNumA);",assertEquals\(; assertFalse\(,ALPHA; ALPHA; BETA; 0,0,True,True
+testBasic,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\reflect\TypeLiteralTest.java,string,equals,"assertTrue(TypeUtils.equals(String.class, new TypeLiteral<String>() {",assertTrue\(,,,False,True
+testSupplierThrowsConcurrentException,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\concurrent\AbstractConcurrentInitializerCloseAndExceptionsTest.java,string,equals,"final ConcurrentException concurrentException = new ConcurrentException();
+        @SuppressWarnings(""unchecked"")
+        final ConcurrentInitializer<CloseableObject> initializer = createInitializerThatThrowsException(() -> {
+            if (""test"".equals(""test"")) {
+                throw concurrentException;",,unchecked; test; test,,True,True
+testEquals,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ObjectUtilsTest.java,string,equals,"assertTrue(ObjectUtils.equals(null, null), ""ObjectUtils.equals(null, null) returned false"");
+        assertFalse(ObjectUtils.equals(FOO, null), ""ObjectUtils.equals(\""foo\"", null) returned true"");
+        assertFalse(ObjectUtils.equals(null, BAR), ""ObjectUtils.equals(null, \""bar\"") returned true"");
+        assertFalse(ObjectUtils.equals(FOO, BAR), ""ObjectUtils.equals(\""foo\"", \""bar\"") returned true"");
+        assertTrue(ObjectUtils.equals(FOO, FOO), ""ObjectUtils.equals(\""foo\"", \""foo\"") returned false"");",assertTrue\(; assertFalse\(,"ObjectUtils.equals(null, null) returned false; ObjectUtils.equals(\; , null) returned true; ObjectUtils.equals(null, \; ) returned true; ObjectUtils.equals(\; , \; ) returned true; ObjectUtils.equals(\; , \; ) returned false",,True,True
+testRandomParameter,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\RandomStringUtilsTest.java,string,equals,"final long seedMillis = System.currentTimeMillis();
+        final String r1 = RandomStringUtils.random(50, 0, 0, true, true, null, new Random(seedMillis));
+        final String r2 = RandomStringUtils.random(50, 0, 0, true, true, null, new Random(seedMillis));
+        assertEquals(r1, r2, ""r1.equals(r2)"");",assertEquals\(,r1.equals(r2),50; 0; 0; 50; 0; 0,True,True
+testGetOverrideHierarchyExcludingInterfaces,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\reflect\MethodUtilsTest.java,string,equals,"final Method method = MethodUtils.getAccessibleMethod(StringParameterizedChild.class, ""consume"", String.class);
+        final Iterator<MethodDescriptor> expected =
+                Arrays.asList(new MethodDescriptor(StringParameterizedChild.class, ""consume"", String.class),
+                        new MethodDescriptor(GenericParent.class, ""consume"", GenericParent.class.getTypeParameters()[0]))
+                        .iterator();
+        for (final Method m : MethodUtils.getOverrideHierarchy(method, Interfaces.EXCLUDE)) {
+            assertTrue(expected.hasNext());
+            final MethodDescriptor md = expected.next();
+            assertEquals(md.declaringClass, m.getDeclaringClass());
+            assertEquals(md.name, m.getName());
+            assertEquals(md.parameterTypes.length, m.getParameterTypes().length);
+            for (int i = 0; i < md.parameterTypes.length; i++) {
+                assertTrue(TypeUtils.equals(md.parameterTypes[i], m.getGenericParameterTypes()[i]));",assertEquals\(; assertTrue\(,consume; consume; consume,0; 0,False,True
+testGetOverrideHierarchyIncludingInterfaces,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\reflect\MethodUtilsTest.java,string,equals,"final Method method = MethodUtils.getAccessibleMethod(StringParameterizedChild.class, ""consume"", String.class);
+        final Iterator<MethodDescriptor> expected =
+                Arrays.asList(new MethodDescriptor(StringParameterizedChild.class, ""consume"", String.class),
+                        new MethodDescriptor(GenericParent.class, ""consume"", GenericParent.class.getTypeParameters()[0]),
+                        new MethodDescriptor(GenericConsumer.class, ""consume"", GenericConsumer.class.getTypeParameters()[0]))
+                        .iterator();
+        for (final Method m : MethodUtils.getOverrideHierarchy(method, Interfaces.INCLUDE)) {
+            assertTrue(expected.hasNext());
+            final MethodDescriptor md = expected.next();
+            assertEquals(md.declaringClass, m.getDeclaringClass());
+            assertEquals(md.name, m.getName());
+            assertEquals(md.parameterTypes.length, m.getParameterTypes().length);
+            for (int i = 0; i < md.parameterTypes.length; i++) {
+                assertTrue(TypeUtils.equals(md.parameterTypes[i], m.getGenericParameterTypes()[i]));",assertEquals\(; assertTrue\(,consume; consume; consume; consume,0; 0; 0,False,True
+test,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\function\ToBooleanBiFunctionTest.java,string,equals,"final ToBooleanBiFunction<String, Integer> func = (t, u) -> Integer.valueOf(t).equals(u);
+        assertTrue(func.applyAsBoolean(""1"", 1));",assertTrue\(,1,1; 1,False,True
+testAnnotationsOfDifferingTypes,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\AnnotationUtilsTest.java,string,equals,"assertFalse(AnnotationUtils.equals(field1.getAnnotation(TestAnnotation.class), field4.getAnnotation(NestAnnotation.class)));
+        assertFalse(AnnotationUtils.equals(field4.getAnnotation(NestAnnotation.class), field1.getAnnotation(TestAnnotation.class)));",assertFalse\(,,,False,True
+testBothArgsNull,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\AnnotationUtilsTest.java,string,equals,"assertTrue(AnnotationUtils.equals(null, null));",assertTrue\(,,,True,True
+testEquivalence,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\AnnotationUtilsTest.java,string,equals,"assertTrue(AnnotationUtils.equals(field1.getAnnotation(TestAnnotation.class), field2.getAnnotation(TestAnnotation.class)));
+        assertTrue(AnnotationUtils.equals(field2.getAnnotation(TestAnnotation.class), field1.getAnnotation(TestAnnotation.class)));",assertTrue\(,,,False,True
+testNonEquivalentAnnotationsOfSameType,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\AnnotationUtilsTest.java,string,equals,"assertFalse(AnnotationUtils.equals(field1.getAnnotation(TestAnnotation.class), field3.getAnnotation(TestAnnotation.class)));
+        assertFalse(AnnotationUtils.equals(field3.getAnnotation(TestAnnotation.class), field1.getAnnotation(TestAnnotation.class)));",assertFalse\(,,,False,True
+testOneArgNull,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\AnnotationUtilsTest.java,string,equals,"assertFalse(AnnotationUtils.equals(field1.getAnnotation(TestAnnotation.class), null));
+        assertFalse(AnnotationUtils.equals(null, field1.getAnnotation(TestAnnotation.class)));",assertFalse\(,,,True,True
+testSameInstance,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\AnnotationUtilsTest.java,string,equals,"assertTrue(AnnotationUtils.equals(field1.getAnnotation(TestAnnotation.class), field1.getAnnotation(TestAnnotation.class)));",assertTrue\(,,,False,True
+testEquals,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsEqualsIndexOfTest.java,string,equals,"final CharSequence fooCs = new StringBuilder(FOO);
+        final CharSequence barCs = new StringBuilder(BAR);
+        final CharSequence foobarCs = new StringBuilder(FOOBAR);
+        assertTrue(StringUtils.equals(null, null));
+        assertTrue(StringUtils.equals(fooCs, fooCs));
+        assertTrue(StringUtils.equals(fooCs, new StringBuilder(FOO)));
+        assertTrue(StringUtils.equals(fooCs, new String(new char[] { 'f', 'o', 'o'",assertTrue\(,,,True,True
+testEqualsOnStrings,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsEqualsIndexOfTest.java,string,equals,"assertTrue(StringUtils.equals(null, null));
+        assertTrue(StringUtils.equals(FOO, FOO));
+        assertTrue(StringUtils.equals(FOO, new String(new char[] { 'f', 'o', 'o'",assertTrue\(,,,True,True
+testGetAllFields,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\reflect\FieldUtilsTest.java,string,equals,"assertArrayEquals(new Field[0], FieldUtils.getAllFields(Object.class));
+        final Field[] fieldsNumber = sort(Number.class.getDeclaredFields());
+        assertArrayEquals(fieldsNumber, sort(FieldUtils.getAllFields(Number.class)));
+        final Field[] fieldsInteger = Integer.class.getDeclaredFields();
+        assertArrayEquals(sort(ArrayUtils.addAll(fieldsInteger, fieldsNumber)), sort(FieldUtils.getAllFields(Integer.class)));
+        final Field[] allFields = FieldUtils.getAllFields(PublicChild.class);
+        // Under Jacoco,0.8.1 and Java 10, the field count is 7.
+        int expected = 5;
+        for (final Field field : allFields) {
+            if (field.getName().equals(JACOCO_DATA_FIELD_NAME)) {
+                expected++;",assertArrayEquals\(,,0; 0; 8; 1; 10; 7; 5,False,True
+testGetAllFieldsList,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\reflect\FieldUtilsTest.java,string,equals,"assertEquals(0, FieldUtils.getAllFieldsList(Object.class).size());
+        final List<Field> fieldsNumber = Arrays.asList(Number.class.getDeclaredFields());
+        assertEquals(fieldsNumber, FieldUtils.getAllFieldsList(Number.class));
+        final List<Field> fieldsInteger = Arrays.asList(Integer.class.getDeclaredFields());
+        final List<Field> allFieldsInteger = new ArrayList<>(fieldsInteger);
+        allFieldsInteger.addAll(fieldsNumber);
+        assertEquals(new HashSet<>(allFieldsInteger), new HashSet<>(FieldUtils.getAllFieldsList(Integer.class)));
+        final List<Field> allFields = FieldUtils.getAllFieldsList(PublicChild.class);
+        // Under Jacoco,0.8.1 and Java 10, the field count is 7.
+        int expected = 5;
+        for (final Field field : allFields) {
+            if (field.getName().equals(JACOCO_DATA_FIELD_NAME)) {
+                expected++;",assertEquals\(,,0; 0; 8; 1; 10; 7; 5,False,True
+test_equals,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\util\FluentBitSetTest.java,string,equals,"FluentBitSet bs;
+        bs = (FluentBitSet) eightFbs.clone();
+        assertEquals(eightFbs, eightFbs, ""Same FluentBitSet returned false"");
+        assertEquals(bs, eightFbs, ""Identical FluentBitSet returned false"");
+        bs.clear(6);
+        assertNotEquals(bs, eightFbs, ""Different BitSets returned true"");
+        assertFalse(eightFbs.equals(null), ""Different BitSets returned true"");
+        assertFalse(eightFbs.equals(new Object()), ""Different BitSets returned true"");
+
+        bs = (FluentBitSet) eightFbs.clone();
+        bs.set(128);
+        assertNotEquals(bs, eightFbs, ""Different sized FluentBitSet with higher bit set returned true"");
+        bs.clear(128);
+        assertEquals(bs, eightFbs, ""Different sized FluentBitSet with higher bits not set returned false"");",assertEquals\(; assertFalse\(,Same FluentBitSet returned false; Identical FluentBitSet returned false; Different BitSets returned true; Different BitSets returned true; Different BitSets returned true; Different sized FluentBitSet with higher bit set returned true; Different sized FluentBitSet with higher bits not set returned false,6; 128; 128,True,True

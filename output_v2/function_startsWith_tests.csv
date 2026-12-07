@@ -1,0 +1,110 @@
+method_name,file_path,operation_type,function_tested,method_body,assertions,string_literals,integer_literals,is_edge_case,is_complete
+testStartsWith,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\text\StrBuilderTest.java,string,startsWith,"final StrBuilder sb = new StrBuilder();
+        assertFalse(sb.startsWith(""a""));
+        assertFalse(sb.startsWith(null));
+        assertTrue(sb.startsWith(""""));
+        sb.append(""abc"");
+        assertTrue(sb.startsWith(""a""));
+        assertTrue(sb.startsWith(""ab""));
+        assertTrue(sb.startsWith(""abc""));
+        assertFalse(sb.startsWith(""cba""));",assertTrue\(; assertFalse\(,a; ; abc; a; ab; abc; cba,,True,True
+testFormatTime,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\StopWatchTest.java,string,startsWith,"final StopWatch watch = StopWatch.create();
+        final String formatTime = watch.formatTime();
+        assertEquals(ZERO_TIME_ELAPSED, formatTime);
+        assertTrue(formatTime.startsWith(ZERO_HOURS_PREFIX), ""formatTime"");",assertEquals\(; assertTrue\(,formatTime,,True,True
+testFormatTimeWithMessage,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\StopWatchTest.java,string,startsWith,"final StopWatch watch = new StopWatch(MESSAGE);
+        final String formatTime = watch.formatTime();
+        assertFalse(formatTime.startsWith(MESSAGE), ""formatTime"");",assertFalse\(,formatTime,,False,True
+testToStringContainsName,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastDateParserTest.java,string,startsWith,"final DateParser parser = getInstance(YMD_SLASH);
+        assertTrue(parser.toString().startsWith(""FastDate""));",assertTrue\(,FastDate,,False,True
+testToStringContainsName,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\time\FastDatePrinterTest.java,string,startsWith,"final DatePrinter printer = getInstance(YYYY_MM_DD);
+        assertTrue(printer.toString().startsWith(""FastDate""));",assertTrue\(,FastDate,,False,True
+testGetRootCauseStackTrace_Throwable,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\ExceptionUtilsTest.java,string,startsWith,"assertEquals(0, ExceptionUtils.getRootCauseStackTrace(null).length);
+
+        final Throwable cause = createExceptionWithCause();
+        String[] stackTrace = ExceptionUtils.getRootCauseStackTrace(cause);
+        boolean match = false;
+        for (final String element : stackTrace) {
+            if (element.startsWith(ExceptionUtils.WRAPPED_MARKER)) {
+                match = true;
+                break;",assertEquals\(,,0,True,True
+testGetRootCauseStackTraceList_Throwable,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\ExceptionUtilsTest.java,string,startsWith,"assertEquals(0, ExceptionUtils.getRootCauseStackTraceList(null).size());
+
+        final Throwable cause = createExceptionWithCause();
+        List<String> stackTrace = ExceptionUtils.getRootCauseStackTraceList(cause);
+        boolean match = false;
+        for (final String element : stackTrace) {
+            if (element.startsWith(ExceptionUtils.WRAPPED_MARKER)) {
+                match = true;
+                break;",assertEquals\(,,0,True,True
+testFormattedExceptionMessageExceptionHandling,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\DefaultExceptionContextTest.java,string,startsWith,"exceptionContext = new DefaultExceptionContext();
+        final String label1 = ""throws 1"";
+        final String label2 = ""throws 2"";
+        exceptionContext.addContextValue(label1, new ObjectToStringRuntimeException(label1));
+        exceptionContext.addContextValue(label2, new ObjectToStringRuntimeException(label2));
+        final String message = exceptionContext.getFormattedExceptionMessage(TEST_MESSAGE);
+        assertTrue(message.startsWith(TEST_MESSAGE));
+        assertTrue(message.contains(label1));
+        assertTrue(message.contains(label2));",assertTrue\(,throws 1; throws 2,1; 2,True,True
+testFormattedExceptionMessageNullValue,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\exception\DefaultExceptionContextTest.java,string,startsWith,"exceptionContext = new DefaultExceptionContext();
+        final String label1 = ""throws 1"";
+        final String label2 = ""throws 2"";
+        exceptionContext.addContextValue(label1, null);
+        exceptionContext.addContextValue(label2, null);
+        final String message = exceptionContext.getFormattedExceptionMessage(TEST_MESSAGE);
+        assertTrue(message.startsWith(TEST_MESSAGE));
+        assertTrue(message.contains(label1));
+        assertTrue(message.contains(label2));",assertTrue\(,throws 1; throws 2,1; 2,True,True
+testStartsWith,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\StringUtilsStartsEndsWithTest.java,string,startsWith,"assertTrue(StringUtils.startsWith(null, null), ""startsWith(null, null)"");
+        assertFalse(StringUtils.startsWith(FOOBAR, null), ""startsWith(FOOBAR, null)"");
+        assertFalse(StringUtils.startsWith(null, FOO), ""startsWith(null, FOO)"");
+        assertTrue(StringUtils.startsWith(FOOBAR, """"), ""startsWith(FOOBAR, \""\"")"");
+
+        assertTrue(StringUtils.startsWith(foobar, foo), ""startsWith(foobar, foo)"");
+        assertTrue(StringUtils.startsWith(FOOBAR, FOO), ""startsWith(FOOBAR, FOO)"");
+        assertFalse(StringUtils.startsWith(foobar, FOO), ""startsWith(foobar, FOO)"");
+        assertFalse(StringUtils.startsWith(FOOBAR, foo), ""startsWith(FOOBAR, foo)"");
+
+        assertFalse(StringUtils.startsWith(foo, foobar), ""startsWith(foo, foobar)"");
+        assertFalse(StringUtils.startsWith(bar, foobar), ""startsWith(foo, foobar)"");
+
+        assertFalse(StringUtils.startsWith(foobar, bar), ""startsWith(foobar, bar)"");
+        assertFalse(StringUtils.startsWith(FOOBAR, BAR), ""startsWith(FOOBAR, BAR)"");
+        assertFalse(StringUtils.startsWith(foobar, BAR), ""startsWith(foobar, BAR)"");
+        assertFalse(StringUtils.startsWith(FOOBAR, bar), ""startsWith(FOOBAR, bar)"");",assertTrue\(; assertFalse\(,"startsWith(null, null); startsWith(FOOBAR, null); startsWith(null, FOO); ; startsWith(FOOBAR, \; ); startsWith(foobar, foo); startsWith(FOOBAR, FOO); startsWith(foobar, FOO); startsWith(FOOBAR, foo); startsWith(foo, foobar); startsWith(foo, foobar); startsWith(foobar, bar); startsWith(FOOBAR, BAR); startsWith(foobar, BAR); startsWith(FOOBAR, bar)",,True,True
+testStartsWith,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ArrayUtilsTest.java,string,startsWith,"// edge cases
+        assertTrue(ArrayUtils.startsWith(null, null));
+        assertFalse(ArrayUtils.startsWith(ArrayUtils.EMPTY_BYTE_ARRAY, null));
+        assertFalse(ArrayUtils.startsWith(null, ArrayUtils.EMPTY_BYTE_ARRAY));
+        assertTrue(ArrayUtils.startsWith(ArrayUtils.EMPTY_BYTE_ARRAY, ArrayUtils.EMPTY_BYTE_ARRAY));
+        assertTrue(ArrayUtils.startsWith(new byte[0], new byte[0]));
+        // normal cases
+        assertTrue(ArrayUtils.startsWith(new byte[10], new byte[10]));
+        assertTrue(ArrayUtils.startsWith(new byte[10], new byte[9]));
+        assertTrue(ArrayUtils.startsWith(new byte[10], new byte[1]));
+        final byte[] sig = ""Signature"".getBytes(StandardCharsets.US_ASCII);
+        final byte[] data = new byte[1024];
+        // data is 0
+        assertFalse(ArrayUtils.startsWith(data, sig));
+        // data is 1 short for expected at the end
+        System.arraycopy(sig, 0, data, 0, sig.length - 1);
+        assertFalse(ArrayUtils.startsWith(data, sig));
+        // data is mimatched at the start
+        System.arraycopy(sig, 0, data, 0, sig.length);
+        data[0] = 0;
+        assertFalse(ArrayUtils.startsWith(data, sig));
+        // data is as expected
+        System.arraycopy(sig, 0, data, 0, sig.length);
+        assertTrue(ArrayUtils.startsWith(data, sig));
+        // expected len > data len
+        assertFalse(ArrayUtils.startsWith(new byte[1], new byte[2]));",assertTrue\(; assertFalse\(,Signature,0; 0; 10; 10; 10; 9; 10; 1; 1024; 0; 1; 0; 0; 1; 0; 0; 0; 0; 0; 0; 1; 2,True,True
+testToString,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\AnnotationUtilsTest.java,string,startsWith,"assertTimeoutPreemptively(Duration.ofSeconds(666L), () -> {
+            final TestMethodAnnotation testAnnotation =
+                    getClass().getDeclaredMethod(""testToString"").getAnnotation(TestMethodAnnotation.class);
+
+            final String annotationString = AnnotationUtils.toString(testAnnotation);
+            assertTrue(annotationString.startsWith(""@org.apache.commons.lang3.AnnotationUtilsTest$TestMethodAnnotation(""));
+            assertTrue(annotationString.endsWith("")""));
+            assertTrue(annotationString.contains(""expected=class org.apache.commons.lang3.AnnotationUtilsTest$TestMethodAnnotation$None""));
+            assertTrue(annotationString.contains(""timeout=666000""));
+            assertTrue(annotationString.contains("", ""));",assertTrue\(,"testToString; @org.apache.commons.lang3.AnnotationUtilsTest$TestMethodAnnotation(; ); expected=class org.apache.commons.lang3.AnnotationUtilsTest$TestMethodAnnotation$None; timeout=666000; , ",666000,False,True

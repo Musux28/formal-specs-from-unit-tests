@@ -1,0 +1,88 @@
+method_name,file_path,operation_type,function_tested,method_body,assertions,string_literals,integer_literals,is_edge_case,is_complete
+testFormattable_padded,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\tuple\PairTest.java,string,format,"final Pair<String, String> pair = Pair.of(""Key"", ""Value"");
+        assertEquals(""         (Key,Value)"", String.format(""%1$20s"", pair));",assertEquals\(,"Key; Value;          (Key,Value); %1$20s",1,False,True
+testFormattable_simple,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\tuple\PairTest.java,string,format,"final Pair<String, String> pair = Pair.of(""Key"", ""Value"");
+        assertEquals(""(Key,Value)"", String.format(""%1$s"", pair));",assertEquals\(,"Key; Value; (Key,Value); %1$s",1,False,True
+testToStringSpecifyStyleOutput,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\DiffResultTest.java,string,format,"final DiffResult<SimpleClass> result = SIMPLE_FALSE.diff(SIMPLE_TRUE);
+        assertEquals(result.getToStringStyle(), SHORT_STYLE);
+
+        // @formatter:off
+        final String lhsString = new ToStringBuilder(SIMPLE_FALSE, ToStringStyle.MULTI_LINE_STYLE)
+                .append(SimpleClass.getFieldName(), SIMPLE_FALSE.booleanField)
+                .build();
+
+        final String rhsString = new ToStringBuilder(SIMPLE_TRUE, ToStringStyle.MULTI_LINE_STYLE)
+                .append(SimpleClass.getFieldName(), SIMPLE_TRUE.booleanField)
+                .build();
+        // @formatter:on
+
+        assertEquals(String.format(""%s differs from %s"", lhsString, rhsString), result.toString(ToStringStyle.MULTI_LINE_STYLE));",assertEquals\(,%s differs from %s,,False,True
+testIsAssignableGenericArrayTypeToObject,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\reflect\TypeUtilsTest.java,string,format,"final Class<Constructor> rawClass = Constructor.class;
+        final Class<Insets> typeArgClass = Insets.class;
+        // Builds a ParameterizedType for Constructor<Insets>
+        final ParameterizedType paramType = TypeUtils.parameterize(rawClass, typeArgClass);
+        assertEquals(rawClass, paramType.getRawType());
+        assertEquals(typeArgClass, paramType.getActualTypeArguments()[0]);
+
+        assertTrue(Object.class.isAssignableFrom(paramType.getClass()));
+        assertFalse(paramType.getClass().isAssignableFrom(Object.class));
+
+        final Type testType = Object.class;
+        assertTrue(TypeUtils.isAssignable(paramType, testType),
+                () -> String.format(""TypeUtils.isAssignable(%s, %s)"", paramType, testType));
+        assertFalse(TypeUtils.isAssignable(testType, paramType),
+                () -> String.format(""TypeUtils.isAssignable(%s, %s)"", testType, paramType));",assertEquals\(; assertTrue\(; assertFalse\(,"TypeUtils.isAssignable(%s, %s); TypeUtils.isAssignable(%s, %s)",0,False,True
+testIsAssignableGenericArrayTypeToParameterizedType,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\reflect\TypeUtilsTest.java,string,format,"final Class<Constructor> rawClass = Constructor.class;
+        final Class<Insets> typeArgClass = Insets.class;
+        // Builds a ParameterizedType for Constructor<Insets>
+        final ParameterizedType paramType = TypeUtils.parameterize(rawClass, typeArgClass);
+        assertEquals(rawClass, paramType.getRawType());
+        assertEquals(typeArgClass, paramType.getActualTypeArguments()[0]);
+
+        assertFalse(GenericArrayType.class.isAssignableFrom(paramType.getClass()));
+        assertFalse(paramType.getClass().isAssignableFrom(GenericArrayType.class));
+
+        final GenericArrayType testType = TypeUtils.genericArrayType(paramType);
+        assertFalse(TypeUtils.isAssignable(paramType, testType),
+                () -> String.format(""TypeUtils.isAssignable(%s, %s)"", paramType, testType));
+        assertFalse(TypeUtils.isAssignable(testType, paramType),
+                () -> String.format(""TypeUtils.isAssignable(%s, %s)"", testType, paramType));",assertEquals\(; assertFalse\(,"TypeUtils.isAssignable(%s, %s); TypeUtils.isAssignable(%s, %s)",0,False,True
+testIsAssignableGenericArrayTypeToWildcardType,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\reflect\TypeUtilsTest.java,string,format,"final Class<Constructor> rawClass = Constructor.class;
+        final Class<Insets> typeArgClass = Insets.class;
+        // Builds a ParameterizedType for Constructor<Insets>
+        final ParameterizedType paramType = TypeUtils.parameterize(rawClass, typeArgClass);
+        assertEquals(rawClass, paramType.getRawType());
+        assertEquals(typeArgClass, paramType.getActualTypeArguments()[0]);
+
+        assertFalse(WildcardType.class.isAssignableFrom(paramType.getClass()));
+        assertFalse(paramType.getClass().isAssignableFrom(WildcardType.class));
+
+        final WildcardType testType = TypeUtils.WILDCARD_ALL;
+        // TODO This test returns true unlike the test above.
+        // Is this a bug in this test or in the main code?
+        assertFalse(TypeUtils.isAssignable(paramType, testType),
+                () -> String.format(""TypeUtils.isAssignable(%s, %s)"", paramType, testType));
+        assertFalse(TypeUtils.isAssignable(testType, paramType),
+                () -> String.format(""TypeUtils.isAssignable(%s, %s)"", testType, paramType));",assertEquals\(; assertFalse\(,"TypeUtils.isAssignable(%s, %s); TypeUtils.isAssignable(%s, %s)",0,False,True
+testLowerBoundedWildcardType,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\reflect\TypeUtilsTest.java,string,format,"final WildcardType lowerBounded = TypeUtils.wildcardType().withLowerBounds(java.sql.Date.class).build();
+       assertEquals(String.format(""? super %s"", java.sql.Date.class.getName()), TypeUtils.toString(lowerBounded));
+       assertEquals(String.format(""? super %s"", java.sql.Date.class.getName()), lowerBounded.toString());
+
+       final TypeVariable<Class<Iterable>> iterableT0 = Iterable.class.getTypeParameters()[0];
+       final WildcardType lowerTypeVariable = TypeUtils.wildcardType().withLowerBounds(iterableT0).build();
+       assertEquals(String.format(""? super %s"", iterableT0.getName()), TypeUtils.toString(lowerTypeVariable));
+       assertEquals(String.format(""? super %s"", iterableT0.getName()), lowerTypeVariable.toString());",assertEquals\(,? super %s; ? super %s; ? super %s; ? super %s,0,False,True
+testToString,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\builder\DiffTest.java,string,format,"assertEquals(String.format(""[%s: %s, %s]"", FIELD_NAME, booleanDiff.getLeft(),
+                booleanDiff.getRight()), booleanDiff.toString());",assertEquals\(,"[%s: %s, %s]",,False,True
+shouldThrowExceptionWithDoubleInsertedIntoTemplateMessageForFalseExpression,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\ValidateTest.java,string,format,"final IllegalArgumentException ex = assertIllegalArgumentException(
+                    () -> Validate.isTrue(false, () -> String.format(""MSG %s %s"", ""Object 1"", ""Object 2"")));
+                assertEquals(""MSG Object 1 Object 2"", ex.getMessage());",assertEquals\(,MSG %s %s; Object 1; Object 2; MSG Object 1 Object 2,1; 2; 1; 2,True,True
+testFormattable_padded,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\tuple\TripleTest.java,string,format,"final Triple<String, String, String> triple = Triple.of(""Key"", ""Something"", ""Value"");
+        assertEquals(""         (Key,Something,Value)"", String.format(""%1$30s"", triple));",assertEquals\(,"Key; Something; Value;          (Key,Something,Value); %1$30s",1,False,True
+testFormattable_simple,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\tuple\TripleTest.java,string,format,"final Triple<String, String, String> triple = Triple.of(""Key"", ""Something"", ""Value"");
+        assertEquals(""(Key,Something,Value)"", String.format(""%1$s"", triple));",assertEquals\(,"Key; Something; Value; (Key,Something,Value); %1$s",1,False,True
+testNow,c:\Users\JA854275\OneDrive - University at Albany - SUNY\INSURE\collected_repos_v2\commons-lang\src\test\java\org\apache\commons\lang3\concurrent\EventCountCircuitBreakerTest.java,string,format,"final EventCountCircuitBreaker breaker = new EventCountCircuitBreaker(OPENING_THRESHOLD, 1,
+                TimeUnit.SECONDS);
+        final long nowNanos = breaker.nanoTime();
+        final long deltaNanos = Math.abs(System.nanoTime() - nowNanos);
+        assertTrue(deltaNanos < 100_000, String.format(""Delta %,d ns to current time too large"", deltaNanos));",assertTrue\(,"Delta %,d ns to current time too large",1,False,True
